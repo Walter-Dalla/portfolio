@@ -25,8 +25,8 @@ const STORY = [
   },
   {
     year: '2023',
-    pt: 'Entro no BTG Pactual pela Act Digital, na prevenção a fraudes, e lidero a frente antifraude do projeto de latência do PIX: P95 de ~7s para ~4,5s, dentro do novo limite do Banco Central.',
-    en: "I join BTG Pactual through Act Digital, in fraud prevention, and lead the fraud-prevention side of the PIX latency project: P95 from ~7s to ~4.5s, within the Central Bank's new limit.",
+    pt: 'Entro no BTG Pactual pela Act Digital, na prevenção a fraudes, e proponho e desenho a arquitetura da frente antifraude do projeto de latência do PIX: P95 de ~7s para ~4,5s, dentro do novo limite do Banco Central.',
+    en: "I join BTG Pactual through Act Digital, in fraud prevention, and propose and design the architecture for the fraud-prevention side of the PIX latency project: P95 from ~7s to ~4.5s, within the Central Bank's new limit.",
   },
   {
     year: '2024',

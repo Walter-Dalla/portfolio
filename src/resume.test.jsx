@@ -7,10 +7,10 @@ const timeline = () => document.getElementById('experiencia')
 const entry = (title) => within(timeline()).getByRole('heading', { level: 3, name: title }).closest('article')
 
 describe('linha do tempo por vínculo', () => {
-  it('mostra 4 entradas', () => {
+  it('mostra 5 entradas', () => {
     renderApp('/resume')
     const articles = within(timeline()).getAllByRole('article')
-    expect(articles).toHaveLength(4)
+    expect(articles).toHaveLength(5)
     expect(articles).toHaveLength(experiences.length)
   })
 
@@ -27,15 +27,17 @@ describe('linha do tempo por vínculo', () => {
     group.getByText('Qyon · Remoto · 09/2025 — 05/2026')
   })
 
-  it('mostra BTG e Act Digital como um bloco só', () => {
+  it('agrupa BTG e Act Digital em dois cargos, como no LinkedIn', () => {
     renderApp('/resume')
     const group = within(entry('BTG Pactual e Act Digital'))
     const roles = group.getAllByRole('heading', { level: 4 })
-    expect(roles).toHaveLength(1)
-    expect(roles[0]).toHaveTextContent('Engenheiro de Software Sênior & Arquiteto de Sistemas')
+    expect(roles).toHaveLength(2)
+    expect(roles[0]).toHaveTextContent('Arquiteto de Sistemas de TI')
+    expect(roles[1]).toHaveTextContent('Desenvolvedor Backend Pleno')
     group.getByText('Comecei como terceiro pela Act Digital e depois fui contratado diretamente pelo banco.')
-    group.getByText('BTG Pactual (Banco de Investimentos) · São Paulo-SP')
-    expect(group.getAllByRole('listitem')).toHaveLength(7)
+    group.getByText('BTG Pactual (Banco de Investimentos) · São Paulo-SP · 03/2025 — 08/2025')
+    group.getByText('Act Digital (alocado no BTG Pactual) · São Paulo-SP · 11/2023 — 03/2025')
+    expect(group.getAllByRole('listitem')).toHaveLength(8)
   })
 
   it('agrupa Linx e Ez.Devs com o período de cada vínculo', () => {
@@ -50,10 +52,21 @@ describe('linha do tempo por vínculo', () => {
     expect(group.getAllByRole('listitem')).toHaveLength(9)
   })
 
-  it('mantém a Assertiva como cargo simples', () => {
+  it('mostra os freelas como cargo simples', () => {
     renderApp('/resume')
-    const single = within(entry('Estagiário Backend'))
+    const single = within(entry('Desenvolvedor Freelancer'))
     expect(single.queryAllByRole('heading', { level: 4 })).toHaveLength(0)
+    single.getByText('Autônomo · Brasil')
+  })
+
+  it('agrupa os dois estágios da Assertiva', () => {
+    renderApp('/resume')
+    const group = within(entry('Assertiva'))
+    group.getByRole('heading', { level: 4, name: 'Estagiário Backend - N3' })
+    group.getByRole('heading', { level: 4, name: 'Estagiário Backend' })
+    group.getByText('Assertiva · Campinas-SP · 06/2019 — 09/2019')
+    group.getByText('Assertiva · Campinas-SP · 10/2018 — 05/2019')
+    expect(group.getAllByRole('listitem')).toHaveLength(7)
   })
 
   it('traduz títulos e notas dos grupos', () => {
@@ -74,7 +87,7 @@ describe('linha do tempo por vínculo', () => {
   it('conta cargos, não entradas, na Home', () => {
     renderApp('/')
     screen.getByText(
-      '6 cargos desde 2018 — de estágio a arquiteto, passando por BTG Pactual e Linx (Grupo Stone).',
+      '9 cargos desde 2018 — de estágio a arquiteto, passando por BTG Pactual e Linx (Grupo Stone).',
     )
   })
 })
