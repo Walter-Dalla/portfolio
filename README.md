@@ -40,7 +40,7 @@ fazer o bloco surgir.
 
 Publicado no GitHub Pages com domínio próprio: https://walterdalla.uk/ (o domínio fica em `public/CNAME`).
 
-Todo push na `master` roda `.github/workflows/ci.yml` (lint, testes, build) e, se passar,
+Todo push na `main` roda `.github/workflows/ci.yml` (lint, testes, build) e, se passar,
 publica `dist/`. O build usa `base: '/'` (`vite.config.js`); caminhos de `public/`
 no conteúdo (ex.: `/cv/...`, `/img/...`) passam por `assetUrl` e acompanham o `base` se ele mudar.
 

@@ -31,4 +31,4 @@ Site de portfólio pessoal, só frontend (sem backend): SPA React 19 + Vite, tem
 - `docs/GLOSSARIO.md` — termos do site ↔ código.
 - `docs/features/README.md` — mapa de features; leia o arquivo da feature que a tarefa toca.
 - `pending/` — pendências do dono, uma por arquivo `P-NNN-*.md` (local, fora do git; concluídas vão para `pending/done/`).
-- `.github/workflows/ci.yml` — CI e deploy no GitHub Pages (push na `master`).
+- `.github/workflows/ci.yml` — CI e deploy no GitHub Pages (push na `main`).
