@@ -51,7 +51,7 @@ describe('rota /ai', () => {
 
   it('entra no llms.txt logo depois de Projects', () => {
     const lines = readFileSync(resolve(process.cwd(), 'public/llms.txt'), 'utf8').split('\n')
-    const line = '- [AI](https://walterdalla.uk/ai): how he works with AI agents'
+    const line = '- [AI](https://walterdalla.uk/#ai): how he works with AI agents'
     expect(lines).toContain(line)
     expect(lines[lines.indexOf(line) - 1].startsWith('- [Projects]')).toBe(true)
   })
