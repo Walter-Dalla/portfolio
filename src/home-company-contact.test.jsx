@@ -34,10 +34,10 @@ describe('Início: cartão de contato da empresa', () => {
     expect(writeText).toHaveBeenCalledWith(profile.email)
   })
 
-  it('vem depois de "Mais sobre mim"', () => {
+  it('vem depois dos projetos em destaque', () => {
     renderApp('/')
-    const explore = document.querySelector('.explore')
-    expect(explore.compareDocumentPosition(card()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const featured = document.querySelector('.home-projects')
+    expect(featured.compareDocumentPosition(card()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('no Início o rodapé não repete "Fale comigo"', () => {
