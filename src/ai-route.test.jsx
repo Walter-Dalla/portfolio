@@ -3,8 +3,7 @@ import { resolve } from 'node:path'
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { render as renderToHtml } from './entry-server.jsx'
-import { seoRoutes } from './seo.js'
+import { redirectRoutes, seoRoutes } from './seo.js'
 import { renderApp } from './test/renderApp.jsx'
 
 const navLinks = (name) => within(screen.getByRole('navigation', { name })).getAllByRole('link')
@@ -41,16 +40,13 @@ describe('rota /ai', () => {
     expect(section.getByRole('heading', { level: 2, name: 'Como trabalho com IA' })).toBeInTheDocument()
   })
 
-  it('tem metadados de SEO em inglês', () => {
-    const route = seoRoutes().find((r) => r.path === '/ai')
-    expect(route.title).toBe('How I work with AI — Walter Dalla')
-    expect(route.description.startsWith('Today, at AgileEngine, I build engineering workflows with AI agents')).toBe(true)
-    expect(route.description.length).toBeLessThanOrEqual(161)
-    expect(route.image).toBe('/og.png')
+  // Na página única /ai não tem metadados próprios: o pré-render grava ai.html com o conteúdo de /.
+  it('não é rota de SEO própria', () => {
+    expect(seoRoutes().map((r) => r.path)).not.toContain('/ai')
   })
 
-  it('é pré-renderizada no servidor', () => {
-    expect(renderToHtml('/ai')).toMatch(/<h1/)
+  it('é caminho antigo que leva à seção #ai', () => {
+    expect(redirectRoutes()).toContainEqual({ path: '/ai', to: '/#ai' })
   })
 
   it('entra no llms.txt logo depois de Projects', () => {

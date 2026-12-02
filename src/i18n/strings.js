@@ -39,10 +39,6 @@ export const strings = {
   featuredTitle: { pt: 'Coisas que eu construí', en: 'Things I built' },
   seeAllProjects: { pt: 'ver todos os projetos →', en: 'see all projects →' },
   homeContactEyebrow: { pt: '02 · contato', en: '02 · contact' },
-  exploreAbout: {
-    pt: 'Como trabalho, como cheguei aqui e como meus projetos se conectam.',
-    en: 'How I work, how I got here and how my projects connect.',
-  },
 
   // Projetos
   readCaseStudy: { pt: 'ler estudo de caso →', en: 'read case study →' },
