@@ -3,7 +3,6 @@ export const strings = {
   siteName: { pt: 'Walter Dalla', en: 'Walter Dalla' },
   skipToContent: { pt: 'Pular para o conteúdo', en: 'Skip to content' },
   navLabel: { pt: 'Principal', en: 'Main' },
-  footerNavLabel: { pt: 'Rodapé', en: 'Footer' },
   navHome: { pt: 'Início', en: 'Home' },
   navResume: { pt: 'Currículo', en: 'Resume' },
   navProjects: { pt: 'Projetos', en: 'Projects' },
@@ -32,16 +31,22 @@ export const strings = {
   homeTitle: { pt: 'Início', en: 'Home' },
   downloadResume: { pt: 'Baixar currículo', en: 'Download resume' },
   seeProjects: { pt: 'ver projetos →', en: 'see projects →' },
+  heroContact: { pt: 'fale comigo →', en: 'get in touch →' },
   resumeShort: { pt: 'Currículo', en: 'Resume' },
+  workedAtLabel: { pt: 'Onde atuei', en: "Where I've worked" },
   metricsLabel: { pt: 'Métricas de impacto', en: 'Impact metrics' },
   featuredEyebrow: { pt: '01 · projetos em destaque', en: '01 · featured projects' },
   featuredTitle: { pt: 'Coisas que eu construí', en: 'Things I built' },
   seeAllProjects: { pt: 'ver todos os projetos →', en: 'see all projects →' },
-  exploreEyebrow: { pt: '02 · explore', en: '02 · explore' },
+  homeArchEyebrow: { pt: '02 · arquitetura', en: '02 · architecture' },
+  homeArchTitle: { pt: 'Como eu desenho sistemas', en: 'How I design systems' },
+  homeArchSystemsLabel: { pt: 'Arquitetura por sistema', en: 'Architecture by system' },
+  exploreEyebrow: { pt: '03 · explore', en: '03 · explore' },
   exploreTitle: { pt: 'Mais sobre mim', en: 'More about me' },
+  homeContactEyebrow: { pt: '04 · contato', en: '04 · contact' },
   exploreResume: {
-    pt: '6 cargos desde 2018 — de estágio a arquiteto, passando por BTG Pactual e Linx (Grupo Stone).',
-    en: '6 roles since 2018 — from intern to architect, including BTG Pactual and Linx (Stone Group).',
+    pt: '9 cargos desde 2018 — de estágio a arquiteto, passando por BTG Pactual e Linx (Grupo Stone).',
+    en: '9 roles since 2018 — from intern to architect, including BTG Pactual and Linx (Stone Group).',
   },
   exploreAchievements: {
     pt: 'Software adotado por laboratórios da UNICAMP, formação na UNESP e no COTIL e certificações.',
@@ -96,11 +101,24 @@ export const strings = {
   decisionTradeoff: { pt: 'trade-off', en: 'trade-off' },
   projectNotFound: { pt: 'Projeto não encontrado.', en: 'Project not found.' },
 
+  // Arquitetura na página do projeto (explorador do diagrama, stack por camada e decisões)
+  archHint: {
+    pt: 'clique em um componente para ver o papel dele na arquitetura',
+    en: 'click a component to see its role in the architecture',
+  },
+  archPanelLabel: { pt: 'Componente selecionado', en: 'Selected component' },
+  archConnects: { pt: 'conecta com', en: 'connects to' },
+  archPrev: { pt: 'Componente anterior', en: 'Previous component' },
+  archNext: { pt: 'Próximo componente', en: 'Next component' },
+  stackTitle: { pt: 'Stack por camada', en: 'Stack by layer' },
+  stackEyebrow: { pt: '// stack por camada', en: '// stack by layer' },
+  decisionsEyebrow: { pt: '// decisões de arquitetura', en: '// architecture decisions' },
+
   // Currículo
   resumeTitle: { pt: 'Currículo', en: 'Resume' },
   resumeLead: {
-    pt: 'Arquiteto de Software e Engenheiro Fullstack com mais de 7 anos construindo sistemas de alto desempenho em .NET, Java e Node.js na AWS e Azure, incluindo ambientes financeiros regulados. No BTG Pactual, fui o ponto focal técnico na redução de ~36% da latência da análise antifraude do banco no PIX, enquadrando-a no novo limite do Banco Central. Atualmente desenvolvo software em produção com agentes de IA (Claude, Codex), com base em arquitetura robusta e padrões de engenharia.',
-    en: "Software Architect and Fullstack Engineer with 7+ years building high-performance systems in .NET, Java and Node.js on AWS and Azure, including regulated financial environments. At BTG Pactual, was the technical focal point for cutting the bank's fraud-screening latency on PIX (Brazil's instant-payment system) by ~36%, bringing it within the Central Bank's new limit. Now building production software with AI agents (Claude, Codex), grounded in robust architecture and engineering standards.",
+    pt: 'Arquiteto de Software e Engenheiro Fullstack com mais de 7 anos construindo sistemas de alto desempenho em .NET, Java e Node.js na AWS e Azure, incluindo ambientes financeiros regulados. No BTG Pactual, desenhei a arquitetura que reduziu em ~36% a latência da análise antifraude do banco no PIX, enquadrando-a no novo limite do Banco Central. Atualmente desenvolvo software em produção com agentes de IA (Claude, Codex), com base em arquitetura robusta e padrões de engenharia.',
+    en: "Software Architect and Fullstack Engineer with 7+ years building high-performance systems in .NET, Java and Node.js on AWS and Azure, including regulated financial environments. At BTG Pactual, designed the architecture that cut the bank's fraud-screening latency on PIX (Brazil's instant-payment system) by ~36%, bringing it within the Central Bank's new limit. Now building production software with AI agents (Claude, Codex), grounded in robust architecture and engineering standards.",
   },
   resumePdfEyebrow: { pt: '// currículo completo em PDF', en: '// full resume as PDF' },
   resumePdfPt: { pt: 'Baixar em português', en: 'Download in Portuguese' },
@@ -118,7 +136,10 @@ export const strings = {
   companyTitle: { pt: 'Atendimento como PJ', en: 'Contracting through my company' },
   companyLabel: { pt: 'empresa (PJ)', en: 'company' },
   certificationsLabel: { pt: 'certificações/', en: 'certifications/' },
-  resumeCtaTitle: { pt: 'Quer levar o currículo com você?', en: 'Want to take the resume with you?' },
+  credentialsMore: { pt: 'mostrar mais', en: 'show more' },
+  credentialsLess: { pt: 'mostrar menos', en: 'show less' },
+  credentialsTitle: { pt: 'licenças e certificados/', en: 'licenses & certifications/' },
+  seeCredential: { pt: 'ver credencial ↗', en: 'see credential ↗' },
   resumeCtaText: {
     pt: 'Versões em PDF, prontas para enviar ao seu time.',
     en: 'PDF versions, ready to share with your team.',
@@ -152,8 +173,7 @@ export const strings = {
   sendEmail: { pt: 'Enviar e-mail →', en: 'Send e-mail →' },
   locationTz: { pt: 'local · fuso', en: 'location · time zone' },
   preferResume: { pt: 'Prefere o currículo direto?', en: 'Prefer the resume itself?' },
-  pdfPtLink: { pt: 'baixar PDF · PT ↓', en: 'download PDF · PT ↓' },
-  pdfEnLink: { pt: 'download PDF · EN ↓', en: 'download PDF · EN ↓' },
+  contactSeeResume: { pt: 'ver currículo online →', en: 'see resume online →' },
 
   // IA
   aiTitle: { pt: 'Como trabalho com IA', en: 'How I work with AI' },

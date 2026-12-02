@@ -67,7 +67,7 @@ describe('idioma', () => {
   it('traduz o conteúdo do currículo', async () => {
     localStorage.setItem('wd-lang', 'en')
     renderApp('/resume')
-    expect(screen.getByRole('heading', { name: 'Senior Software Engineer & Systems Architect' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'IT Systems Architect' })).toBeInTheDocument()
     expect(screen.getByText(/BTG Pactual \(Brazilian Investment Bank\)/)).toBeInTheDocument()
   })
 })
@@ -218,12 +218,6 @@ describe('navegação', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Abrir menu' }))
     await userEvent.keyboard('{Escape}')
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute('aria-expanded', 'false')
-  })
-
-  it('repete a navegação no rodapé', () => {
-    renderApp('/about')
-    const footer = screen.getByRole('navigation', { name: 'Rodapé' })
-    expect(within(footer).getByRole('link', { name: 'Sobre' })).toHaveAttribute('aria-current', 'page')
   })
 
   it('rola ao topo numa página nova, mas não ao trocar só o filtro', async () => {

@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Decisions } from './components/Decisions.jsx'
+import { diagrams } from './content/diagrams.js'
 import { findProject, projects } from './content/projects.js'
 import { LanguageProvider } from './i18n/LanguageProvider.jsx'
 import { renderApp } from './test/renderApp.jsx'
@@ -63,42 +64,60 @@ const CARTAS = [
 ]
 
 describe('decisões de arquitetura', () => {
-  it('o piloto tem 3 decisões no KittyCafé e 4 nas Cartas Malfaladas, sem alternativa nem trade-off', () => {
+  it('o KittyCafé tem 5 decisões e as Cartas Malfaladas 6, começando pelas do piloto', () => {
     const kitty = findProject('kittycafe').decisions
     const cartas = findProject('cartas-malfaladas').decisions
-    expect(kitty).toHaveLength(3)
-    expect(cartas).toHaveLength(4)
-    expect(kitty.map(({ decision, why }) => ({ decision, why }))).toEqual(KITTY)
-    expect(cartas.map(({ decision, why }) => ({ decision, why }))).toEqual(CARTAS)
-    for (const item of [...kitty, ...cartas]) {
-      expect(item.alternative ?? null).toBeNull()
-      expect(item.tradeoff ?? null).toBeNull()
-    }
+    expect(kitty).toHaveLength(5)
+    expect(cartas).toHaveLength(6)
+    expect(kitty.slice(0, 3).map(({ decision, why }) => ({ decision, why }))).toEqual(KITTY)
+    expect(cartas.slice(0, 4).map(({ decision, why }) => ({ decision, why }))).toEqual(CARTAS)
   })
 
-  it('os outros projetos não têm decisões', () => {
-    const others = projects.filter((p) => !['kittycafe', 'cartas-malfaladas'].includes(p.slug))
-    for (const project of others) {
-      expect(project.decisions ?? [], project.slug).toEqual([])
-    }
+  it('todo projeto com diagrama tem decisões; os demais não', () => {
+    const withDecisions = projects.filter((p) => (p.decisions ?? []).length > 0).map((p) => p.slug)
+    expect(withDecisions).toEqual(['wh-harness', 'goprint', 'nesse-capitulo', 'homelab', 'cartas-malfaladas', 'kittycafe'])
+    expect(withDecisions.toSorted()).toEqual(Object.keys(diagrams).toSorted())
   })
 
-  it('no KittyCafé a seção vem numerada entre o texto e a galeria', () => {
-    renderApp('/projects/kittycafe')
-    expect(headings()).toEqual([
-      '01O projeto',
-      '02Como foi feito com IA',
-      '03Arquitetura',
-      '04Decisões de arquitetura',
-      '05Galeria',
+  it('cada decisão tem título e porquê nos dois idiomas; alternativa e trade-off só nas 7 do piloto', () => {
+    const withExtras = []
+    for (const project of projects) {
+      for (const [i, item] of (project.decisions ?? []).entries()) {
+        for (const text of [item.decision, item.why]) {
+          expect(text.pt.length, project.slug).toBeGreaterThan(10)
+          expect(text.en.length, project.slug).toBeGreaterThan(10)
+        }
+        // Alternativa e trade-off andam juntos.
+        expect(Boolean(item.alternative), project.slug).toBe(Boolean(item.tradeoff))
+        if (item.alternative) withExtras.push(`${project.slug}-${i}`)
+      }
+    }
+    expect(withExtras.toSorted()).toEqual([
+      'cartas-malfaladas-0',
+      'cartas-malfaladas-1',
+      'cartas-malfaladas-2',
+      'cartas-malfaladas-3',
+      'kittycafe-0',
+      'kittycafe-1',
+      'kittycafe-2',
     ])
-    const section = screen.getByRole('heading', { name: /Decisões de arquitetura/ }).closest('section')
-    expect(within(section).getAllByRole('heading', { level: 3 })).toHaveLength(3)
-    expect(screen.queryByText(/alternativa descartada/)).toBeNull()
+  })
+
+  it('no KittyCafé as decisões ficam no bloco "Arquitetura", numeradas', () => {
+    renderApp('/projects/kittycafe')
+    expect(headings()).toEqual(['01O projeto', '02Como foi feito com IA', '03Galeria'])
+    const block = document.getElementById('architecture')
+    expect(within(block).getByText('// decisões de arquitetura')).toBeInTheDocument()
+    expect(within(block).getAllByRole('heading', { level: 3 })).toHaveLength(5)
+    expect([...block.querySelectorAll('.decision__num')].map((n) => n.textContent)).toEqual(['01', '02', '03', '04', '05'])
+    // Dentro do bloco as decisões não têm seção numerada própria.
+    expect(screen.queryByRole('heading', { level: 2, name: /Decisões de arquitetura/ })).toBeNull()
+    // Só as 3 decisões do piloto trazem alternativa descartada e trade-off.
+    expect(within(block).getAllByText('alternativa descartada')).toHaveLength(3)
   })
 
   it('projeto sem decisões mantém a numeração contínua', () => {
-    renderApp('/projects/goprint')
+    renderApp('/projects/portfolio')
     expect(headings()).toEqual(['01O projeto', '02Como foi feito com IA', '03Galeria'])
     expect(screen.queryByText('Decisões de arquitetura')).toBeNull()
   })
