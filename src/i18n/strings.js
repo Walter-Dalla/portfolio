@@ -45,8 +45,8 @@ export const strings = {
   exploreTitle: { pt: 'Mais sobre mim', en: 'More about me' },
   homeContactEyebrow: { pt: '04 · contato', en: '04 · contact' },
   exploreResume: {
-    pt: '6 cargos desde 2018 — de estágio a arquiteto, passando por BTG Pactual e Linx (Grupo Stone).',
-    en: '6 roles since 2018 — from intern to architect, including BTG Pactual and Linx (Stone Group).',
+    pt: '9 cargos desde 2018 — de estágio a arquiteto, passando por BTG Pactual e Linx (Grupo Stone).',
+    en: '9 roles since 2018 — from intern to architect, including BTG Pactual and Linx (Stone Group).',
   },
   exploreAchievements: {
     pt: 'Software adotado por laboratórios da UNICAMP, formação na UNESP e no COTIL e certificações.',
@@ -117,8 +117,8 @@ export const strings = {
   // Currículo
   resumeTitle: { pt: 'Currículo', en: 'Resume' },
   resumeLead: {
-    pt: 'Arquiteto de Software e Engenheiro Fullstack com mais de 7 anos construindo sistemas de alto desempenho em .NET, Java e Node.js na AWS e Azure, incluindo ambientes financeiros regulados. No BTG Pactual, fui o ponto focal técnico na redução de ~36% da latência da análise antifraude do banco no PIX, enquadrando-a no novo limite do Banco Central. Atualmente desenvolvo software em produção com agentes de IA (Claude, Codex), com base em arquitetura robusta e padrões de engenharia.',
-    en: "Software Architect and Fullstack Engineer with 7+ years building high-performance systems in .NET, Java and Node.js on AWS and Azure, including regulated financial environments. At BTG Pactual, was the technical focal point for cutting the bank's fraud-screening latency on PIX (Brazil's instant-payment system) by ~36%, bringing it within the Central Bank's new limit. Now building production software with AI agents (Claude, Codex), grounded in robust architecture and engineering standards.",
+    pt: 'Arquiteto de Software e Engenheiro Fullstack com mais de 7 anos construindo sistemas de alto desempenho em .NET, Java e Node.js na AWS e Azure, incluindo ambientes financeiros regulados. No BTG Pactual, desenhei a arquitetura que reduziu em ~36% a latência da análise antifraude do banco no PIX, enquadrando-a no novo limite do Banco Central. Atualmente desenvolvo software em produção com agentes de IA (Claude, Codex), com base em arquitetura robusta e padrões de engenharia.',
+    en: "Software Architect and Fullstack Engineer with 7+ years building high-performance systems in .NET, Java and Node.js on AWS and Azure, including regulated financial environments. At BTG Pactual, designed the architecture that cut the bank's fraud-screening latency on PIX (Brazil's instant-payment system) by ~36%, bringing it within the Central Bank's new limit. Now building production software with AI agents (Claude, Codex), grounded in robust architecture and engineering standards.",
   },
   resumePdfEyebrow: { pt: '// currículo completo em PDF', en: '// full resume as PDF' },
   resumePdfPt: { pt: 'Baixar em português', en: 'Download in Portuguese' },

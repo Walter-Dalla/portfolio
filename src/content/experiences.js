@@ -1,12 +1,13 @@
 // Linha do tempo do currículo, da mais recente para a mais antiga.
-// O CV é a fonte da verdade: cargos, datas e descrições seguem o texto dele, em cada idioma.
+// Segue o CV e o LinkedIn: o texto do CV em cada idioma; o LinkedIn divide o BTG e a Assertiva em dois
+// cargos e acrescenta bullets e os freelas (traduzidos aqui para o português).
 // `**texto**` em um item vira destaque (número em mono, cor de acento).
 // `stage`: 'current' (marcador cheio), 'recent' (contorno de acento) ou ausente (contorno neutro).
 // `note` (opcional): linha curta abaixo da empresa, ex.: como entrou, cargos anteriores.
 // `extra` (opcional): { photos: [{ src, alt }], text: { pt, en } } — bloco de fotos e texto extra.
 // `positions` (opcional): a entrada vira um grupo de vínculos com a mesma empresa. `company` é o título
-// do grupo, `note` diz como os vínculos se ligam e cada item de `positions` é um cargo com o texto do CV.
-// Título, período e nota do grupo não vêm do CV. `stage` vale só na entrada (o marcador do trilho).
+// do grupo, `note` diz como os vínculos se ligam e cada item de `positions` é um cargo com o texto do CV ou do LinkedIn.
+// Título, período e nota do grupo são do site. `stage` vale só na entrada (o marcador do trilho).
 // `ai: true` num bullet ({ pt, en, ai: true }): o bullet também aparece na página /ai (Como trabalho com IA).
 // `aiOnly: true` = o bullet aparece só na página /ai, não no currículo.
 export const experiences = [
@@ -39,6 +40,10 @@ export const experiences = [
             en: 'Built end-to-end AI-driven engineering workflows (analysis, planning, implementation, testing, deployment) with Claude and Codex agents, on Azure DevOps and Azure Cloud.',
             ai: true,
           },
+          {
+            pt: 'Trabalho conduzido inteiramente em inglês, com time dos EUA, em ambiente de alta segurança e compliance rigoroso.',
+            en: 'Work conducted entirely in English with a US-based team, in a high-security environment with strict compliance requirements.',
+          },
         ],
         tags: [
           { label: 'Claude', accent: true },
@@ -58,8 +63,8 @@ export const experiences = [
         },
         bullets: [
           {
-            pt: 'Consolidei **8 microsserviços** quase idênticos em um único serviço (padrões Strategy e Template Method) e o migrei do .NET Core 3.1 para o .NET 10, **mais que dobrando** a vazão das filas e reduzindo o uso de memória.',
-            en: 'Consolidated **8 near-identical microservices** into a single service (Strategy and Template Method patterns) and migrated it from .NET Core 3.1 to .NET 10, **more than doubling** queue throughput and reducing memory usage.',
+            pt: 'Consolidei **8 microsserviços** quase idênticos em um único serviço (padrões Strategy e Template Method) e migrei diversos serviços do .NET Core 3.1 para o .NET 10, **mais que dobrando** a vazão das filas e reduzindo o uso de memória.',
+            en: 'Consolidated **8 near-identical microservices** into a single service (Strategy and Template Method patterns) and migrated several services from .NET Core 3.1 to .NET 10, **more than doubling** queue throughput and reducing memory usage.',
           },
           {
             pt: 'Redesenhei a arquitetura de processamento, introduzindo o RabbitMQ Shovel no fluxo de mensageria, para absorver um novo cliente cujo volume diário superava **o dobro** do total anterior da empresa.',
@@ -77,6 +82,10 @@ export const experiences = [
             pt: 'Estabeleci conjuntos de regras para Claude Code e Cursor (CLAUDE.md, padrões de código) adotados por um time de **mais de 20 desenvolvedores**.',
             en: 'Established Claude Code and Cursor rule sets (CLAUDE.md, coding standards) adopted by a team of **20+ developers**.',
             ai: true,
+          },
+          {
+            pt: 'Conduzi um programa de capacitação técnica para o time de desenvolvimento, com mentoria, palestras internas e aulas para grupos de mais de 20 desenvolvedores, sobre arquitetura, boas práticas e novas tecnologias.',
+            en: 'Ran a technical training program for the development team, with mentoring, internal talks and classes for groups of 20+ developers, covering architecture, best practices and new technologies.',
           },
           {
             pt: 'Analisei diversos erros de latência e de memória com IA para identificar os pontos de lentidão e reestruturei a arquitetura onde a latência real ocorria.',
@@ -106,55 +115,62 @@ export const experiences = [
     stage: 'recent',
     positions: [
       {
-        period: '11/2023 — 08/2025',
-        role: {
-          pt: 'Engenheiro de Software Sênior & Arquiteto de Sistemas',
-          en: 'Senior Software Engineer & Systems Architect',
-        },
+        period: '03/2025 — 08/2025',
+        role: { pt: 'Arquiteto de Sistemas de TI', en: 'IT Systems Architect' },
         company: { pt: 'BTG Pactual (Banco de Investimentos)', en: 'BTG Pactual (Brazilian Investment Bank)' },
         place: 'São Paulo-SP',
         note: {
-          pt: 'Desenvolvedor Backend Pleno, prevenção a fraudes (via Act Digital), a partir de nov/2023; contratado diretamente pelo banco e promovido ao time de arquitetura em mar/2025 após entregar a frente de prevenção a fraudes do projeto de latência do PIX.',
-          en: 'Mid-Level Backend Developer, fraud prevention (via Act Digital), from Nov 2023; hired directly by the bank and promoted to the architecture team in Mar 2025 after delivering the fraud-prevention side of the PIX latency project.',
+          pt: 'Depois de 1 ano e 5 meses alocado na área de prevenção a fraudes do banco pela Act Digital, fui contratado diretamente pelo banco e promovido ao time de arquitetura após entregar a frente de prevenção a fraudes do projeto de latência do PIX.',
+          en: "After 1 year and 5 months embedded in the bank's fraud-prevention department through Act Digital, I was hired directly by the bank. Promoted to the architecture team after delivering the fraud-prevention side of the PIX latency-reduction project (PIX is Brazil's instant-payment system).",
         },
         bullets: [
-          {
-            pt: 'Liderei, como ponto focal técnico, a frente antifraude do projeto de redução de latência do PIX no BTG: desenhei a arquitetura, validei-a com o time de arquitetura do banco e a entreguei com 2 desenvolvedores plenos, reduzindo a latência P95 do fluxo de análise antifraude de **~7s para ~4,5s**, dentro do novo limite de 5s do Banco Central (BACEN).',
-            en: "Led the fraud-prevention side of BTG's PIX latency-reduction effort (PIX is Brazil's instant-payment system) as technical focal point: designed the architecture, validated it with the bank's architecture team and delivered it with 2 mid-level developers, cutting P95 latency of the fraud-screening flow from **~7s to ~4.5s**, within the Central Bank's (BACEN) new 5s limit.",
-          },
           {
             pt: 'Projetei um mecanismo customizado de timeout/fallback que garante uma resposta determinística dentro do prazo mesmo quando um fornecedor externo trava, viabilizando caminhos de degradação controlada para transações PIX e TED.',
             en: 'Designed a custom timeout/fallback mechanism that guarantees a deterministic response within the deadline even when an external vendor hangs, enabling controlled degradation paths for PIX and TED (wire transfer) transactions.',
           },
           {
+            pt: 'Implementei observabilidade completa com Datadog (dashboards, alertas, Command Center), reduzindo o MTTR de incidentes em sistemas críticos.',
+            en: 'Implemented full observability with Datadog (dashboards, alerts, Command Center), reducing incident MTTR in critical systems.',
+          },
+          {
             pt: 'Migrei AWS Lambdas para CronJobs nativos do EKS, substituí um job de relay de filas pelo RabbitMQ Shovel e adicionei cache em Redis para eliminar chamadas HTTP redundantes, reduzindo custo de infraestrutura e latência.',
             en: 'Migrated AWS Lambdas to native EKS CronJobs, replaced a queue relay job with RabbitMQ Shovel and added Redis caching to eliminate redundant HTTP calls, cutting infrastructure cost and latency.',
           },
+        ],
+        tags: [{ label: 'PIX' }, { label: 'EKS' }, { label: 'RabbitMQ' }, { label: 'Redis' }, { label: 'Datadog' }],
+      },
+      {
+        period: '11/2023 — 03/2025',
+        role: { pt: 'Desenvolvedor Backend Pleno', en: 'Mid-Level Backend Developer' },
+        company: { pt: 'Act Digital (alocado no BTG Pactual)', en: 'Act Digital (outsourced at BTG Pactual)' },
+        place: 'São Paulo-SP',
+        note: {
+          pt: 'Desenvolvedor backend na área de prevenção a fraudes do BTG Pactual.',
+          en: 'Backend developer in the fraud-prevention department of BTG Pactual, a Brazilian investment bank.',
+        },
+        bullets: [
           {
-            pt: 'Implementei observabilidade completa com DataDog (dashboards, alertas, Command Center), reduzindo o MTTR de incidentes em sistemas críticos.',
-            en: 'Implemented full observability with DataDog (dashboards, alerts, Command Center), reducing incident MTTR in critical systems.',
+            pt: 'Propus e desenhei a arquitetura da frente antifraude do projeto de redução de latência do PIX no BTG, obtive a aprovação do time de arquitetura do banco e dividi o trabalho em três frentes: implementei a principal e outros dois desenvolvedores implementaram as demais. A latência P95 do fluxo de análise antifraude caiu de **~7s para ~4,5s**, dentro do novo limite de 5s do Banco Central (BACEN).',
+            en: "Proposed and designed the architecture for the fraud-prevention side of BTG's PIX latency-reduction effort, got it approved by the bank's architecture team and split the work into three workstreams, building the main one myself. P95 latency of the fraud-screening flow fell from **~7s to ~4.5s**, within the Central Bank's (BACEN) new 5s limit.",
           },
           {
-            pt: 'Desenvolvi serviços backend em .NET para a área de prevenção a fraudes, migrando a stack do .NET Core 3.1 para o 6 e, posteriormente, para o 8.',
+            pt: 'Desenvolvi serviços backend em .NET para a área de prevenção a fraudes, migrando a stack do .NET Core 3.1 para o 6 e 8.',
             en: 'Developed .NET backend services for the fraud-prevention department, migrating the stack from .NET Core 3.1 to 6 and later 8.',
           },
           {
-            pt: 'Otimizei e automatizei o processo de entrega do time, reduzindo o SLA de entrega de **7 dias para 1**.',
-            en: "Optimized and automated the team's delivery process, reducing delivery SLA from **7 days to 1**.",
+            pt: 'Implementei uma funcionalidade que reduziu o atrito do usuário no app ao otimizar o fluxo do desafio biométrico: o usuário se autentica uma vez e o resultado fica em memória durante toda a sessão, enquanto falhas repetidas são sinalizadas como possíveis ataques. Isso tornou a autenticação biométrica mais confiável e ajudou a prevenir ataques.',
+            en: 'Implemented a feature that reduced user friction in the mobile app by optimizing the biometric challenge flow: users authenticate once and the result is kept in memory for the whole session, while repeated failures are flagged as possible attacks. This made biometric authentication more reliable and helped prevent attacks.',
           },
           {
-            pt: 'Mentorei 4 novos desenvolvedores e estabeleci uma cultura de testes unitários, reduzindo defeitos em produção.',
-            en: 'Mentored 4 new developers and established a unit testing culture, reducing production defects.',
+            pt: 'Reduzi de **7 dias para 1** o tempo médio entre a abertura de um chamado técnico e a correção em produção, com padronização de processos, fallbacks e observabilidade.',
+            en: 'Reduced the average time from technical ticket creation to production fix from **7 days to 1**, by standardizing processes and adding fallbacks and observability.',
+          },
+          {
+            pt: 'Mentorei 4 novos desenvolvedores, apresentei projetos e dei aulas internas para grupos de desenvolvedores, e estabeleci uma cultura de testes unitários, reduzindo defeitos em produção.',
+            en: 'Mentored 4 new developers, presented projects and taught internal sessions for developer groups, and established a unit testing culture, reducing production defects.',
           },
         ],
-        tags: [
-          { label: 'PIX' },
-          { label: '.NET 8' },
-          { label: 'EKS' },
-          { label: 'RabbitMQ' },
-          { label: 'Redis' },
-          { label: 'DataDog' },
-        ],
+        tags: [{ label: 'PIX' }, { label: '.NET 8' }],
       },
     ],
   },
@@ -175,21 +191,21 @@ export const experiences = [
         },
         place: { pt: 'Remoto/Bauru-SP/São Paulo-SP', en: 'Remote/Bauru-SP/São Paulo-SP' },
         note: {
-          pt: "Promovido de Engenheiro de Software I para II; ponto focal do time de backend no novo ecossistema de PDV para redes de alimentação (Habib's, Bob's, Rei do Mate).",
-          en: "Promoted from Software Engineer I to II; focal point of the backend team on the new POS ecosystem for Brazilian food chains (Habib's, Bob's, Rei do Mate).",
+          pt: "Entrei como Engenheiro de Software I (júnior) em out/2021 e fui promovido a II em jul/2022; ponto focal do time de backend no novo ecossistema de PDV para redes de alimentação (Habib's, Bob's, Rei do Mate).",
+          en: "Joined as Software Engineer I (junior) in Oct 2021, promoted to II in Jul 2022; focal point of the backend team on the new POS ecosystem for Brazilian food chains (Habib's, Bob's, Rei do Mate).",
         },
         bullets: [
           {
-            pt: 'Projetei a arquitetura offline-first da nova plataforma de Ponto de Venda (persistência local quando offline, sincronização na reconexão), integrada aos sistemas de documentos fiscais eletrônicos (NFe, SAT) e construída para alta disponibilidade.',
-            en: 'Designed the offline-first architecture of the new Point of Sale platform (local persistence when offline, sync on reconnection), integrated with Brazilian electronic tax-invoice systems (NFe, SAT) and built for high availability.',
+            pt: 'Projetei a arquitetura offline-first da nova plataforma de Ponto de Venda (persistência local quando offline, sincronização na reconexão), integrada aos sistemas de documentos fiscais eletrônicos (NFe, SAT) e construída para alta disponibilidade, com proteções contra sonegação fiscal, incluindo notas fraudulentas e a não emissão de notas obrigatórias, mesmo offline.',
+            en: 'Designed the offline-first architecture of the new Point of Sale platform (local persistence when offline, sync on reconnection), integrated with Brazilian electronic tax-invoice systems (NFe, SAT) and built for high availability, with safeguards against tax evasion, including fraudulent invoices and bypassing required invoice issuance, even when offline.',
           },
           {
             pt: 'Levantei requisitos diretamente com CEOs e CTOs dos clientes e visitei suas unidades para entender o dia a dia das operações, transformando necessidades de negócio no desenho técnico da nova plataforma de PDV.',
             en: 'Gathered requirements directly with client CEOs and CTOs and visited customer sites to understand day-to-day operations, turning business needs into the technical design of the new POS platform.',
           },
           {
-            pt: 'Rearquitetei o backend em C#, removendo uma máquina de estados pouco confiável, racionalizando o uso de filas de mensagens e padronizando design patterns, e o atualizei do .NET Core 3.1 para o .NET 5.',
-            en: 'Re-architected the C# backend, removing an unreliable state machine, rationalizing message-queue usage and standardizing design patterns, and upgraded it from .NET Core 3.1 to .NET 5.',
+            pt: 'Rearquitetei o backend em C#, removendo uma máquina de estados pouco confiável, racionalizando o uso de filas de mensagens e adotando CQRS, e o atualizei do .NET Core 3.1 para o .NET 5.',
+            en: 'Re-architected the C# backend, removing an unreliable state machine, rationalizing message-queue usage and adopting CQRS, and upgraded it from .NET Core 3.1 to .NET 5.',
           },
           {
             pt: 'Modelei e gerenciei toda a infraestrutura Azure: SQL Database, AKS (Kubernetes), Application Insights e pipelines de CI/CD para desenvolvimento, testes e produção.',
@@ -225,8 +241,8 @@ export const experiences = [
             en: 'Corporate training client: built an internal training platform as a fullstack web application with Node.js, React and PostgreSQL.',
           },
           {
-            pt: 'Governo do Estado de Mato Grosso do Sul: estabilizei um frontend Angular em fase final, corrigindo defeitos e padronizando a base de código.',
-            en: 'State government of Mato Grosso do Sul (Brazil): stabilized a late-stage Angular frontend, fixing defects and standardizing the codebase.',
+            pt: 'Governo do Estado de Mato Grosso do Sul: assumi sozinho um frontend Angular em fase final, após a saída do time original, concluindo as telas que faltavam, corrigindo defeitos e padronizando a base de código.',
+            en: 'State government of Mato Grosso do Sul (Brazil): took over a late-stage Angular frontend on my own after the original team left, completing the remaining screens, fixing defects and standardizing the codebase.',
           },
         ],
         tags: [{ label: 'Node.js' }, { label: 'React' }, { label: 'Angular' }, { label: 'ASP.NET MVC' }],
@@ -234,21 +250,87 @@ export const experiences = [
     ],
   },
   {
-    period: '10/2018 — 09/2019',
-    role: { pt: 'Estagiário Backend', en: 'Backend Intern' },
-    company: 'Assertiva',
-    place: 'Campinas-SP',
+    period: '02/2020 — 09/2021',
+    role: { pt: 'Desenvolvedor Freelancer', en: 'Freelance Developer' },
+    company: { pt: 'Autônomo', en: 'Self-employed' },
+    place: { pt: 'Brasil', en: 'Brazil' },
+    note: {
+      pt: 'Sistemas completos sob demanda, com Java, C# e Node.js no backend, React no frontend e MySQL, MariaDB e SQL Server.',
+      en: 'Complete systems on demand, with Java, C# and Node.js on the backend, React on the frontend, and MySQL, MariaDB and SQL Server.',
+    },
     bullets: [
+      { pt: 'Integração de pagamentos com PayPal.', en: 'Payment integration with PayPal.' },
+      { pt: 'Sistema de comissionamento de vendas.', en: 'Sales commission system.' },
       {
-        pt: 'Construí dois serviços internos usados por toda a empresa: o sistema de health check que monitora as aplicações da empresa e o módulo compartilhado de e-mail utilizado por todos os times.',
-        en: "Built two company-wide internal services: the health-check system monitoring the company's applications, and the shared email module used by all teams.",
+        pt: 'Automação de processos de normas de qualidade para terceiros.',
+        en: 'Automation of quality-standard processes for third parties.',
       },
       {
-        pt: 'Integrei provedores externos (SMS, PABX, birôs de crédito) em Java e T-SQL, na AWS com SQL Server e PostgreSQL.',
-        en: 'Integrated external providers (SMS, PBX, credit bureaus) in Java and T-SQL, on AWS with SQL Server and PostgreSQL.',
+        pt: 'Aulas particulares de disciplinas acadêmicas, das introdutórias a problemas como roteirização de veículos (VRP).',
+        en: 'Academic tutoring, from introductory subjects to problems such as vehicle routing (VRP).',
       },
     ],
-    tags: [{ label: 'Java' }, { label: 'T-SQL' }, { label: 'AWS' }],
+    tags: [{ label: 'Java' }, { label: 'C#' }, { label: 'Node.js' }, { label: 'React' }],
+  },
+  {
+    period: '10/2018 — 09/2019',
+    company: 'Assertiva',
+    note: {
+      pt: 'Um ano de estágio: primeiro no backend, depois no N3.',
+      en: 'One year as an intern: first in backend, then on N3.',
+    },
+    positions: [
+      {
+        period: '06/2019 — 09/2019',
+        role: { pt: 'Estagiário Backend - N3', en: 'Backend Intern - N3' },
+        company: 'Assertiva',
+        place: 'Campinas-SP',
+        note: {
+          pt: 'Atuei no N3, o time técnico acionado quando o suporte não consegue resolver um chamado, depois de um período no atendimento direto ao cliente para conhecer os produtos pelo lado do cliente.',
+          en: "Worked on N3, the technical team called in when support cannot resolve a ticket, after a period in direct customer support to learn the products from the customer's side.",
+        },
+        bullets: [
+          {
+            pt: 'Corrigi defeitos e fiz pequenas melhorias em produtos em produção, em Java, Python e Node.js, além de procedures em T-SQL.',
+            en: 'Fixed defects and made small improvements to products in production, in Java, Python and Node.js, plus T-SQL procedures.',
+          },
+          {
+            pt: 'Atendi clientes por telefone, e-mail e web, o que me deu contexto real de uso antes de mexer no código.',
+            en: 'Assisted customers by phone, email and web, which gave me real usage context before touching the code.',
+          },
+          {
+            pt: 'Criei a base de conhecimento do suporte de primeiro nível (N1), para que novos integrantes resolvessem dúvidas sem interromper o time.',
+            en: 'Created the first-level support (N1) knowledge base, so new team members could solve questions without interrupting the team.',
+          },
+        ],
+        tags: [{ label: 'Java' }, { label: 'Python' }, { label: 'Node.js' }, { label: 'T-SQL' }],
+      },
+      {
+        period: '10/2018 — 05/2019',
+        role: { pt: 'Estagiário Backend', en: 'Backend Intern' },
+        company: 'Assertiva',
+        place: 'Campinas-SP',
+        bullets: [
+          {
+            pt: 'Construí dois serviços internos usados por toda a empresa: o sistema de health check que monitora as aplicações da empresa e o módulo compartilhado de e-mail utilizado por todos os times.',
+            en: "Built two company-wide internal services: the health-check system monitoring the company's applications, and the shared email module used by all teams.",
+          },
+          {
+            pt: 'Integrei provedores externos (SMS, PABX, birôs de crédito) em Java e T-SQL, na AWS com SQL Server e PostgreSQL.',
+            en: 'Integrated external providers (SMS, PBX, credit bureaus) in Java and T-SQL, on AWS with SQL Server and PostgreSQL.',
+          },
+          {
+            pt: 'Otimizei o software para desempenho: em uma empresa de big data, as aplicações precisavam ser rápidas e lidar com grandes volumes de dados.',
+            en: 'Optimized the software for performance: at a big data company, the applications had to be fast and handle large data volumes.',
+          },
+          {
+            pt: 'Participei de discussões de arquitetura e implementação de novos produtos, contribuindo com sugestões.',
+            en: 'Took part in architecture and implementation discussions for new products, contributing suggestions.',
+          },
+        ],
+        tags: [{ label: 'Java' }, { label: 'T-SQL' }, { label: 'AWS' }],
+      },
+    ],
   },
 ]
 
@@ -261,11 +343,11 @@ export const skillGroups = [
   },
   {
     label: { pt: 'linguagens & frameworks/', en: 'languages & frameworks/' },
-    items: ['.NET', 'C#', 'Java', 'Node.js', 'React', 'Angular'],
+    items: ['.NET', 'C#', 'Java', 'Node.js', 'React', 'Angular', 'Python', 'TypeScript'],
   },
   {
     label: 'cloud & devops/',
-    items: ['AWS', 'Azure', 'Kubernetes (AKS/EKS)', 'Docker', 'Terraform', 'CI/CD (Azure DevOps, GitHub Actions)'],
+    items: ['AWS', 'Azure', 'Kubernetes (AKS/EKS)', 'Docker', 'Terraform', 'CI/CD (Azure DevOps, GitHub Actions)', 'FinOps'],
   },
   {
     label: { pt: 'mensageria & cache/', en: 'messaging & cache/' },
@@ -277,7 +359,7 @@ export const skillGroups = [
   },
   {
     label: { pt: 'observabilidade/', en: 'observability/' },
-    items: ['DataDog', 'Splunk'],
+    items: ['Datadog', 'Splunk'],
   },
   {
     label: { pt: 'arquitetura/', en: 'architecture/' },

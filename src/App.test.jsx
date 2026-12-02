@@ -67,7 +67,7 @@ describe('idioma', () => {
   it('traduz o conteúdo do currículo', async () => {
     localStorage.setItem('wd-lang', 'en')
     renderApp('/resume')
-    expect(screen.getByRole('heading', { name: 'Senior Software Engineer & Systems Architect' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'IT Systems Architect' })).toBeInTheDocument()
     expect(screen.getByText(/BTG Pactual \(Brazilian Investment Bank\)/)).toBeInTheDocument()
   })
 })

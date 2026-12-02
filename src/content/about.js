@@ -20,8 +20,8 @@ export const about = {
     },
     {
       text: {
-        pt: 'Minha carreira passou pelo varejo e alimentação na Linx, onde desenhei a arquitetura offline-first do novo PDV. O trabalho de que mais me orgulho foi no BTG Pactual: como ponto focal técnico, levei a latência P95 da análise antifraude do PIX de ~7s para ~4,5s, abaixo do novo limite de 5s do Banco Central. Na Qyon, como único arquiteto, reduzi em 23% os custos de AWS. Hoje, na AgileEngine, construo fluxos de engenharia com agentes de IA: eles mudam a velocidade com que trabalho, mas o que mantém tudo seguro continua sendo arquitetura e padrões de engenharia. Ao longo do caminho, treinei e mentorei mais de 8 desenvolvedores.',
-        en: "My career went through retail and food service at Linx, where I designed the offline-first architecture of the new POS. The work I'm proudest of was at BTG Pactual: as the technical focal point, I took the P95 latency of PIX fraud screening from ~7s to ~4.5s, under the Central Bank's new 5s limit. At Qyon, as the sole architect, I cut AWS costs by 23%. Today, at AgileEngine, I build engineering workflows with AI agents: they change how fast I move, but architecture and engineering standards are still what keeps it safe. Along the way, I have trained and mentored 8+ developers.",
+        pt: 'Minha carreira passou pelo varejo e alimentação na Linx, onde desenhei a arquitetura offline-first do novo PDV. O trabalho de que mais me orgulho foi no BTG Pactual: propus e desenhei a arquitetura que levou a latência P95 da análise antifraude do PIX de ~7s para ~4,5s, abaixo do novo limite de 5s do Banco Central. Na Qyon, como único arquiteto, reduzi em 23% os custos de AWS. Hoje, na AgileEngine, construo fluxos de engenharia com agentes de IA: eles mudam a velocidade com que trabalho, mas o que mantém tudo seguro continua sendo arquitetura e padrões de engenharia. Ao longo do caminho, treinei e mentorei mais de 8 desenvolvedores.',
+        en: "My career went through retail and food service at Linx, where I designed the offline-first architecture of the new POS. The work I'm proudest of was at BTG Pactual: I proposed and designed the architecture that took the P95 latency of PIX fraud screening from ~7s to ~4.5s, under the Central Bank's new 5s limit. At Qyon, as the sole architect, I cut AWS costs by 23%. Today, at AgileEngine, I build engineering workflows with AI agents: they change how fast I move, but architecture and engineering standards are still what keeps it safe. Along the way, I have trained and mentored 8+ developers.",
       },
       links: [{ to: '/resume', label: { pt: 'ver currículo completo →', en: 'see full resume →' } }],
     },
@@ -107,8 +107,8 @@ export const about = {
     {
       year: '2023',
       text: {
-        pt: 'Entro no BTG Pactual pela Act Digital, na prevenção a fraudes, e lidero a frente antifraude do projeto de latência do PIX: P95 de ~7s para ~4,5s, dentro do novo limite do Banco Central.',
-        en: "I join BTG Pactual through Act Digital, in fraud prevention, and lead the fraud-prevention side of the PIX latency project: P95 from ~7s to ~4.5s, within the Central Bank's new limit.",
+        pt: 'Entro no BTG Pactual pela Act Digital, na prevenção a fraudes, e proponho e desenho a arquitetura da frente antifraude do projeto de latência do PIX: P95 de ~7s para ~4,5s, dentro do novo limite do Banco Central.',
+        en: "I join BTG Pactual through Act Digital, in fraud prevention, and propose and design the architecture for the fraud-prevention side of the PIX latency project: P95 from ~7s to ~4.5s, within the Central Bank's new limit.",
       },
       link: RESUME_LINK,
     },

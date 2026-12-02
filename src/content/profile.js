@@ -46,7 +46,7 @@ export const resumePdf = {
   pt: '/cv/walter-dalla-cv-pt.pdf',
   en: '/cv/walter-dalla-cv-en.pdf',
   // Data da última atualização dos PDFs, ex.: { pt: '05/2026', en: '05/2026' }.
-  updated: { pt: '11/2026', en: '11/2026' },
+  updated: { pt: '12/2026', en: '12/2026' },
 }
 
 // Faixa "Onde atuei" do Início, abaixo do hero: só os nomes, sem logos nem links.
@@ -65,7 +65,7 @@ export const metrics = [
   },
   {
     value: '7→1',
-    label: { pt: 'dias de SLA de entrega do time', en: 'days of team delivery SLA' },
+    label: { pt: 'dias entre o chamado técnico e a correção em produção', en: 'days from technical ticket to production fix' },
     source: 'BTG Pactual · 2023–25',
   },
   {
