@@ -28,7 +28,7 @@ export function Header() {
     <header className={`site-header${menuOpen ? ' site-header--open' : ''}`}>
       <div className="container site-header__inner">
         <Link to="/" className="site-header__brand">
-          ~/walter-dalla
+          {t('siteName')}
         </Link>
         <div className="site-header__tools">
           <nav id="site-nav" aria-label={t('navLabel')} className="site-nav">

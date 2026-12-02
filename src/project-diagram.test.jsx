@@ -70,8 +70,8 @@ describe('diagramas de arquitetura no site', () => {
     localStorage.setItem('wd-lang', 'en')
     renderApp('/projects/kittycafe')
     expect(within(arch()).getByRole('heading', { level: 2 }).textContent).toBe('04Architecture')
-    expect(within(arch()).getByText('// stack by layer')).toBeInTheDocument()
-    expect(within(arch()).getByText('// architecture decisions')).toBeInTheDocument()
+    expect(within(arch()).getByText('stack by layer')).toBeInTheDocument()
+    expect(within(arch()).getByText('architecture decisions')).toBeInTheDocument()
   })
 
   it('no GoPrint o bloco "Arquitetura" traz o explorador, a stack por camada e as decisões', () => {
@@ -83,7 +83,7 @@ describe('diagramas de arquitetura no site', () => {
       }),
     ).toBeInTheDocument()
     expect(within(block).getByRole('region', { name: 'Componente selecionado' })).toHaveTextContent('ASP.NET Core')
-    expect(within(block).getByText('// stack por camada')).toBeInTheDocument()
+    expect(within(block).getByText('stack por camada')).toBeInTheDocument()
     expect(within(block).getAllByRole('term').map((dt) => dt.textContent)).toEqual([
       'Front-end',
       'API',
@@ -92,7 +92,7 @@ describe('diagramas de arquitetura no site', () => {
       'Infra',
       'Qualidade',
     ])
-    expect(within(block).getByText('// decisões de arquitetura')).toBeInTheDocument()
+    expect(within(block).getByText('decisões de arquitetura')).toBeInTheDocument()
     expect(
       within(block)
         .getAllByRole('heading', { level: 3 })

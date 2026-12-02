@@ -35,7 +35,7 @@ export function ProjectCard({ project, compact = false }) {
         </Link>
       ) : (
         <span className="card__path mono" aria-hidden="true">
-          ~/projects/{project.slug} · {t('noCover')}
+          {t('noCover')}
         </span>
       )}
       <div className="card__body">

@@ -18,7 +18,7 @@ export function Contact() {
   return (
     <div className="container page contact">
       <section className="contact__intro">
-        <span className="eyebrow">$ ping walter</span>
+        <span className="eyebrow">{t('navContact')}</span>
         <h1 className="contact__title">{t('contactTitle')}</h1>
         {availability && <p className="lead">{availability}</p>}
       </section>
