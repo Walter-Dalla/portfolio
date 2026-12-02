@@ -10,17 +10,17 @@ Agente: `gh` autenticado como `Walter-Dalla` (repo, Actions, Pages API); nenhum 
 
 ## Artifact
 `dist/` + `dist/404.html` (cópia do `index.html`, fallback da SPA), enviado como artifact de Pages pelo action upload-pages-artifact@v3 [ci: ci.yml]
-Sem registro nem tag: cada deploy é o commit da `master` [ci: ci.yml]
+Sem registro nem tag: cada deploy é o commit da `main` [ci: ci.yml]
 Assets fora do bundle: só o que está em `public/` (favicon, `CNAME`, `public/cv/*.pdf`) [vite.config.js]
 
 ## Preconditions
 Pages ligado com `build_type: workflow`: `gh api repos/Walter-Dalla/portfolio/pages -q .build_type` → `workflow` [gh api]
-Mudança mergeada na `master` (`_common § Git`); o deploy só roda em push na `master` [ci: ci.yml]
+Mudança mergeada na `main` (`_common § Git`); o deploy só roda em push na `main` [ci: ci.yml]
 CI local verde: `npm run lint && npm test && npm run build` [package.json]
 
 ## Publish
-Push/merge na `master` dispara `CI` (lint, test, build, upload) e `deploy` (~1 min) [ci: ci.yml]
-Acompanhar: `gh run list --workflow CI --branch master -L 1` e `gh run watch <id> --exit-status` [gh]
+Push/merge na `main` dispara `CI` (lint, test, build, upload) e `deploy` (~1 min) [ci: ci.yml]
+Acompanhar: `gh run list --workflow CI --branch main -L 1` e `gh run watch <id> --exit-status` [gh]
 Reexecutar sem novo commit: `gh run rerun <id>` [gh]
 
 ## Update
@@ -40,7 +40,7 @@ Job `deploy` `Branch "x" is not allowed to deploy` → regra do ambiente `github
 Site antigo após deploy verde → cache do CDN do Pages (até ~10 min) → esperar e refazer o `curl` [inferred]
 
 ## Rollback
-`git revert <sha> && git push` na `master` (novo deploy) ou `gh run rerun <id>` de um run antigo do `CI` na `master` [inferred]
+`git revert <sha> && git push` na `main` (novo deploy) ou `gh run rerun <id>` de um run antigo do `CI` na `main` [inferred]
 
 ## Backup
 — (site estático; fonte é o git) [inferred]
