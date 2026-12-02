@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { certifications, credentials } from './content/experiences.js'
 import { renderApp } from './test/renderApp.jsx'
 
-const card = (label) => screen.getByText(label).closest('.skills__group')
+// O cartão é achado pelo rótulo (.eyebrow) com texto exato: "cursos" sozinho casa com outros textos da página.
+const card = (label) =>
+  [...document.querySelectorAll('.skills__group > .eyebrow')].find((e) => e.textContent === label).closest('.skills__group')
 
 describe('dados dos cursos', () => {
   it('tem 4 itens, 2 da AWS e 2 da Full Cycle', () => {
@@ -33,8 +35,8 @@ describe('dados dos cursos', () => {
 describe('cartão de cursos no currículo', () => {
   it('mostra os 4 cursos sem clique, na ordem dos dados', () => {
     renderApp('/resume')
-    const courses = within(card('cursos/'))
-    expect(courses.getByText('cursos/')).toBeVisible()
+    const courses = within(card('cursos'))
+    expect(courses.getByText('cursos', { selector: '.eyebrow' })).toBeVisible()
     const links = courses.getAllByRole('link', { name: 'ver credencial ↗' })
     expect(links).toHaveLength(4)
     links.forEach((link, i) => {
@@ -56,7 +58,7 @@ describe('cartão de cursos no currículo', () => {
   it('traduz o rótulo e os links em inglês, com a mesma data', () => {
     localStorage.setItem('wd-lang', 'en')
     renderApp('/resume')
-    const courses = within(card('courses/'))
+    const courses = within(card('courses'))
     expect(courses.getAllByRole('link', { name: 'see credential ↗' })).toHaveLength(4)
     const ddd = courses.getByText('Curso de Domain Driven Design').closest('li')
     expect(within(ddd).getByText('08/2023')).toBeInTheDocument()

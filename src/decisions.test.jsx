@@ -107,7 +107,7 @@ describe('decisões de arquitetura', () => {
     renderApp('/projects/kittycafe')
     expect(headings()).toEqual(['01O projeto', '02Como foi feito com IA', '03Galeria'])
     const block = document.getElementById('architecture')
-    expect(within(block).getByText('// decisões de arquitetura')).toBeInTheDocument()
+    expect(within(block).getByText('decisões de arquitetura')).toBeInTheDocument()
     expect(within(block).getAllByRole('heading', { level: 3 })).toHaveLength(5)
     expect([...block.querySelectorAll('.decision__num')].map((n) => n.textContent)).toEqual(['01', '02', '03', '04', '05'])
     // Dentro do bloco as decisões não têm seção numerada própria.
