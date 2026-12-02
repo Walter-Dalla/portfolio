@@ -29,3 +29,4 @@ yarn-error.log*
 
 # pendências locais do /wh:implementation
 /pending/
+/retro/
