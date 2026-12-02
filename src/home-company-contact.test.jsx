@@ -45,8 +45,8 @@ describe('Início: cartão de contato da empresa', () => {
     expect(within(screen.getByRole('contentinfo')).queryByRole('heading', { name: 'Fale comigo' })).not.toBeInTheDocument()
   })
 
-  it('em /about o rodapé mantém "Fale comigo"', () => {
-    renderApp('/about')
+  it('fora da página única o rodapé mantém "Fale comigo"', () => {
+    renderApp('/nao-existe')
     expect(within(screen.getByRole('contentinfo')).getByRole('heading', { name: 'Fale comigo' })).toBeInTheDocument()
   })
 

@@ -12,7 +12,6 @@ import { Rich } from '../components/Rich.jsx'
 import { SectionHeading } from '../components/SectionHeading.jsx'
 import { Tags } from '../components/Tags.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
-import { usePageTitle } from '../components/usePageTitle.js'
 import './resume.css'
 
 const PDF_LABEL = { pt: 'resumePdfPt', en: 'resumePdfEn' }
@@ -105,7 +104,7 @@ function WithLogo({ logo, children }) {
 }
 
 // Um cargo: logo, título, empresa (com local e, num grupo, o período), nota, bullets, tags e extras.
-function Position({ xp, as: Heading = 'h3', showPeriod = false }) {
+function Position({ xp, as: Heading = 'h4', showPeriod = false }) {
   const { l } = useI18n()
   const place = l(xp.place)
   const bullets = xp.bullets.filter((b) => !b.aiOnly)
@@ -148,12 +147,12 @@ function Experience({ xp, last }) {
         {xp.positions ? (
           <>
             <WithLogo logo={xp.logo}>
-              <h3 className="xp__group-title">{l(xp.company)}</h3>
+              <h4 className="xp__group-title">{l(xp.company)}</h4>
             </WithLogo>
             {xp.note && <span className="xp__note">{l(xp.note)}</span>}
             {xp.positions.map((pos, i) => (
               <div key={`${l(pos.company)}-${i}`} className="xp__position">
-                <Position xp={pos} as="h4" showPeriod={xp.positions.length > 1} />
+                <Position xp={pos} as="h5" showPeriod={xp.positions.length > 1} />
               </div>
             ))}
           </>
@@ -167,14 +166,13 @@ function Experience({ xp, last }) {
 
 export function Resume() {
   const { t, l, lang } = useI18n()
-  usePageTitle(t('resumeTitle'))
   const resumes = availableResumes(lang)
 
   return (
     <div className="container page resume">
       <section className="resume__intro">
         <div className="page-intro resume__intro-text">
-          <h1 className="page-title">{t('resumeTitle')}</h1>
+          <h2 className="page-title">{t('resumeTitle')}</h2>
           <p className="lead">{t('resumeLead')}</p>
         </div>
         {resumes.length > 0 && (
@@ -203,7 +201,7 @@ export function Resume() {
       <ResumeIndex />
 
       <section id="experiencia" className="resume__section" aria-labelledby="experiencia-titulo">
-        <SectionHeading id="experiencia-titulo" eyebrow={t('experienceEyebrow')} title={t('experienceTitle')} />
+        <SectionHeading as="h3" id="experiencia-titulo" eyebrow={t('experienceEyebrow')} title={t('experienceTitle')} />
         <div className="timeline">
           {experiences.map((xp, i) => (
             <Experience key={`${l(xp.company)}-${i}`} xp={xp} last={i === experiences.length - 1} />
@@ -212,7 +210,7 @@ export function Resume() {
       </section>
 
       <section id="stack" className="resume__section" aria-labelledby="stack-titulo">
-        <SectionHeading id="stack-titulo" eyebrow={t('skillsEyebrow')} title={t('skillsTitle')} />
+        <SectionHeading as="h3" id="stack-titulo" eyebrow={t('skillsEyebrow')} title={t('skillsTitle')} />
         <div className="skills">
           {skillGroups.map((group) => (
             <div key={l(group.label)} className={`skills__group${group.featured ? ' card--accent' : ''}`}>
@@ -224,12 +222,12 @@ export function Resume() {
       </section>
 
       <section id="formacao" className="resume__section" aria-labelledby="formacao-titulo">
-        <SectionHeading id="formacao-titulo" eyebrow={t('educationEyebrow')} title={t('educationTitle')} />
+        <SectionHeading as="h3" id="formacao-titulo" eyebrow={t('educationEyebrow')} title={t('educationTitle')} />
         <div className="education">
           {education.map((ed) => (
             <article key={l(ed.title)} className="education__item">
               <span className="xp__period mono">{ed.period}</span>
-              <h3 className="xp__role">{l(ed.title)}</h3>
+              <h4 className="xp__role">{l(ed.title)}</h4>
               <span className="xp__company">
                 {l(ed.school)}
                 {ed.place && ` · ${ed.place}`}
@@ -294,9 +292,9 @@ export function Resume() {
 
       {company && (
         <section id="empresa" className="resume__section" aria-labelledby="empresa-titulo">
-          <SectionHeading id="empresa-titulo" eyebrow={t('companyEyebrow')} title={t('companyTitle')} />
+          <SectionHeading as="h3" id="empresa-titulo" eyebrow={t('companyEyebrow')} title={t('companyTitle')} />
           <div className="company card--accent">
-            <h3 className="xp__role">{company.name}</h3>
+            <h4 className="xp__role">{company.name}</h4>
             <span className="xp__company">
               CNPJ <span className="mono">{company.cnpj}</span> · {company.location}
             </span>

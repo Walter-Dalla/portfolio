@@ -10,7 +10,7 @@ import { renderApp } from './test/renderApp.jsx'
 const navLinks = (name) => within(screen.getByRole('navigation', { name })).getAllByRole('link')
 
 describe('rota /ai', () => {
-  it('entra na navegação principal depois de Projetos, marcada como atual', () => {
+  it('entra na navegação principal depois de Projetos, levando à seção #ai', () => {
     renderApp('/ai')
     const links = navLinks('Principal')
     expect(links.map((a) => a.textContent)).toEqual([
@@ -22,8 +22,8 @@ describe('rota /ai', () => {
       'Contato',
     ])
     const ai = links.find((a) => a.textContent === 'IA')
-    expect(ai).toHaveAttribute('href', '/ai')
-    expect(ai).toHaveAttribute('aria-current', 'page')
+    expect(ai).toHaveAttribute('href', '/#ai')
+    expect(ai).not.toHaveAttribute('aria-current')
   })
 
   it('em inglês o link se chama AI', () => {
@@ -32,12 +32,13 @@ describe('rota /ai', () => {
     expect(navLinks('Main').map((a) => a.textContent)).toContain('AI')
   })
 
-  it('o link leva à página a partir do Início', async () => {
+  it('o link leva à seção a partir do Início', async () => {
     const user = userEvent.setup()
     renderApp('/')
     const ai = navLinks('Principal').find((a) => a.textContent === 'IA')
     await user.click(ai)
-    expect(screen.getByRole('heading', { level: 1, name: 'Como trabalho com IA' })).toBeInTheDocument()
+    const section = within(document.getElementById('ai'))
+    expect(section.getByRole('heading', { level: 2, name: 'Como trabalho com IA' })).toBeInTheDocument()
   })
 
   it('tem metadados de SEO em inglês', () => {

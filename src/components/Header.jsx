@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useI18n } from '../i18n/context.js'
 import { useTheme } from '../theme/context.js'
 import { MenuIcon, MoonIcon, SunIcon, XIcon } from './Icons.jsx'
@@ -10,7 +10,8 @@ export function Header() {
   const { theme, toggleTheme } = useTheme()
   const { pathname } = useLocation()
   // No celular a navegação fica num menu; no desktop ela está sempre visível (CSS).
-  // O menu guarda a rota em que foi aberto: trocar de página fecha sem precisar de efeito.
+  // O menu guarda a rota em que foi aberto: trocar de página fecha sem precisar de efeito. Os itens levam a
+  // âncoras da mesma página (o caminho não muda), então o clique num item também fecha.
   const [openAt, setOpenAt] = useState(null)
   const menuOpen = openAt === pathname
   const toggleMenu = () => setOpenAt(menuOpen ? null : pathname)
@@ -33,9 +34,9 @@ export function Header() {
         <div className="site-header__tools">
           <nav id="site-nav" aria-label={t('navLabel')} className="site-nav">
             {NAV_ITEMS.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.end} className="site-nav__link">
+              <Link key={item.to} to={item.to} className="site-nav__link" onClick={() => setOpenAt(null)}>
                 {t(item.key)}
-              </NavLink>
+              </Link>
             ))}
           </nav>
           <div className="site-header__toggles">

@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { achievements } from './content/achievements.js'
 import { renderApp } from './test/renderApp.jsx'
@@ -10,7 +10,8 @@ const TEXT_PT =
 const TEXT_EN =
   "I taught a Spring Boot short course at COTIL (UNICAMP's technical high school in Limeira) to 12 participants, among them my teacher Tania Basso, who conceived the project."
 
-const springCard = (title) => screen.getByRole('heading', { level: 3, name: title }).closest('article')
+const springCard = (title) =>
+  within(document.getElementById('achievements')).getByRole('heading', { level: 4, name: title }).closest('article')
 
 describe('conquista: minicurso de Spring Boot no COTIL', () => {
   it('tem os dados do minicurso no conteúdo', () => {
@@ -35,7 +36,7 @@ describe('conquista: minicurso de Spring Boot no COTIL', () => {
 
   it('fica entre o curso técnico e os cursos', () => {
     const { container } = renderApp('/achievements')
-    const titles = [...container.querySelectorAll('.achievements__grid h3')].map((h) => h.textContent)
+    const titles = [...container.querySelectorAll('.achievements__grid h4')].map((h) => h.textContent)
     const i = titles.indexOf('Minicurso de Spring Boot no COTIL')
     expect(titles[i - 1]).toBe('Curso Técnico em Informática (Software)')
     expect(titles[i + 1]).toBe('Cursos')

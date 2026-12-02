@@ -7,12 +7,12 @@ import { Tags } from './Tags.jsx'
 
 /**
  * Cartão de projeto. Capa e título levam ao estudo de caso; o cartão inteiro reage ao mouse.
- * `compact` (Início): capa 16:9, título h3, meta numa linha. Padrão (Projetos): capa 16:10, título h2, tipo à direita.
+ * `compact` (Início): capa 16:9, meta numa linha. Padrão (Projetos): capa 16:10, tipo à direita.
+ * Nos dois o título é h3: o cartão fica dentro de uma seção (h2) da página única.
  * Sem `cover`, a miniatura do diagrama de arquitetura (se houver) ou uma faixa baixa com o caminho substitui a capa.
  */
 export function ProjectCard({ project, compact = false }) {
   const { t, l } = useI18n()
-  const Title = compact ? 'h3' : 'h2'
   const kind = l(project.kind)
   const href = `/projects/${project.slug}`
   const diagram = project.cover ? null : findDiagram(project.slug)
@@ -49,9 +49,9 @@ export function ProjectCard({ project, compact = false }) {
             <span>{kind}</span>
           </div>
         )}
-        <Title className="card__title">
+        <h3 className="card__title">
           <Link to={href}>{l(project.title)}</Link>
-        </Title>
+        </h3>
         <p className="card__text">{l(project.summary)}</p>
         <Tags items={project.tags} />
         <div className="link-row card__links">

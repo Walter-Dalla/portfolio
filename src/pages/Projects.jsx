@@ -2,7 +2,6 @@ import { useSearchParams } from 'react-router'
 import { projectCategories, projects } from '../content/projects.js'
 import { useI18n } from '../i18n/context.js'
 import { ProjectCard } from '../components/ProjectCard.jsx'
-import { usePageTitle } from '../components/usePageTitle.js'
 import './projects.css'
 
 // O filtro vive na URL (?cat=web): o link é compartilhável e "voltar" do estudo de caso o preserva.
@@ -10,7 +9,6 @@ const FILTER_PARAM = 'cat'
 
 export function Projects() {
   const { t, l } = useI18n()
-  usePageTitle(t('projectsTitle'))
   const [searchParams, setSearchParams] = useSearchParams()
 
   // Só categorias com pelo menos um projeto viram filtro.
@@ -31,7 +29,7 @@ export function Projects() {
   return (
     <div className="container page projects">
       <section className="page-intro">
-        <h1 className="page-title">{t('projectsTitle')}</h1>
+        <h2 className="page-title">{t('projectsTitle')}</h2>
         <p className="lead">{t('projectsLead')}</p>
       </section>
 

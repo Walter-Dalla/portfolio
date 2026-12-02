@@ -181,7 +181,7 @@
   gap: 4px;
 }
 
-h4.xp__role {
+h5.xp__role {
   font-size: clamp(17px, 1.7cqi, 20px);
 }
 

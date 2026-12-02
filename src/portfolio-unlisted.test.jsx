@@ -20,7 +20,7 @@ describe('portfólio fora da lista de projetos, com colofão no rodapé', () => 
   })
 
   it('o rodapé tem o colofão e o link do código', () => {
-    renderApp('/about')
+    renderApp('/nao-existe')
     const footer = within(screen.getByRole('contentinfo'))
     expect(footer.getByRole('link', { name: 'Como este site é feito →' })).toHaveAttribute('href', '/projects/portfolio')
     const source = footer.getByRole('link', { name: 'código ↗' })
@@ -30,7 +30,7 @@ describe('portfólio fora da lista de projetos, com colofão no rodapé', () => 
 
   it('em inglês o colofão é "How this site is built →"', () => {
     localStorage.setItem('wd-lang', 'en')
-    renderApp('/about')
+    renderApp('/nao-existe')
     const footer = within(screen.getByRole('contentinfo'))
     expect(footer.getByRole('link', { name: 'How this site is built →' })).toHaveAttribute('href', '/projects/portfolio')
     expect(footer.getByRole('link', { name: 'source ↗' })).toBeInTheDocument()

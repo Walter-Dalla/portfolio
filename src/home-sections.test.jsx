@@ -20,7 +20,7 @@ const REMOVED = [
 describe('Início: só projetos em destaque e contato depois das métricas', () => {
   it('as seções numeradas são "01 · projetos em destaque" e "02 · contato"', () => {
     renderApp('/')
-    const eyebrows = [...document.querySelectorAll('main .eyebrow')].map((e) => e.textContent)
+    const eyebrows = [...document.querySelectorAll('main .home-section .eyebrow')].map((e) => e.textContent)
     expect(eyebrows).toEqual(['01 · projetos em destaque', '02 · contato'])
   })
 

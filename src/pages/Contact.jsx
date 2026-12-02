@@ -4,14 +4,12 @@ import { useI18n } from '../i18n/context.js'
 import { CopyButton } from '../components/CopyButton.jsx'
 import { DownloadIcon } from '../components/Icons.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
-import { usePageTitle } from '../components/usePageTitle.js'
 import './contact.css'
 
 const PDF_LABEL = { pt: 'pdfPt', en: 'pdfEn' }
 
 export function Contact() {
   const { t, l, lang } = useI18n()
-  usePageTitle(t('navContact'))
   const resumes = availableResumes(lang)
   const availability = l(profile.availability)
 
@@ -19,7 +17,7 @@ export function Contact() {
     <div className="container page contact">
       <section className="contact__intro">
         <span className="eyebrow">{t('navContact')}</span>
-        <h1 className="contact__title">{t('contactTitle')}</h1>
+        <h2 className="contact__title">{t('contactTitle')}</h2>
         {availability && <p className="lead">{availability}</p>}
       </section>
 

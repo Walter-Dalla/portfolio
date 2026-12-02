@@ -86,7 +86,8 @@ describe('âncora da arquitetura', () => {
     renderApp('/projects/portfolio#architecture')
     expect(arch()).toBeNull()
     window.scrollTo.mockClear()
-    await user.click(within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', { name: 'Projetos' }))
+    // A marca leva a `/`, sem âncora (os itens do menu levam a `/#secao` e rolam até ela).
+    await user.click(within(screen.getByRole('banner')).getByRole('link', { name: 'Walter Dalla' }))
     expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }))
   })
 })
