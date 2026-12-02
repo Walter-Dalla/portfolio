@@ -1,3 +1,5 @@
+import { companyLogos } from './companies.js'
+
 // Linha do tempo do currículo, da mais recente para a mais antiga.
 // Segue o CV e o LinkedIn: o texto do CV em cada idioma; o LinkedIn divide o BTG e a Assertiva em dois
 // cargos e acrescenta bullets e os freelas (traduzidos aqui para o português).
@@ -10,6 +12,8 @@
 // Título, período e nota do grupo são do site. `stage` vale só na entrada (o marcador do trilho).
 // `ai: true` num bullet ({ pt, en, ai: true }): o bullet também aparece na página /ai (Como trabalho com IA).
 // `aiOnly: true` = o bullet aparece só na página /ai, não no currículo.
+// `logo` (opcional): logo da empresa (de src/content/companies.js), à esquerda do cargo; num grupo, vai na
+// entrada quando todos os cargos são da mesma empresa, e os cargos não a repetem.
 export const experiences = [
   {
     period: { pt: '09/2025 — atual', en: '09/2025 — present' },
@@ -24,6 +28,7 @@ export const experiences = [
         period: { pt: '07/2026 — atual', en: '07/2026 — present' },
         role: { pt: 'Desenvolvedor Fullstack Sênior Orientado a IA', en: 'Senior AI-Oriented Fullstack Developer' },
         company: { pt: 'AgileEngine (EUA)', en: 'AgileEngine (US)' },
+        logo: companyLogos.agileengine,
         place: { pt: 'Remoto', en: 'Remote' },
         note: {
           pt: 'Contrato via consultoria própria (Walter Serviços de Arquitetura de Software LTDA); detalhes do cliente sob NDA.',
@@ -56,6 +61,7 @@ export const experiences = [
         period: '09/2025 — 05/2026',
         role: { pt: 'Arquiteto de Sistemas & DevOps', en: 'Systems Architect & DevOps' },
         company: 'Qyon',
+        logo: companyLogos.qyon,
         place: { pt: 'Remoto', en: 'Remote' },
         note: {
           pt: 'Arquiteto único, atuando também em DevOps e FinOps; contrato via consultoria própria (Walter Serviços de Arquitetura de Software LTDA).',
@@ -118,6 +124,7 @@ export const experiences = [
         period: '03/2025 — 08/2025',
         role: { pt: 'Arquiteto de Sistemas de TI', en: 'IT Systems Architect' },
         company: { pt: 'BTG Pactual (Banco de Investimentos)', en: 'BTG Pactual (Brazilian Investment Bank)' },
+        logo: companyLogos.btg,
         place: 'São Paulo-SP',
         note: {
           pt: 'Depois de 1 ano e 5 meses alocado na área de prevenção a fraudes do banco pela Act Digital, fui contratado diretamente pelo banco e promovido ao time de arquitetura após entregar a frente de prevenção a fraudes do projeto de latência do PIX.',
@@ -143,6 +150,7 @@ export const experiences = [
         period: '11/2023 — 03/2025',
         role: { pt: 'Desenvolvedor Backend Pleno', en: 'Mid-Level Backend Developer' },
         company: { pt: 'Act Digital (alocado no BTG Pactual)', en: 'Act Digital (outsourced at BTG Pactual)' },
+        logo: companyLogos.actDigital,
         place: 'São Paulo-SP',
         note: {
           pt: 'Desenvolvedor backend na área de prevenção a fraudes do BTG Pactual.',
@@ -189,6 +197,7 @@ export const experiences = [
           pt: 'Linx (Grupo Stone) - Software para Varejo e Food Service',
           en: 'Linx (Stone Group) - Retail & Food Software',
         },
+        logo: companyLogos.linx,
         place: { pt: 'Remoto/Bauru-SP/São Paulo-SP', en: 'Remote/Bauru-SP/São Paulo-SP' },
         note: {
           pt: "Entrei como Engenheiro de Software I (júnior) em out/2021 e fui promovido a II em jul/2022; ponto focal do time de backend no novo ecossistema de PDV para redes de alimentação (Habib's, Bob's, Rei do Mate).",
@@ -226,6 +235,7 @@ export const experiences = [
         period: '09/2020 — 10/2021',
         role: { pt: 'Desenvolvedor de Software', en: 'Software Developer' },
         company: { pt: 'Ez.Devs (Outsourcing de Software)', en: 'Ez.Devs (Software Outsourcing)' },
+        logo: companyLogos.ezDevs,
         place: { pt: 'Remoto', en: 'Remote' },
         note: {
           pt: 'Entreguei projetos para 3 clientes diferentes, incluindo 7 meses alocado no time de P&D da Linx.',
@@ -275,6 +285,7 @@ export const experiences = [
   {
     period: '10/2018 — 09/2019',
     company: 'Assertiva',
+    logo: companyLogos.assertiva,
     note: {
       pt: 'Um ano de estágio: primeiro no backend, depois no N3.',
       en: 'One year as an intern: first in backend, then on N3.',
@@ -337,32 +348,32 @@ export const experiences = [
 // Grupos de habilidades do currículo. `featured` ganha borda de acento.
 export const skillGroups = [
   {
-    label: { pt: 'ia & agentes/', en: 'ai & agents/' },
+    label: { pt: 'ia & agentes', en: 'ai & agents' },
     featured: true,
     items: [{ pt: 'Orquestração de Agentes de IA (Claude, Codex)', en: 'AI Agent Orchestration (Claude, Codex)' }],
   },
   {
-    label: { pt: 'linguagens & frameworks/', en: 'languages & frameworks/' },
+    label: { pt: 'linguagens & frameworks', en: 'languages & frameworks' },
     items: ['.NET', 'C#', 'Java', 'Node.js', 'React', 'Angular', 'Python', 'TypeScript'],
   },
   {
-    label: 'cloud & devops/',
+    label: 'cloud & devops',
     items: ['AWS', 'Azure', 'Kubernetes (AKS/EKS)', 'Docker', 'Terraform', 'CI/CD (Azure DevOps, GitHub Actions)', 'FinOps'],
   },
   {
-    label: { pt: 'mensageria & cache/', en: 'messaging & cache/' },
+    label: { pt: 'mensageria & cache', en: 'messaging & cache' },
     items: ['RabbitMQ', 'Kafka', 'Redis'],
   },
   {
-    label: { pt: 'bancos-de-dados/', en: 'databases/' },
+    label: { pt: 'bancos de dados', en: 'databases' },
     items: ['PostgreSQL', 'SQL Server', 'MySQL', 'MongoDB', 'DynamoDB'],
   },
   {
-    label: { pt: 'observabilidade/', en: 'observability/' },
+    label: { pt: 'observabilidade', en: 'observability' },
     items: ['Datadog', 'Splunk'],
   },
   {
-    label: { pt: 'arquitetura/', en: 'architecture/' },
+    label: { pt: 'arquitetura', en: 'architecture' },
     items: [{ pt: 'Arquitetura de Microsserviços', en: 'Microservices Architecture' }],
   },
 ]
