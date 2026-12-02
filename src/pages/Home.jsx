@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { company, metrics, profile, workedAt } from '../content/profile.js'
 import { projects } from '../content/projects.js'
 import { useI18n } from '../i18n/context.js'
+import { CompanyLogo } from '../components/CompanyLogo.jsx'
 import { CopyButton } from '../components/CopyButton.jsx'
 import { DownloadIcon } from '../components/Icons.jsx'
 import { Media } from '../components/Media.jsx'
@@ -86,8 +87,11 @@ export function Home() {
           {t('workedAtLabel')}
         </span>
         <ul aria-labelledby="worked-label" className="worked__list">
-          {workedAt.map((name, i) => (
-            <li key={i}>{l(name)}</li>
+          {workedAt.map((item) => (
+            <li key={item.logo}>
+              <CompanyLogo src={item.logo} />
+              {l(item.name)}
+            </li>
           ))}
         </ul>
       </div>

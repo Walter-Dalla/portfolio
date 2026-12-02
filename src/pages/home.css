@@ -130,11 +130,12 @@
   }
 }
 
-/* Faixa "Onde atuei" (workedAt), entre o hero e as métricas: rótulo e nomes numa linha. */
+/* Faixa "Onde atuei" (workedAt), entre o hero e as métricas: rótulo e empresas (logo e nome) numa linha,
+   centrados na altura da logo. */
 .worked {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 12px 32px;
   padding-bottom: clamp(32px, 4cqi, 48px);
 }
@@ -153,6 +154,12 @@
   gap: 8px 28px;
   font-weight: 500;
   color: var(--muted);
+}
+
+.worked__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .metrics {

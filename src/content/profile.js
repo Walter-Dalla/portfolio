@@ -1,3 +1,5 @@
+import { companyLogos } from './companies.js'
+
 // Dados pessoais e do topo do site. Campos `null` não aparecem na página:
 // preencha quando tiver o arquivo (ponha em public/) ou o texto.
 export const profile = {
@@ -49,9 +51,14 @@ export const resumePdf = {
   updated: { pt: '12/2026', en: '12/2026' },
 }
 
-// Faixa "Onde atuei" do Início, abaixo do hero: só os nomes, sem logos nem links.
-// Um nome é texto ou `{ pt, en }` quando muda com o idioma.
-export const workedAt = ['BTG Pactual', { pt: 'Linx (Grupo Stone)', en: 'Linx (Stone Group)' }, 'AgileEngine', 'Qyon']
+// Faixa "Onde atuei" do Início, abaixo do hero: a logo e o nome de cada empresa, sem links.
+// `name` é texto ou `{ pt, en }` quando muda com o idioma; `logo` vem de src/content/companies.js.
+export const workedAt = [
+  { name: 'BTG Pactual', logo: companyLogos.btg },
+  { name: { pt: 'Linx (Grupo Stone)', en: 'Linx (Stone Group)' }, logo: companyLogos.linx },
+  { name: 'AgileEngine', logo: companyLogos.agileengine },
+  { name: 'Qyon', logo: companyLogos.qyon },
+]
 
 // `value` é texto ou `{ pt, en }` quando a notação do número muda com o idioma.
 export const metrics = [
