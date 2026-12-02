@@ -28,7 +28,6 @@ export function Home() {
     <>
       <section className="container hero">
         <div className="hero__text">
-          <span className="eyebrow">$ whoami</span>
           <h1 className="hero__title">{profile.name}</h1>
           <p className="hero__tagline">{l(profile.tagline)}</p>
           <p className="hero__pitch">{l(profile.pitch)}</p>
