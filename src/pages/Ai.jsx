@@ -36,7 +36,6 @@ export function Ai() {
   return (
     <div className="container page ai">
       <section className="ai__intro">
-        <span className="eyebrow">$ cat ai-workflow.md</span>
         <h1 className="page-title">{t('aiTitle')}</h1>
         <p className="ai__lede">{l(aiPage.lede)}</p>
       </section>

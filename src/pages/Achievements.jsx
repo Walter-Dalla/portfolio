@@ -14,13 +14,12 @@ export function Achievements() {
   return (
     <div className="container page achievements">
       <section className="page-intro">
-        <span className="eyebrow">$ ls achievements/</span>
         <h1 className="page-title">{t('achievementsTitle')}</h1>
         <p className="lead">{t('achievementsLead')}</p>
       </section>
 
       <article className="feature">
-        <Media src={featured.photo} alt={featured.title} className="feature__media" label="~/achievements" priority />
+        <Media src={featured.photo} alt={featured.title} className="feature__media" label={t('navAchievements')} priority />
         <div className="feature__body">
           <span className="mono feature__label">{l(featured.label)}</span>
           <h2 className="feature__title">
