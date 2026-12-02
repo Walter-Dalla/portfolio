@@ -97,7 +97,7 @@ export function Home() {
           <div className="metrics__grid">
             {metrics.map((m, i) => (
               <div key={i} className="metric">
-                <span className={m.long ? 'metric__value metric__value--long' : 'metric__value'}>{l(m.value)}</span>
+                <span className="metric__value">{l(m.value)}</span>
                 <span className="metric__label">{l(m.label)}</span>
                 <span className="metric__source">{m.source}</span>
               </div>

@@ -175,23 +175,21 @@
   gap: 8px;
 }
 
+/* Os quatro valores num tamanho só, cada um numa linha. O mais largo é "7s→4,5s", medido no Chromium
+   (mono 600, -0.03em): 3,99 × a fonte a 60px e 152,8px a 38px (4,02 ×). O Chromium arredonda o avanço
+   dos glifos para o px inteiro mais próximo da fonte: 37,46px mede 146,6px e 37,51px já mede 152,6px.
+   Espaço útil da célula, de 320 a 1440px de janela: 152px no mais estreito (janela de 908px, raiz do
+   site 893px, quando a grade passa a 4 colunas de 200px), crescendo 0,225px por px de raiz até 227px
+   (container de 1200px). Daí: mínimo 37px (148,8px no texto), máximo 56px (texto de 225,9px) e
+   4.1cqi, que só chega a 37,5px (texto de 152,8px) na raiz de 915px, com a célula já em 156,9px;
+   4.2cqi passaria de 37,5px na raiz de 893px e estouraria a célula. */
 .metric__value {
   font-family: var(--mono);
-  font-size: clamp(44px, 4.6cqi, 60px);
+  font-size: clamp(37px, 4.1cqi, 56px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--accent);
-}
-
-/* Valor longo (antes → depois): fonte menor e numa linha só, sem estourar a célula (medido de
-   320 a 1440px: a célula mais estreita comporta até 27px). Mantém a altura do valor cheio, com o
-   texto embaixo, para os rótulos da linha ficarem alinhados. */
-.metric__value--long {
-  display: flex;
-  align-items: flex-end;
-  min-height: clamp(44px, 4.6cqi, 60px);
-  font-size: clamp(24px, 2.2cqi, 30px);
   white-space: nowrap;
 }
 
