@@ -1,0 +1,7 @@
+/* Logo de empresa (CompanyLogo): quadrada, com cantos arredondados e borda; não encolhe ao lado do texto. */
+.company-logo {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}

@@ -38,21 +38,11 @@ export const strings = {
   featuredEyebrow: { pt: '01 · projetos em destaque', en: '01 · featured projects' },
   featuredTitle: { pt: 'Coisas que eu construí', en: 'Things I built' },
   seeAllProjects: { pt: 'ver todos os projetos →', en: 'see all projects →' },
-  homeArchEyebrow: { pt: '02 · arquitetura', en: '02 · architecture' },
-  homeArchTitle: { pt: 'Como eu desenho sistemas', en: 'How I design systems' },
-  homeArchSystemsLabel: { pt: 'Arquitetura por sistema', en: 'Architecture by system' },
-  exploreEyebrow: { pt: '03 · explore', en: '03 · explore' },
-  exploreTitle: { pt: 'Mais sobre mim', en: 'More about me' },
-  homeContactEyebrow: { pt: '04 · contato', en: '04 · contact' },
-  exploreResume: {
-    pt: '9 cargos desde 2018 — de estágio a arquiteto, passando por BTG Pactual e Linx (Grupo Stone).',
-    en: '9 roles since 2018 — from intern to architect, including BTG Pactual and Linx (Stone Group).',
-  },
+  homeContactEyebrow: { pt: '02 · contato', en: '02 · contact' },
   exploreAbout: {
     pt: 'Como trabalho, como cheguei aqui e como meus projetos se conectam.',
     en: 'How I work, how I got here and how my projects connect.',
   },
-  exploreContact: { pt: 'E-mail, LinkedIn e GitHub.', en: 'E-mail, LinkedIn and GitHub.' },
 
   // Projetos
   readCaseStudy: { pt: 'ler estudo de caso →', en: 'read case study →' },

@@ -1,10 +1,8 @@
 import { Link } from 'react-router'
-import { architectureHref, architectureIntro, architectureSystems } from '../content/architecture.js'
-import { findDiagram } from '../content/diagrams.js'
 import { company, metrics, profile, workedAt } from '../content/profile.js'
 import { projects } from '../content/projects.js'
 import { useI18n } from '../i18n/context.js'
-import { ArchDiagram, diagramSize } from '../components/ArchDiagram.jsx'
+import { CompanyLogo } from '../components/CompanyLogo.jsx'
 import { CopyButton } from '../components/CopyButton.jsx'
 import { DownloadIcon } from '../components/Icons.jsx'
 import { Media } from '../components/Media.jsx'
@@ -14,20 +12,11 @@ import { availableResumes, resumeFileName, resumeHref } from '../components/resu
 import { usePageTitle } from '../components/usePageTitle.js'
 import './home.css'
 
-const EXPLORE = [
-  { to: '/resume', cmd: 'cat resume.md', title: 'navResume', text: 'exploreResume' },
-  { to: '/about', cmd: 'open about-me', title: 'navAbout', text: 'exploreAbout' },
-  { to: '/contact', cmd: 'ping walter', title: 'navContact', text: 'exploreContact' },
-]
-
 export function Home() {
   const { t, l, lang } = useI18n()
   usePageTitle(t('homeTitle'))
   const featured = projects.filter((p) => p.featured)
   const [resume] = availableResumes(lang)
-  // A chamada de arquitetura mostra a miniatura do primeiro sistema da lista; cada link abre o projeto já na arquitetura.
-  const firstSystem = architectureSystems[0]
-  const archPreview = firstSystem ? findDiagram(firstSystem.slug) : null
   const availability = l(profile.availability)
   const location = (
     <span className="hero__location mono">
@@ -40,7 +29,6 @@ export function Home() {
     <>
       <section className="container hero">
         <div className="hero__text">
-          <span className="eyebrow">$ whoami</span>
           <h1 className="hero__title">{profile.name}</h1>
           <p className="hero__tagline">{l(profile.tagline)}</p>
           <p className="hero__pitch">{l(profile.pitch)}</p>
@@ -99,8 +87,11 @@ export function Home() {
           {t('workedAtLabel')}
         </span>
         <ul aria-labelledby="worked-label" className="worked__list">
-          {workedAt.map((name, i) => (
-            <li key={i}>{l(name)}</li>
+          {workedAt.map((item) => (
+            <li key={item.logo}>
+              <CompanyLogo src={item.logo} />
+              {l(item.name)}
+            </li>
           ))}
         </ul>
       </div>
@@ -110,7 +101,7 @@ export function Home() {
           <div className="metrics__grid">
             {metrics.map((m, i) => (
               <div key={i} className="metric">
-                <span className={m.long ? 'metric__value metric__value--long' : 'metric__value'}>{l(m.value)}</span>
+                <span className="metric__value">{l(m.value)}</span>
                 <span className="metric__label">{l(m.label)}</span>
                 <span className="metric__source">{m.source}</span>
               </div>
@@ -129,48 +120,6 @@ export function Home() {
         <div className="grid home-projects">
           {featured.map((p) => (
             <ProjectCard key={p.slug} project={p} compact />
-          ))}
-        </div>
-      </section>
-
-      {archPreview && (
-        <section className="container home-section reveal">
-          <div className="home-arch">
-            <div className="home-arch__text">
-              <SectionHeading eyebrow={t('homeArchEyebrow')} title={t('homeArchTitle')} />
-              <p className="home-arch__lede">{l(architectureIntro.lede)}</p>
-              <ul className="home-arch__systems" aria-label={t('homeArchSystemsLabel')}>
-                {architectureSystems.map((p) => (
-                  <li key={p.slug}>
-                    <Link to={architectureHref(p.slug)} className="tag home-arch__system">
-                      {l(p.title)} <span aria-hidden="true">→</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Link
-              to={architectureHref(firstSystem.slug)}
-              className="home-arch__figure"
-              style={{ maxWidth: diagramSize(archPreview).width }}
-              tabIndex={-1}
-              aria-hidden="true"
-            >
-              <ArchDiagram diagram={archPreview} compact />
-            </Link>
-          </div>
-        </section>
-      )}
-
-      <section className="container home-section reveal">
-        <SectionHeading eyebrow={t('exploreEyebrow')} title={t('exploreTitle')} />
-        <div className="explore">
-          {EXPLORE.map((item) => (
-            <Link key={item.to} to={item.to} className="explore__card">
-              <span className="explore__cmd mono">{item.cmd}</span>
-              <span className="explore__title">{t(item.title)} →</span>
-              <span className="explore__text">{t(item.text)}</span>
-            </Link>
           ))}
         </div>
       </section>

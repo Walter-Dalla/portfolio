@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { credentials, education, experiences, languages, skillGroups } from '../content/experiences.js'
 import { company, resumePdf } from '../content/profile.js'
 import { useI18n } from '../i18n/context.js'
+import { CompanyLogo } from '../components/CompanyLogo.jsx'
 import { DownloadIcon } from '../components/Icons.jsx'
 import { Zoom } from '../components/Lightbox.jsx'
 import { useLightbox } from '../components/useLightbox.jsx'
@@ -92,19 +93,32 @@ function ResumeIndex() {
   )
 }
 
-// Um cargo: título, empresa (com local e, num grupo, o período), nota, bullets, tags e extras.
+// Cabeçalho com a logo da empresa à esquerda, quando há `logo`; sem ela, o conteúdo segue sozinho.
+function WithLogo({ logo, children }) {
+  if (!logo) return children
+  return (
+    <div className="xp__head">
+      <CompanyLogo src={logo} />
+      <div className="xp__head-text">{children}</div>
+    </div>
+  )
+}
+
+// Um cargo: logo, título, empresa (com local e, num grupo, o período), nota, bullets, tags e extras.
 function Position({ xp, as: Heading = 'h3', showPeriod = false }) {
   const { l } = useI18n()
   const place = l(xp.place)
   const bullets = xp.bullets.filter((b) => !b.aiOnly)
   return (
     <>
-      <Heading className="xp__role">{l(xp.role)}</Heading>
-      <span className="xp__company">
-        {l(xp.company)}
-        {place && ` · ${place}`}
-        {showPeriod && ` · ${l(xp.period)}`}
-      </span>
+      <WithLogo logo={xp.logo}>
+        <Heading className="xp__role">{l(xp.role)}</Heading>
+        <span className="xp__company">
+          {l(xp.company)}
+          {place && ` · ${place}`}
+          {showPeriod && ` · ${l(xp.period)}`}
+        </span>
+      </WithLogo>
       {xp.note && <span className="xp__note">{l(xp.note)}</span>}
       {bullets.length > 0 && (
         <ul className="xp__bullets">
@@ -133,7 +147,9 @@ function Experience({ xp, last }) {
         <span className={`xp__period mono${xp.stage ? ' xp__period--accent' : ''}`}>{l(xp.period)}</span>
         {xp.positions ? (
           <>
-            <h3 className="xp__group-title">{l(xp.company)}</h3>
+            <WithLogo logo={xp.logo}>
+              <h3 className="xp__group-title">{l(xp.company)}</h3>
+            </WithLogo>
             {xp.note && <span className="xp__note">{l(xp.note)}</span>}
             {xp.positions.map((pos, i) => (
               <div key={`${l(pos.company)}-${i}`} className="xp__position">
@@ -158,7 +174,6 @@ export function Resume() {
     <div className="container page resume">
       <section className="resume__intro">
         <div className="page-intro resume__intro-text">
-          <span className="eyebrow">$ cat resume.md</span>
           <h1 className="page-title">{t('resumeTitle')}</h1>
           <p className="lead">{t('resumeLead')}</p>
         </div>

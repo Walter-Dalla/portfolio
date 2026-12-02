@@ -83,13 +83,6 @@ describe('linha do tempo por vínculo', () => {
     tl.getByText('Started embedded at Linx through Ez.Devs, then was hired directly.')
     tl.getByText('09/2025 — present')
   })
-
-  it('conta cargos, não entradas, na Home', () => {
-    renderApp('/')
-    screen.getByText(
-      '9 cargos desde 2018 — de estágio a arquiteto, passando por BTG Pactual e Linx (Grupo Stone).',
-    )
-  })
 })
 
 describe('formação', () => {

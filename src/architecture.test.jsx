@@ -3,21 +3,22 @@ import { resolve } from 'node:path'
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { architectureIntro, architectureSystems } from './content/architecture.js'
 import { diagrams } from './content/diagrams.js'
+import { projects } from './content/projects.js'
 import { render as renderToHtml } from './entry-server.jsx'
 import { seoRoutes } from './seo.js'
 import { renderApp } from './test/renderApp.jsx'
 
 const navLinks = (name) => within(screen.getByRole('navigation', { name })).getAllByRole('link')
-const callout = () => screen.getByRole('heading', { level: 2, name: 'Como eu desenho sistemas' }).closest('section')
-const systemLinks = () => within(within(callout()).getByRole('list', { name: 'Arquitetura por sistema' })).getAllByRole('link')
+// Os sistemas são os projetos que têm diagrama.
+const systems = Object.keys(diagrams)
 const arch = () => document.getElementById('architecture')
 
 describe('arquitetura dentro de cada projeto', () => {
-  it('os sistemas são os projetos com diagrama, na ordem da chamada', () => {
-    expect(architectureSystems.map((p) => p.slug)).toEqual(architectureIntro.order)
-    expect(architectureIntro.order.toSorted()).toEqual(Object.keys(diagrams).toSorted())
+  it('cada diagrama é de um projeto da lista', () => {
+    const slugs = projects.map((p) => p.slug)
+    expect(systems.length).toBeGreaterThan(0)
+    expect(systems.filter((slug) => !slugs.includes(slug))).toEqual([])
   })
 
   it('não há página de arquitetura: fora do cabeçalho e do rodapé, e o endereço cai no 404', () => {
@@ -35,7 +36,7 @@ describe('arquitetura dentro de cada projeto', () => {
     expect(screen.getByRole('navigation', { name: 'Talvez você procure:' })).toBeInTheDocument()
   })
 
-  it.each(architectureIntro.order)('%s tem a arquitetura na própria página, com o painel ao lado do diagrama', (slug) => {
+  it.each(systems)('%s tem a arquitetura na própria página, com o painel ao lado do diagrama', (slug) => {
     renderApp(`/projects/${slug}`)
     expect(arch().querySelector('.arch-explorer--side')).not.toBeNull()
     expect(document.querySelectorAll('.arch-explorer')).toHaveLength(1)
@@ -54,19 +55,7 @@ describe('arquitetura dentro de cada projeto', () => {
   })
 })
 
-describe('chamada de arquitetura no Início', () => {
-  it('tem um link por sistema, que abre o projeto na arquitetura, e a miniatura decorativa', () => {
-    renderApp('/')
-    expect(systemLinks().map((a) => [a.textContent, a.getAttribute('href')])).toEqual(
-      architectureSystems.map((p) => [`${p.title.pt ?? p.title} →`, `/projects/${p.slug}#architecture`]),
-    )
-    const figure = callout().querySelector('.home-arch__figure')
-    expect(figure).toHaveAttribute('href', '/projects/goprint#architecture')
-    expect(figure.querySelector('svg[aria-hidden="true"]')).not.toBeNull()
-    expect(document.querySelector('a[href^="/architecture"]')).toBeNull()
-    expect(screen.getByText('03 · explore')).toBeInTheDocument()
-  })
-
+describe('sem página de arquitetura', () => {
   it('Projetos não tem link para uma página de arquitetura', () => {
     renderApp('/projects')
     expect(document.querySelector('a[href^="/architecture"]')).toBeNull()
@@ -84,17 +73,6 @@ describe('âncora da arquitetura', () => {
   })
   afterEach(() => {
     delete Element.prototype.scrollIntoView
-  })
-
-  it('um sistema do Início abre o projeto já na arquitetura, sem pular para o topo', async () => {
-    const user = userEvent.setup()
-    renderApp('/')
-    window.scrollTo.mockClear()
-    await user.click(systemLinks().find((a) => a.textContent.startsWith('KittyCafé')))
-    expect(screen.getByRole('heading', { level: 1, name: 'KittyCafé' })).toBeInTheDocument()
-    expect(arch().tagName).toBe('SECTION')
-    expect(scrolled).toContain(arch())
-    expect(window.scrollTo).not.toHaveBeenCalled()
   })
 
   it('abrir o endereço direto também rola até a arquitetura (no Homelab, o diagrama da capa)', () => {

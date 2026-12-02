@@ -12,7 +12,7 @@ const LABEL = {
 
 describe('Início: métrica de projetos com IA', () => {
   it('PIX em primeiro, depois −23%, 6 e 7→1', () => {
-    expect(metrics.map((m) => pick(m.value, 'pt'))).toEqual(['~7s → ~4,5s', '−23%', '6', '7→1'])
+    expect(metrics.map((m) => pick(m.value, 'pt'))).toEqual(['7s→4,5s', '−23%', '6', '7→1'])
   })
 
   it('o número acompanha os projetos com seção de IA', () => {
@@ -30,12 +30,10 @@ describe('Início: métrica de projetos com IA', () => {
     expect(within(document.querySelector('.metrics')).queryByText('8→1')).toBeNull()
   })
 
-  it('o valor do PIX segue o idioma e usa a fonte menor', () => {
-    expect(metrics.filter((m) => m.long).map((m) => pick(m.value, 'pt'))).toEqual(['~7s → ~4,5s'])
+  it('o valor do PIX segue o idioma', () => {
     renderApp('/')
-    expect(within(document.querySelector('.metrics')).getByText('~7s → ~4,5s')).toHaveClass('metric__value--long')
-    expect(within(document.querySelector('.metrics')).getByText('6')).not.toHaveClass('metric__value--long')
+    expect(within(document.querySelector('.metrics')).getByText('7s→4,5s')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'EN' }))
-    expect(within(document.querySelector('.metrics')).getByText('~7s → ~4.5s')).toBeInTheDocument()
+    expect(within(document.querySelector('.metrics')).getByText('7s→4.5s')).toBeInTheDocument()
   })
 })
