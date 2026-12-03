@@ -1,0 +1,67 @@
+.recommendations {
+  gap: 40px;
+}
+
+/* Uma coluna; duas a partir de 760px de largura do site (.site é o contêiner). */
+.recommendations__grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 760px) {
+  .recommendations__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.recommendation {
+  padding: clamp(22px, 2.6cqi, 32px);
+  gap: 20px;
+}
+
+.recommendation__quote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.recommendation__quote p {
+  margin: 0;
+}
+
+.recommendation__note {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--faint);
+}
+
+/* Quem recomendou fica no pé do cartão, alinhado entre os dois cartões da linha. */
+.recommendation__by {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recommendation__name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.recommendation__headline {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.recommendation__meta {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--faint);
+}

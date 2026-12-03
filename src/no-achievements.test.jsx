@@ -10,9 +10,9 @@ import { renderApp } from './test/renderApp.jsx'
 const GONE_KEYS = ['navAchievements', 'achievementsTitle', 'achievementsLead', 'seeProof', 'seePost', 'seeDiploma', 'aboutProject']
 
 describe('sem a seção Conquistas', () => {
-  it('SECTIONS tem só as cinco seções, todas com item no menu', () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'resume', 'projects', 'ai', 'contact'])
-    expect(SECTIONS.every((s) => s.menu === true)).toBe(true)
+  it('SECTIONS tem só as seis seções, todas com item no menu menos as Recomendações', () => {
+    expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'resume', 'recommendations', 'projects', 'ai', 'contact'])
+    expect(SECTIONS.filter((s) => s.menu !== true).map((s) => s.id)).toEqual(['recommendations'])
   })
 
   it('em / não há #achievements nem o título Conquistas acadêmicas', () => {

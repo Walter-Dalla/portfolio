@@ -6,6 +6,7 @@
 export const SECTIONS = [
   { id: 'about', key: 'navAbout', menu: true, paths: ['/about', '/sobre'] },
   { id: 'resume', key: 'navResume', menu: true, paths: ['/resume', '/curriculo'] },
+  { id: 'recommendations', key: 'recommendationsTitle', menu: false, paths: [] },
   { id: 'projects', key: 'navProjects', menu: true, paths: ['/projects', '/projetos'] },
   { id: 'ai', key: 'navAi', menu: true, page: '/ai', paths: [] },
   { id: 'contact', key: 'navContact', menu: true, paths: ['/contact', '/contato'] },

@@ -83,6 +83,12 @@ describe('menu marca a seção que está na tela', () => {
     expect(marked()).toEqual(['Início'])
   })
 
+  it('numa seção sem item no menu (Recomendações) o cabeçalho a observa e nenhum item fica marcado', () => {
+    renderApp('/')
+    expect(intersect('recommendations')).toBeGreaterThan(0)
+    expect(marked()).toEqual([])
+  })
+
   it('em /nao-existe nenhum item tem aria-current', () => {
     renderApp('/nao-existe')
     expect(marked()).toEqual([])

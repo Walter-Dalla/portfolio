@@ -5,9 +5,10 @@
 | Negócio | Código | Evite / nota |
 |---|---|---|
 | Página única | `SinglePage`, rota `/` | o site numa página (a IA tem página própria, `/ai`); "página" de Currículo, Projetos etc. é só a seção |
-| Seção | `SECTIONS` (`{ id, key, menu, page?, paths }`), `sectionHref(id)` → `/#id` | cada seção é um `<section id>`; todas têm item de menu; com `page` (só IA), a página única mostra só a chamada |
+| Seção | `SECTIONS` (`{ id, key, menu, page?, paths }`), `sectionHref(id)` → `/#id` | cada seção é um `<section id>`; todas têm item de menu, menos as Recomendações (`menu: false`); com `page` (só IA), a página única mostra só a chamada |
 | Início (home) | `Home`, topo de `/` | |
 | Currículo | `Resume`, seção `#resume` | "CV" só para o PDF |
+| Recomendações | `Recommendations`, seção `#recommendations`; dados em `recommendations` | recomendações do LinkedIn; "depoimentos" é o nome antigo da pendência |
 | Projetos | `Projects`, seção `#projects` | |
 | Como trabalho com IA | `AiPage` → `Ai standalone`, rota `/ai`; chamada `AiTeaser` na seção `#ai` | página própria; na página única só a chamada |
 | Sobre mim | `About`, seção `#about` | |

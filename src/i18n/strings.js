@@ -160,4 +160,14 @@ export const strings = {
 
   // Aviso de rolagem do explorador de arquitetura
   archScrollHint: { pt: 'arraste para o lado para ver o resto', en: 'swipe sideways to see the rest' },
+
+  // Recomendações
+  recommendationsTitle: { pt: 'Recomendações', en: 'Recommendations' },
+  recommendationsLead: {
+    pt: 'Recomendações públicas no meu LinkedIn, de quem trabalhou comigo no mesmo time.',
+    en: 'Public recommendations on my LinkedIn, from people who worked with me on the same team.',
+  },
+  recommendationRelation: { pt: 'trabalhou com Walter no mesmo time', en: 'worked with Walter on the same team' },
+  recommendationTranslated: { pt: 'Traduzido do português.', en: 'Translated from Portuguese.' },
+  recommendationsSource: { pt: 'ver no LinkedIn ↗', en: 'see on LinkedIn ↗' },
 }

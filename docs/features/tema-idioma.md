@@ -19,3 +19,4 @@ Largura estável (`StableText`, `src/i18n/StableText.jsx`): itens do menu e bot�
 - [layout.md](layout.md): os botões de tema e idioma ficam no `Header`; os itens do menu usam `StableText`.
 - [inicio.md](inicio.md): os três botões do hero usam `StableText`.
 - [seo.md](seo.md): `detectLang()` e `initialTheme()` decidem se o HTML pré-renderizado é hidratado.
+- [recomendacoes.md](recomendacoes.md): o texto original é o português; em inglês cada cartão avisa que é tradução.
