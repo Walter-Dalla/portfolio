@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useLayoutEffect } from 'react'
 import { MemoryRouter, useLocation } from 'react-router'
@@ -35,7 +35,7 @@ describe('estudo de caso em modal: foco de volta a quem abriu', () => {
 
     await user.keyboard('{Escape}')
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(card).toHaveFocus()
+    await waitFor(() => expect(card).toHaveFocus())
   })
 
   it('pelo mouse: clicar no cartão abre, o fechar fecha e o foco volta ao link do cartão', async () => {
@@ -44,6 +44,6 @@ describe('estudo de caso em modal: foco de volta a quem abriu', () => {
     await user.click(card)
     await user.click(screen.getByRole('button', { name: 'Fechar' }))
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(card).toHaveFocus()
+    await waitFor(() => expect(card).toHaveFocus())
   })
 })

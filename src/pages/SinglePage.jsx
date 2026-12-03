@@ -39,7 +39,7 @@ export function SinglePage() {
 
   // Último elemento da página que recebeu foco fora do caso (o link que o abriu). Guardado antes de abrir: no mesmo
   // commit em que o caso monta a página fica inerte e o navegador tira o foco dele, então o modal não o acharia em
-  // `document.activeElement`. Ao fechar, o modal devolve o foco a ele.
+  // `document.activeElement`.
   const openerRef = useRef(null)
   useEffect(() => {
     function onFocusIn(e) {
@@ -48,6 +48,23 @@ export function SinglePage() {
     document.addEventListener('focusin', onFocusIn)
     return () => document.removeEventListener('focusin', onFocusIn)
   }, [])
+
+  // Ao fechar o caso, o foco volta a quem o abriu. Só depois de a página deixar de ser inerte: focado antes (na
+  // limpeza do modal), o navegador derruba o foco no mesmo instante. Num quadro de animação, com uma nova tentativa
+  // no quadro seguinte se o foco não pegou.
+  const wasCaseOpen = useRef(caseOpen)
+  useEffect(() => {
+    const closed = wasCaseOpen.current && !caseOpen
+    wasCaseOpen.current = caseOpen
+    const opener = openerRef.current
+    if (!closed || !opener?.isConnected) return undefined
+    const focusOpener = (retry) => {
+      opener.focus({ preventScroll: true })
+      if (retry && document.activeElement !== opener) frame = requestAnimationFrame(() => focusOpener(false))
+    }
+    let frame = requestAnimationFrame(() => focusOpener(true))
+    return () => cancelAnimationFrame(frame)
+  }, [caseOpen])
 
   return (
     <>
@@ -62,7 +79,7 @@ export function SinglePage() {
           )
         })}
       </div>
-      <Outlet context={{ closeCase, openerRef }} />
+      <Outlet context={{ closeCase }} />
     </>
   )
 }
