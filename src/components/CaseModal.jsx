@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useOutletContext, useParams } from 'react-router'
 import { findProject } from '../content/projects.js'
 import { useI18n } from '../i18n/context.js'
@@ -17,27 +17,49 @@ export function CaseModal() {
   const { closeCase } = useOutletContext()
   const { t } = useI18n()
   const closeRef = useRef(null)
+  const sheetRef = useRef(null)
   const project = findProject(slug)
+
+  // O `closeCase` muda com o caminho (anterior/próximo); os efeitos de montagem leem o atual por aqui, sem rodar
+  // de novo (o foco voltaria para o fechar e quem abriu o caso se perderia).
+  const closeCaseRef = useRef(closeCase)
+  useLayoutEffect(() => {
+    closeCaseRef.current = closeCase
+  })
+
+  // A página de trás não rola enquanto o caso está aberto. Efeito de layout: ao fechar, o `overflow` volta antes de o
+  // Layout restaurar a posição da página (a barra de rolagem de volta muda a largura e a altura do texto).
+  useLayoutEffect(() => {
+    const { overflow } = document.body.style
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = overflow
+    }
+  }, [])
 
   useEffect(() => {
     const opener = document.activeElement
     closeRef.current?.focus()
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
     function onKey(e) {
-      if (e.key === 'Escape') closeCase()
+      // Com o visualizador de imagens aberto dentro do caso, o Esc é dele: fecha só a imagem.
+      if (e.key === 'Escape' && !sheetRef.current?.querySelector('.lightbox')) closeCaseRef.current()
     }
     document.addEventListener('keydown', onKey)
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = overflow
       // Sem rolar: ao voltar, a posição de antes já foi restaurada.
       opener?.focus?.({ preventScroll: true })
     }
-  }, [closeCase])
+  }, [])
+
+  // Anterior/próximo trocam o caso sem mexer na janela: a folha volta ao topo. Efeito de layout, antes do da
+  // rolagem no Layout, para que uma âncora do caso (#architecture) ainda role a folha depois disto.
+  useLayoutEffect(() => {
+    if (sheetRef.current) sheetRef.current.scrollTop = 0
+  }, [slug])
 
   return (
-    <div className="case-modal" role="dialog" aria-modal="true" aria-labelledby={TITLE_ID}>
+    <div ref={sheetRef} className="case-modal" role="dialog" aria-modal="true" aria-labelledby={TITLE_ID}>
       <button ref={closeRef} type="button" className="case-modal__close" onClick={closeCase} aria-label={t('lightboxClose')}>
         ×
       </button>

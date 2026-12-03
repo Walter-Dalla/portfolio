@@ -323,7 +323,9 @@ describe('cards e estudo de caso', () => {
     const dialog = screen.getByRole('dialog', { name: 'Imagem ampliada' })
     expect(within(dialog).getByRole('img')).toBeInTheDocument()
     await userEvent.keyboard('{Escape}')
-    expect(screen.queryByRole('dialog')).toBeNull()
+    // O Esc fecha só a imagem ampliada; o caso (modal) segue aberto.
+    expect(screen.queryByRole('dialog', { name: 'Imagem ampliada' })).toBeNull()
+    expect(screen.getByRole('dialog', { name: 'Ferramenta para Análise Comportamental de Insetos' })).toBeInTheDocument()
   })
 
   it('a capa do estudo de caso carrega com prioridade', () => {

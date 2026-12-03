@@ -15,8 +15,8 @@ export function Layout({ caseAsModal = false }) {
   const { t } = useI18n()
   const caseMatch = useMatch('/projects/:slug')
   const caseOpen = caseAsModal && caseMatch != null
-  // Rota nova abre no topo; "voltar" restaura a posição anterior.
-  useScrollRestoration()
+  // Rota nova abre no topo (salvo o caso aberto por cima da página); "voltar" restaura a posição anterior.
+  useScrollRestoration({ overlay: caseOpen })
 
   return (
     <div className="site">
