@@ -1,8 +1,9 @@
 import { Link } from 'react-router'
 import { metrics, profile, workedAt } from '../content/profile.js'
 import { useI18n } from '../i18n/context.js'
+import { StableText } from '../i18n/StableText.jsx'
 import { CompanyLogo } from '../components/CompanyLogo.jsx'
-import { DownloadIcon } from '../components/Icons.jsx'
+import { DownloadIcon, GithubIcon, LinkedinIcon, MailIcon } from '../components/Icons.jsx'
 import { Media } from '../components/Media.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
 import { sectionHref } from '../components/sections.js'
@@ -36,27 +37,30 @@ export function Home() {
           )}
           <div className="btn-row">
             <Link to={sectionHref('projects')} className="btn btn--primary">
-              {t('seeProjects')}
+              <StableText k="seeProjects" />
             </Link>
             <Link to={sectionHref('contact')} className="btn btn--secondary">
-              {t('heroContact')}
+              <StableText k="heroContact" />
             </Link>
             {/* Só o PDF do idioma da interface (ou o que existir); o outro fica na página Currículo. */}
             {resume && (
               <a href={resumeHref(resume)} download={resumeFileName(resume)} className="btn btn--secondary">
                 <DownloadIcon />
-                {t('downloadResume')} <span className="btn__hint">{resume.toUpperCase()}</span>
+                <StableText k="downloadResume" /> <span className="btn__hint">{resume.toUpperCase()}</span>
               </a>
             )}
           </div>
           <div className="hero__social mono">
             <a href={profile.linkedin} className="link link--text" target="_blank" rel="noreferrer">
+              <LinkedinIcon />
               linkedin ↗
             </a>
             <a href={profile.github} className="link link--text" target="_blank" rel="noreferrer">
+              <GithubIcon />
               github ↗
             </a>
             <a href={`mailto:${profile.email}`} className="link link--text">
+              <MailIcon />
               {t('email')} ↗
             </a>
           </div>
@@ -83,7 +87,7 @@ export function Home() {
         <ul aria-labelledby="worked-label" className="worked__list">
           {workedAt.map((item) => (
             <li key={item.logo}>
-              <CompanyLogo src={item.logo} />
+              <CompanyLogo src={item.logo} size={48} loading="eager" />
               {l(item.name)}
             </li>
           ))}

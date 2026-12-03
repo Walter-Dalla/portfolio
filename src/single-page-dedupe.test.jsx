@@ -25,9 +25,9 @@ describe('página única: o Início não repete o que as seções já mostram', 
     expect(section.getAllByRole('heading', { name: title })).toHaveLength(1)
   })
 
-  it('fora de #projects e de #ai nenhum título de projeto aparece como heading', () => {
+  it('fora de #projects nenhum título de projeto aparece como heading', () => {
     renderApp('/')
-    const allowed = [document.getElementById('projects'), document.getElementById('ai')]
+    const allowed = [document.getElementById('projects')]
     const outside = screen
       .getAllByRole('heading')
       .filter((h) => !allowed.some((section) => section.contains(h)))

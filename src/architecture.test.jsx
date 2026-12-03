@@ -25,10 +25,10 @@ describe('arquitetura dentro de cada projeto', () => {
     renderApp('/architecture')
     expect(navLinks('Principal').map((a) => a.textContent)).toEqual([
       'Início',
+      'Sobre',
       'Currículo',
       'Projetos',
       'IA',
-      'Sobre',
       'Contato',
     ])
     // O rodapé não tem navegação, só os contatos.

@@ -63,6 +63,25 @@
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
+/* Texto com a largura do idioma mais longo (StableText): o texto do outro idioma, invisível e sem altura, ocupa a
+   mesma coluna da grade, então a troca de idioma não muda a largura do item nem do botão. Sem `grid-area` nos
+   dois: o texto é um item anônimo, que não se posiciona, e iria para outra célula. */
+.stable-text {
+  display: inline-grid;
+}
+
+.stable-text::after {
+  content: attr(data-alt);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* Nos botões, o texto mais curto fica centrado na largura do mais longo. */
+.btn > .stable-text {
+  justify-items: center;
+}
+
 .site-header__toggles {
   display: flex;
   align-items: center;

@@ -15,7 +15,7 @@ describe('site sem fantasia de terminal', () => {
     expect(brand).toHaveClass('site-header__brand')
   })
 
-  it.each(['/projects', '/ai', '/about', '/achievements', '/contact', '/nao-existe'])(
+  it.each(['/projects', '/ai', '/about', '/contact', '/nao-existe'])(
     'em %s o conteúdo não tem comando de shell nem caminho ~/',
     async (path) => {
       renderApp(path)
@@ -43,13 +43,13 @@ describe('site sem fantasia de terminal', () => {
     expect(above.textContent).toBe(eyebrow)
   })
 
+  // Na página própria /ai o título é h1.
   it.each([
-    ['/projects', 'projects'],
-    ['/ai', 'ai'],
-    ['/achievements', 'achievements'],
-  ])('em %s o bloco do título da seção #%s não tem rótulo', (path, id) => {
+    ['/projects', 'projects', 2],
+    ['/ai', 'ai', 1],
+  ])('em %s o bloco do título da seção #%s não tem rótulo', (path, id, level) => {
     const section = renderSection(id, path)
-    const intro = section.getByRole('heading', { level: 2 }).closest('.page-intro, .ai__intro')
+    const intro = section.getByRole('heading', { level }).closest('.page-intro, .ai__intro')
     expect(intro).not.toBeNull()
     expect(intro.querySelector('.eyebrow')).toBeNull()
   })

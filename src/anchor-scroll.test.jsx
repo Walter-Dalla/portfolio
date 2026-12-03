@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from './App.jsx'
 import { renderApp } from './test/renderApp.jsx'
 
-const OLD_PATHS = ['/resume', '/projects', '/ai', '/about', '/achievements', '/contact']
+const OLD_PATHS = ['/resume', '/projects', '/about', '/achievements', '/contact']
 
 // jsdom não tem scrollIntoView nem matchMedia: os dois são postos aqui e retirados no fim.
 let scrollIntoView

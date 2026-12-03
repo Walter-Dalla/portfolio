@@ -28,7 +28,7 @@ export const profile = {
   },
 }
 
-// Empresa pela qual presto serviços como PJ. `null` esconde os blocos em Currículo e Contato.
+// Empresa pela qual presto serviços como PJ. `null` esconde o bloco em Contato.
 export const company = {
   name: 'Walter Serviços de Arquitetura de Software LTDA',
   cnpj: '62.427.598/0001-57',
@@ -58,6 +58,9 @@ export const workedAt = [
   { name: { pt: 'Linx (Grupo Stone)', en: 'Linx (Stone Group)' }, logo: companyLogos.linx },
   { name: 'AgileEngine', logo: companyLogos.agileengine },
   { name: 'Qyon', logo: companyLogos.qyon },
+  { name: 'Act Digital', logo: companyLogos.actDigital },
+  { name: 'Ez.Devs', logo: companyLogos.ezDevs },
+  { name: 'Assertiva', logo: companyLogos.assertiva },
 ]
 
 // `value` é texto ou `{ pt, en }` quando a notação do número muda com o idioma.

@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { company, profile } from '../content/profile.js'
 import { useI18n } from '../i18n/context.js'
 import { CopyButton } from '../components/CopyButton.jsx'
-import { DownloadIcon } from '../components/Icons.jsx'
+import { DownloadIcon, GithubIcon, LinkedinIcon } from '../components/Icons.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
 import { sectionHref } from '../components/sections.js'
 import './contact.css'
@@ -64,11 +64,17 @@ export function Contact() {
 
       <div className="contact__grid">
         <a href={profile.linkedin} className="contact__card" target="_blank" rel="noreferrer">
-          <span className="mono contact__card-label">linkedin</span>
+          <span className="mono contact__card-label">
+            <LinkedinIcon />
+            linkedin
+          </span>
           <span className="contact__card-value">{profile.linkedinHandle} ↗</span>
         </a>
         <a href={profile.github} className="contact__card" target="_blank" rel="noreferrer">
-          <span className="mono contact__card-label">github</span>
+          <span className="mono contact__card-label">
+            <GithubIcon />
+            github
+          </span>
           <span className="contact__card-value">{profile.githubHandle} ↗</span>
         </a>
         <div className="contact__card">
@@ -77,14 +83,21 @@ export function Contact() {
             {profile.location} · {profile.timezone}
           </span>
         </div>
-        {company && (
-          <div className="contact__card">
-            <span className="mono contact__card-label">{t('companyLabel')}</span>
-            <span className="contact__card-value">{company.name}</span>
-            <span className="mono contact__card-meta">CNPJ {company.cnpj}</span>
-          </div>
-        )}
       </div>
+
+      {company && (
+        <section className="contact__company card--accent" aria-labelledby="contato-empresa">
+          <span className="eyebrow">{t('companyLabel')}</span>
+          <h3 id="contato-empresa" className="contact__company-name">
+            {company.name}
+          </h3>
+          <span className="contact__company-meta">
+            CNPJ <span className="mono">{company.cnpj}</span> · {company.location}
+          </span>
+          <p className="contact__company-text">{l(company.text)}</p>
+          <span className="contact__company-note">{l(company.activity)}</span>
+        </section>
+      )}
     </div>
   )
 }

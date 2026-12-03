@@ -1,15 +1,73 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router'
 
-// Posição de rolagem de cada entrada do histórico (chave do react-router), só nesta sessão.
+// Posição de rolagem de cada entrada do histórico (chave do react-router) guardada nesta carga da página.
 const positions = new Map()
+// As mesmas posições espelhadas na sessão da aba, para valerem depois de recarregar ou de voltar de outro site:
+// `{ <chave do histórico>: <scrollY> }`.
+const STORAGE_KEY = 'wd-scroll'
+// Posições lidas da sessão na primeira consulta (de cargas anteriores da página); `null` = ainda não lidas.
+let storedPositions = null
 // Âncora da rota atual, para o realinhamento depois das fontes saber se a pessoa ainda está nela.
 let currentHash = ''
 
-// Esquece as posições guardadas. Para testes: no MemoryRouter a primeira entrada tem sempre a chave `default`, e uma
-// posição guardada num teste seria restaurada no seguinte.
+// sessionStorage pode lançar (cookies bloqueados) ou trazer lixo: só um objeto simples com números finitos ≥ 0 vale.
+function readStoredPositions() {
+  const result = new Map()
+  try {
+    const parsed = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY))
+    if (parsed === null || typeof parsed !== 'object' || Object.getPrototypeOf(parsed) !== Object.prototype) return result
+    for (const [key, value] of Object.entries(parsed)) {
+      if (typeof value === 'number' && Number.isFinite(value) && value >= 0) result.set(key, value)
+    }
+  } catch {
+    /* sem posições da sessão */
+  }
+  return result
+}
+
+function sessionPositions() {
+  storedPositions ??= readStoredPositions()
+  return storedPositions
+}
+
+function savePosition(key, top) {
+  if (positions.get(key) === top) return
+  positions.set(key, top)
+  const all = Object.fromEntries([...sessionPositions(), ...positions])
+  try {
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(all))
+  } catch {
+    /* cota cheia ou armazenamento bloqueado: a posição vale só nesta carga */
+  }
+}
+
+// A posição da sessão só vale quando esta carga do documento é recarregar ou voltar/avançar. Numa carga nova a
+// primeira entrada tem sempre a chave `default`, e a posição guardada seria a de uma visita anterior na mesma aba.
+function restoresFromSession() {
+  try {
+    const type = window.performance?.getEntriesByType?.('navigation')?.[0]?.type
+    return type === 'reload' || type === 'back_forward'
+  } catch {
+    return false
+  }
+}
+
+function savedPosition(key) {
+  if (positions.has(key)) return positions.get(key)
+  return restoresFromSession() ? sessionPositions().get(key) : undefined
+}
+
+// Esquece as posições guardadas, também as da sessão. Para testes: no MemoryRouter a primeira entrada tem sempre a
+// chave `default`, e uma posição guardada num teste seria restaurada no seguinte.
 export function clearScrollPositions() {
   positions.clear()
+  storedPositions = null
+  try {
+    window.sessionStorage.removeItem(STORAGE_KEY)
+  } catch {
+    /* nada a limpar */
+  }
 }
 
 // Rola até o elemento da âncora (#secao). O router não faz isso sozinho ao navegar para /pagina#secao.
@@ -38,9 +96,16 @@ function prefersReducedMotion() {
   return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)
 }
 
+// Leva a janela ao topo da página; suave, salvo `prefers-reduced-motion`. Para o Início e a marca do cabeçalho: em /
+// o caminho não muda (só a âncora ou a query), então a rolagem não pode depender da troca de rota.
+export function scrollToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' })
+}
+
 /**
  * Página nova abre no topo, ou na âncora (#secao) quando o link traz uma; "voltar"/"avançar" restaura a posição
- * em que a pessoa estava. Trocar só a query (?cat=…) não mexe na rolagem.
+ * em que a pessoa estava, também depois de recarregar (posições na sessão da aba). Trocar só a query (?cat=…) não
+ * mexe na rolagem.
  * Clique num link para uma âncora da página em que a pessoa já está (o menu da página única) rola suave até a
  * seção, salvo `prefers-reduced-motion`; primeira carga, voltar/avançar e chegada de outra página pulam direto.
  * `overlay`: a rota atual abre por cima da página (estudo de caso em modal). Aí o caminho novo sem âncora não leva a
@@ -58,12 +123,23 @@ export function useScrollRestoration({ overlay = false } = {}) {
     currentKey.current = location.key
   }, [location.key])
 
+  // O app restaura a rolagem sozinho: a restauração do navegador rodaria depois da dele e deslocaria a página (ao
+  // fechar um caso no celular, por exemplo).
+  useEffect(() => {
+    const { history } = window
+    const previous = history.scrollRestoration
+    history.scrollRestoration = 'manual'
+    return () => {
+      history.scrollRestoration = previous
+    }
+  }, [])
+
   useEffect(() => {
     let frame = 0
     function onScroll() {
       const key = currentKey.current
       cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => positions.set(key, window.scrollY))
+      frame = requestAnimationFrame(() => savePosition(key, window.scrollY))
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
@@ -77,7 +153,7 @@ export function useScrollRestoration({ overlay = false } = {}) {
     const pathChanged = lastPath.current !== location.pathname
     lastPath.current = location.pathname
     if (navigationType === 'POP') {
-      const saved = positions.get(location.key)
+      const saved = savedPosition(location.key)
       if (saved != null) window.scrollTo?.({ top: saved, left: 0, behavior: 'instant' })
       // Primeira carga já com âncora: a seção só existe depois que a página é desenhada.
       else scrollToHash(location.hash, 'instant')

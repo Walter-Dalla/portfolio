@@ -5,9 +5,10 @@ import { strings } from './i18n/strings.js'
 import { redirectRoutes, seoRoutes } from './seo.js'
 
 describe('SEO da página única', () => {
-  it('as rotas pré-renderizadas são / e os estudos de caso', () => {
+  it('as rotas pré-renderizadas são /, /ai e os estudos de caso', () => {
     expect(seoRoutes().map((r) => r.path)).toEqual([
       '/',
+      '/ai',
       ...projects.map((p) => `/projects/${p.slug}`),
       ...unlistedProjects.map((p) => `/projects/${p.slug}`),
     ])
@@ -15,12 +16,11 @@ describe('SEO da página única', () => {
 
   it('os caminhos em inglês das antigas páginas levam à âncora da seção', () => {
     expect(redirectRoutes()).toEqual([
+      { path: '/about', to: '/#about' },
       { path: '/resume', to: '/#resume' },
       { path: '/projects', to: '/#projects' },
-      { path: '/ai', to: '/#ai' },
-      { path: '/about', to: '/#about' },
-      { path: '/achievements', to: '/#achievements' },
       { path: '/contact', to: '/#contact' },
+      { path: '/achievements', to: '/#formacao' },
     ])
   })
 

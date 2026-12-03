@@ -24,9 +24,9 @@ describe('seo de projeto fora da lista', () => {
     expect(marked.sort()).toEqual([...unlisted].sort())
   })
 
-  // Só a página única é indexável: os estudos de caso, listados ou não, têm `/` como canonical.
-  it('o sitemap só tem /', () => {
-    expect(sitemapRoutes().map((r) => r.path)).toEqual(['/'])
+  // Só a página única e a página /ai são indexáveis: os estudos de caso, listados ou não, têm `/` como canonical.
+  it('o sitemap tem só / e /ai', () => {
+    expect(sitemapRoutes().map((r) => r.path)).toEqual(['/', '/ai'])
   })
 
   it('as páginas fora da lista pré-renderizam', () => {

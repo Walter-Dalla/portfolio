@@ -28,19 +28,23 @@ const aiProjects = projects
   .sort((a, b) => rank(a.p.slug) - rank(b.p.slug) || a.i - b.i)
   .map(({ p }) => p)
 
-export function Ai() {
+// `standalone`: desenhada na página própria (/ai), com o título em h1 e os de dentro um nível acima.
+export function Ai({ standalone = false }) {
   const { t, l } = useI18n()
   const harness = findProject(HARNESS_SLUG)
+  const Title = standalone ? 'h1' : 'h2'
+  const part = standalone ? 'h2' : 'h3'
+  const CardTitle = standalone ? 'h3' : 'h4'
 
   return (
     <div className="container page ai">
       <section className="ai__intro">
-        <h2 className="page-title">{t('aiTitle')}</h2>
+        <Title className="page-title">{t('aiTitle')}</Title>
         <p className="ai__lede">{l(aiPage.lede)}</p>
       </section>
 
       <section className="ai__section">
-        <SectionHeading as="h3" eyebrow={t('aiWorkEyebrow')} title={t('aiWorkTitle')} />
+        <SectionHeading as={part} eyebrow={t('aiWorkEyebrow')} title={t('aiWorkTitle')} />
         <ul className="ai-work">
           {aiWork.map(({ position, bullets }, i) => (
             <li key={i} className="ai-work__item">
@@ -62,7 +66,7 @@ export function Ai() {
 
       {harness && (
         <section className="ai__section">
-          <SectionHeading as="h3" eyebrow={t('aiHarnessEyebrow')} title={t('aiHarnessTitle')} />
+          <SectionHeading as={part} eyebrow={t('aiHarnessEyebrow')} title={t('aiHarnessTitle')} />
           <p className="ai__p">{l(harness.summary)}</p>
           {aiPage.harness.map((paragraph, i) => (
             <p key={i} className="ai__p">
@@ -77,12 +81,12 @@ export function Ai() {
 
       {aiProjects.length > 0 && (
         <section className="ai__section">
-          <SectionHeading as="h3" eyebrow={t('aiProjectsEyebrow')} title={t('aiProjectsTitle')} />
+          <SectionHeading as={part} eyebrow={t('aiProjectsEyebrow')} title={t('aiProjectsTitle')} />
           <div className="grid ai-projects">
             {aiProjects.map((project) => (
               <article key={project.slug} className="card">
                 <div className="card__body">
-                  <h4 className="card__title">{l(project.title)}</h4>
+                  <CardTitle className="card__title">{l(project.title)}</CardTitle>
                   <p className="card__text">{l(project.ai)}</p>
                   <div className="link-row card__links">
                     <Link to={`/projects/${project.slug}`} className="link">

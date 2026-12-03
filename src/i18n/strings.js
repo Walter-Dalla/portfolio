@@ -7,7 +7,6 @@ export const strings = {
   navResume: { pt: 'Currículo', en: 'Resume' },
   navProjects: { pt: 'Projetos', en: 'Projects' },
   navAi: { pt: 'IA', en: 'AI' },
-  navAchievements: { pt: 'Conquistas', en: 'Achievements' },
   navAbout: { pt: 'Sobre', en: 'About' },
   navContact: { pt: 'Contato', en: 'Contact' },
   langLabel: { pt: 'Idioma', en: 'Language' },
@@ -104,17 +103,14 @@ export const strings = {
   resumePdfUpdated: { pt: 'PDF · atualizado em', en: 'PDF · updated' },
   resumeIndexLabel: { pt: 'Seções do currículo', en: 'Resume sections' },
   experienceEyebrow: { pt: '01 · experiência', en: '01 · experience' },
-  experienceTitle: { pt: 'Linha do tempo', en: 'Timeline' },
   skillsEyebrow: { pt: '02 · habilidades', en: '02 · skills' },
-  skillsTitle: { pt: 'Stack', en: 'Stack' },
   educationEyebrow: { pt: '03 · formação', en: '03 · education' },
-  educationTitle: { pt: 'Formação', en: 'Education' },
   languagesLabel: { pt: 'idiomas', en: 'languages' },
-  companyEyebrow: { pt: '04 · empresa', en: '04 · company' },
-  companyTitle: { pt: 'Atendimento como PJ', en: 'Contracting through my company' },
   companyLabel: { pt: 'empresa (PJ)', en: 'company' },
   certificationsLabel: { pt: 'cursos', en: 'courses' },
   seeCredential: { pt: 'ver credencial ↗', en: 'see credential ↗' },
+  showMore: { pt: 'ver mais', en: 'show more' },
+  showLess: { pt: 'ver menos', en: 'show less' },
   resumeCtaText: {
     pt: 'Versões em PDF, prontas para enviar ao seu time.',
     en: 'PDF versions, ready to share with your team.',
@@ -122,25 +118,12 @@ export const strings = {
   pdfPt: { pt: 'Baixar PDF · PT', en: 'Download PDF · PT' },
   pdfEn: { pt: 'Download PDF · EN', en: 'Download PDF · EN' },
 
-  // Conquistas
-  achievementsTitle: { pt: 'Conquistas acadêmicas', en: 'Academic achievements' },
-  achievementsLead: {
-    pt: 'Formação, pesquisa e cursos.',
-    en: 'Education, research and courses.',
-  },
-  seeProof: { pt: 'ver comprovante ↗', en: 'see proof ↗' },
-  seePost: { pt: 'ver publicação ↗', en: 'see post ↗' },
-  seeDiploma: { pt: 'ver diploma ↗', en: 'see diploma ↗' },
-  aboutProject: { pt: 'sobre o projeto →', en: 'about the project →' },
-
   // Sobre
   aboutTitle: { pt: 'Oi, eu sou o Walter.', en: "Hi, I'm Walter." },
   quickFacts: { pt: 'fatos rápidos', en: 'quick facts' },
   quickFactsLabel: { pt: 'Fatos rápidos', en: 'Quick facts' },
   galleryEyebrow: { pt: '01 · galeria', en: '01 · gallery' },
   galleryTitle: { pt: 'Fora do trabalho', en: 'Outside work' },
-  storyEyebrow: { pt: '02 · história', en: '02 · story' },
-  storyTitle: { pt: 'Como cheguei aqui', en: 'How I got here' },
 
   // Contato
   contactTitle: { pt: 'Vamos conversar.', en: "Let's talk." },
@@ -160,6 +143,7 @@ export const strings = {
   aiProjectsTitle: { pt: 'Nos meus projetos', en: 'In my projects' },
   aiSeeResume: { pt: 'ver no currículo →', en: 'see in resume →' },
   aiSeeProject: { pt: 'ver o projeto →', en: 'see the project →' },
+  aiTeaserLink: { pt: 'ver como trabalho com IA →', en: 'see how I work with AI →' },
 
   // 404
   notFoundTitle: { pt: 'Página não encontrada', en: 'Page not found' },

@@ -92,7 +92,7 @@ describe('formação', () => {
       level: 4,
       name: 'Bacharelado em Sistemas de Informação (equivalente a Ciência da Computação)',
     })
-    resume.getByText('COTIL / UNICAMP (Universidade Estadual de Campinas) · Limeira-SP')
+    expect(resume.getAllByText('COTIL / UNICAMP (Universidade Estadual de Campinas) · Limeira-SP')).toHaveLength(2)
   })
 
   it('segue o CV em inglês', () => {

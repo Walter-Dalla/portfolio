@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { pickAnchor, restoreAnchor } from './anchor.js'
 import { LANG_KEY, LANGS, LanguageContext, pick } from './context.js'
 import { detectLang } from './detect.js'
 import { strings } from './strings.js'
@@ -18,9 +19,21 @@ export function LanguageProvider({ children }) {
     document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR'
   }, [lang])
 
+  // A troca de idioma mantém na tela o bloco que a pessoa lia: guardado antes da troca, reposto depois dela,
+  // antes da pintura.
+  const langRef = useRef(lang)
+  const anchorRef = useRef(null)
+  useLayoutEffect(() => {
+    langRef.current = lang
+    restoreAnchor(anchorRef.current)
+    anchorRef.current = null
+  }, [lang])
+
   const setLang = useCallback((next) => {
     if (!LANGS.includes(next)) return
     writeStored(LANG_KEY, next)
+    if (next === langRef.current) return
+    anchorRef.current = pickAnchor()
     setLangState(next)
   }, [])
 

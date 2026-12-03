@@ -11,13 +11,13 @@ const flaggedBullets = experiences.flatMap((entry) => entry.positions ?? [entry]
 describe('página Como trabalho com IA', () => {
   it('mostra o título em português', () => {
     const ai = renderSection('ai', '/ai')
-    expect(ai.getByRole('heading', { level: 2, name: 'Como trabalho com IA' })).toBeInTheDocument()
+    expect(ai.getByRole('heading', { level: 1, name: 'Como trabalho com IA' })).toBeInTheDocument()
   })
 
   it('mostra o título em inglês', () => {
     localStorage.setItem('wd-lang', 'en')
     const ai = renderSection('ai', '/ai')
-    expect(ai.getByRole('heading', { level: 2, name: 'How I work with AI' })).toBeInTheDocument()
+    expect(ai.getByRole('heading', { level: 1, name: 'How I work with AI' })).toBeInTheDocument()
   })
 
   it('abre com a frase do Sobre, sem texto novo', () => {
@@ -51,7 +51,7 @@ describe('página Como trabalho com IA', () => {
   it('mostra os outros projetos com texto de IA, na ordem definida', () => {
     renderApp('/ai')
     const grid = document.querySelector('.ai-projects')
-    const titles = within(grid).getAllByRole('heading', { level: 4 })
+    const titles = within(grid).getAllByRole('heading', { level: 3 })
     expect(titles.map((h) => h.textContent)).toEqual([
       'KittyCafé',
       'Cartas Malfaladas',

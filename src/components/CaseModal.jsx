@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { useOutletContext, useParams } from 'react-router'
+import { Link, useOutletContext, useParams } from 'react-router'
 import { findProject } from '../content/projects.js'
 import { useI18n } from '../i18n/context.js'
 import { Project } from '../pages/ProjectDetail.jsx'
@@ -8,7 +8,7 @@ import './case-modal.css'
 const TITLE_ID = 'case-modal-title'
 
 /**
- * Estudo de caso aberto como modal (folha de tela cheia) sobre a página única, na rota `/projects/:slug`.
+ * Estudo de caso aberto como modal (folha sobre um fundo escurecido) sobre a página única, na rota `/projects/:slug`.
  * O fechar recebe o foco ao abrir (a página única o devolve a quem abriu ao fechar); Esc fecha; a página de trás
  * não rola.
  * `closeCase` vem da página única (Outlet), que sabe se fechar é voltar no histórico ou ir à seção Projetos.
@@ -56,21 +56,56 @@ export function CaseModal() {
     if (sheetRef.current) sheetRef.current.scrollTop = 0
   }, [slug])
 
+  // O diálogo é também o fundo escurecido: clicar nele, fora da folha, fecha o caso.
+  const onBackdropClick = (e) => {
+    if (e.target === e.currentTarget) closeCase()
+  }
+
+  // Um link de âncora da página (`#algo`) só rola a folha até o alvo: empilhar uma entrada no histórico faria o
+  // fechar (que volta no histórico) cair de novo no caso aberto.
+  const onSheetClick = (e) => {
+    const link = e.target.closest?.('a[href^="#"]')
+    if (!link) return
+    e.preventDefault()
+    const target = document.getElementById(link.getAttribute('href').slice(1))
+    if (target && sheetRef.current?.contains(target)) target.scrollIntoView({ block: 'start' })
+  }
+
+  // A volta para a lista fecha o caso em vez de navegar.
+  const closeLink = (e) => {
+    e.preventDefault()
+    closeCase()
+  }
+
   return (
-    <div ref={sheetRef} className="case-modal" role="dialog" aria-modal="true" aria-labelledby={TITLE_ID}>
-      <button ref={closeRef} type="button" className="case-modal__close" onClick={closeCase} aria-label={t('lightboxClose')}>
-        ×
-      </button>
-      {project ? (
-        // `key` zera o estado (visualizador, índice) ao trocar de caso.
-        <Project key={project.slug} project={project} titleId={TITLE_ID} onClose={closeCase} />
-      ) : (
-        <div className="container page">
-          <p id={TITLE_ID} className="lead">
-            {t('projectNotFound')}
-          </p>
+    <div
+      ref={sheetRef}
+      className="case-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={TITLE_ID}
+      onClick={onBackdropClick}
+    >
+      <div className="case-modal__sheet" onClick={onSheetClick}>
+        <div className="case-modal__bar">
+          <Link to="/projects" className="link link--text case-modal__back" onClick={closeLink}>
+            {t('backToProjects')}
+          </Link>
+          <button ref={closeRef} type="button" className="case-modal__close" onClick={closeCase}>
+            {t('lightboxClose')} <span aria-hidden="true">×</span>
+          </button>
         </div>
-      )}
+        {project ? (
+          // `key` zera o estado (visualizador, índice) ao trocar de caso.
+          <Project key={project.slug} project={project} titleId={TITLE_ID} onClose={closeCase} />
+        ) : (
+          <div className="container page">
+            <p id={TITLE_ID} className="lead">
+              {t('projectNotFound')}
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
