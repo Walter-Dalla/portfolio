@@ -38,3 +38,4 @@ Sem `.codegraph/`: `grep`/`Read` em `src/` [check.py]
 ## Limits
 Só frontend por enquanto: nenhum backend, API ou banco [owner]
 Nenhum agente toca a porta `3000` do dono, segredos ou arquivos fora do repo e do scratchpad [inferred]
+Ler (nunca escrever) um repositório irmão que uma pendência cita, para conferir a premissa, é permitido [retro pending-002-123]

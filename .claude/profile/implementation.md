@@ -25,6 +25,11 @@ jsdom ignora `inert`, foco do navegador, carga de fontes e reflow: foco ao fecha
 Largura de texto no Chromium não é linear no tamanho da fonte (salta a cada .5px): conferir um `clamp` calculado no limite onde a grade muda, ±1px [retro inicio-para-rh]
 Renomear tag JSX por `sed`: depois, `grep '</\?hN'` no arquivo (o fechamento em outra linha quebra a suíte inteira) [retro inicio-para-rh]
 Valores de dentro de um teste: escrever JSON em `.impl/<slug>/proto/`; o stdout do `npx vitest` chega condensado [retro inicio-para-rh]
+Suíte vermelha só com "Test timed out" com a máquina carregada (lanes em paralelo): repetir uma vez antes de tratar como falha; `testTimeout` é 15 s em `vite.config.js` [retro pending-002-123]
+Antes de fechar `Owns:`: `git grep` em `src/*.test.jsx` dos valores renderizados que o item muda (rótulos de menu, ordem, texto que um dado novo duplica) e da saída das funções derivadas (`sitemapRoutes`, `redirectRoutes`) [retro pending-002-123]
+Item de conteúdo (`src/content/*.js`): `npm test` inteiro antes do commit (~25 s), não só os testes da área [retro pending-002-123]
+Limite pela largura do site: preferir `@container` em `.site` (já `container-type: inline-size`) à media query com +15px [retro pending-002-123]
+Rolagem no Chromium: medir depois de `document.fonts.status === 'loaded'`; código de reancoragem se confere também com `*{overflow-anchor:none}` injetado (a ancoragem nativa esconde o caminho do código) [retro pending-002-123]
 
 ## Checks
 `npm run lint` — por item e no QA final [package.json]
@@ -47,6 +52,9 @@ Sempre: `CLAUDE.md` [CLAUDE.md]
 Quando a tarefa toca uma área: o arquivo de `_common § Docs` correspondente [inferred]
 
 ## Visual or e2e QA
+Posição de rolagem com clique: `cdp.mjs` `click` rola o alvo para a vista (no cabeçalho fixo, rola a página); usar `{"eval": "document.querySelector(…).click()"}` [retro pending-002-123]
+Hidratação só aparece no HTML pré-renderizado: `npm run build` e `npx vite preview --port <porta de QA> --strictPort` [retro pending-002-123]
+Print de elemento: rolar até ele e esperar o fim do fade de entrada (opacidade 1) antes do `shot` [retro pending-002-123]
 Print headless do Chromium (`_common § Toolchain`) contra o serviço descartável, desktop `1440x900` e mobile `390x844`, temas claro e escuro [inferred]
 Cada rota tocada × os dois tamanhos × os dois temas; combinação não rodada vai ao relatório como "não conferida" [retro pendencias-site]
 Medir posições antes do print de página inteira (o print muda o layout); print por área tocada (seletor), página inteira só como arquivo [retro pendencias]
@@ -66,5 +74,6 @@ Changelog: — · Status de features: — · Pendências do dono: `pending/` (mo
 — [skill default]
 
 ## Worktree commands
+Versão antiga de um arquivo: `git -C <wt> grep -n <padrão> <rev> -- <arquivo>` ou `git show <rev>:<arquivo> | sed -n '<a>,<b>p'`; `git show <rev>:<arquivo>` inteiro custa contexto [retro pending-002-123]
 O worktree não tem `node_modules`: `npx vitest` e `npm run lint` resolvem pelo do clone; `npm run build` também roda (medido 2026-11-10) [enricher retro]
 `git -C` recebe o caminho absoluto do worktree, nunca `.` (o guard recusa) [retro ajustes-sessao]
