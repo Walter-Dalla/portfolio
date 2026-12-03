@@ -4,11 +4,21 @@ import { useI18n } from '../i18n/context.js'
 import { useTheme } from '../theme/context.js'
 import { MenuIcon, MoonIcon, SunIcon, XIcon } from './Icons.jsx'
 import { NAV_ITEMS } from './nav.js'
+import { SECTIONS, sectionHref } from './sections.js'
+import { useActiveSection } from './useActiveSection.js'
+
+// Seções com item no menu. Constante de módulo: a lista não muda entre renders, então o observador
+// só é refeito quando a rota muda.
+const MENU_SECTION_IDS = SECTIONS.filter((s) => s.menu).map((s) => s.id)
 
 export function Header() {
   const { t, lang, setLang } = useI18n()
   const { theme, toggleTheme } = useTheme()
   const { pathname } = useLocation()
+  // O item da seção que está na tela fica marcado; no topo da página única, o Início. Fora de / (404,
+  // página de projeto) nenhum. O `pathname` faz o cabeçalho, que não remonta, observar a página nova.
+  const activeSection = useActiveSection(MENU_SECTION_IDS, pathname)
+  const currentTo = pathname !== '/' ? null : activeSection ? sectionHref(activeSection) : '/'
   // No celular a navegação fica num menu; no desktop ela está sempre visível (CSS).
   // O menu guarda a rota em que foi aberto: trocar de página fecha sem precisar de efeito. Os itens levam a
   // âncoras da mesma página (o caminho não muda), então o clique num item também fecha.
@@ -33,11 +43,21 @@ export function Header() {
         </Link>
         <div className="site-header__tools">
           <nav id="site-nav" aria-label={t('navLabel')} className="site-nav">
-            {NAV_ITEMS.map((item) => (
-              <Link key={item.to} to={item.to} className="site-nav__link" onClick={() => setOpenAt(null)}>
-                {t(item.key)}
-              </Link>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              // aria-current "true" e não "page": os itens são partes da mesma página, como no índice do currículo.
+              const current = item.to === currentTo
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={current ? 'site-nav__link active' : 'site-nav__link'}
+                  aria-current={current ? 'true' : undefined}
+                  onClick={() => setOpenAt(null)}
+                >
+                  {t(item.key)}
+                </Link>
+              )
+            })}
           </nav>
           <div className="site-header__toggles">
             <div role="group" aria-label={t('langLabel')} className="lang-toggle">

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { credentials, education, experiences, languages, skillGroups } from '../content/experiences.js'
 import { company, resumePdf } from '../content/profile.js'
@@ -9,6 +8,7 @@ import { Zoom } from '../components/Lightbox.jsx'
 import { useLightbox } from '../components/useLightbox.jsx'
 import { Media } from '../components/Media.jsx'
 import { Rich } from '../components/Rich.jsx'
+import { useActiveSection } from '../components/useActiveSection.js'
 import { SectionHeading } from '../components/SectionHeading.jsx'
 import { Tags } from '../components/Tags.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
@@ -52,27 +52,6 @@ const SECTIONS = [
   { id: 'formacao', key: 'educationEyebrow' },
   { id: 'empresa', key: 'companyEyebrow', when: () => Boolean(company) },
 ]
-
-/** Id da seção que ocupa o topo da tela, para destacar a chip do índice. */
-function useActiveSection(ids) {
-  const [active, setActive] = useState(null)
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return undefined
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.find((e) => e.isIntersecting)
-        if (hit) setActive(hit.target.id)
-      },
-      { rootMargin: '-20% 0px -70% 0px' },
-    )
-    ids.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-    return () => observer.disconnect()
-  }, [ids])
-  return active
-}
 
 function ResumeIndex() {
   const { t } = useI18n()
