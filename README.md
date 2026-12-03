@@ -1,7 +1,7 @@
 # Portfólio — Walter Dalla
 
-Site de portfólio de Walter Dalla Torre Neto: início, currículo, projetos (com estudos de caso e a
-arquitetura de cada sistema em diagrama interativo), conquistas, sobre e contato. Tema escuro/claro e idioma PT/EN. Só frontend: SPA estática.
+Site de portfólio de Walter Dalla Torre Neto: uma página só, com início, currículo, projetos (estudos de caso em modal, com a
+arquitetura de cada sistema em diagrama interativo), IA, sobre, conquistas e contato. Tema escuro/claro e idioma PT/EN. Só frontend: SPA estática.
 
 Stack: React 19, React Router 8, Vite 8, Vitest + Testing Library, ESLint.
 
@@ -30,11 +30,12 @@ fazer o bloco surgir.
 | Experiências e habilidades | `src/content/experiences.js` |
 | Projetos, capas, estudos de caso, galeria, resumo, decisões, stack por camada, números da ficha | `src/content/projects.js` |
 | Diagramas de arquitetura dos projetos (componentes, o detalhe e as tecnologias de cada um) | `src/content/diagrams.js` |
-| Chamada "Como eu desenho sistemas" do Início (texto e ordem dos sistemas) | `src/content/architecture.js` |
 | Página "Como trabalho com IA" (`lede` e ordem dos projetos) | `src/content/ai.js` |
 | Conquistas, diplomas, comprovantes | `src/content/achievements.js` |
 | Texto pessoal, fatos rápidos, galeria, história | `src/content/about.js` |
 | Prévia do link ao compartilhar (título, descrição, imagem 1200×630) | `index.html` (tags `og:`/`twitter:`) e `public/og.png` |
+| Fonte da imagem de compartilhamento (e como regerar `public/og.png`) | `scripts/og.html` |
+| Logos das empresas ("Onde atuei" e cargos) | `src/content/companies.js` e `public/img/companies/` |
 
 ## Publicar
 
@@ -44,6 +45,7 @@ Todo push na `main` roda `.github/workflows/ci.yml` (lint, testes, build) e, se 
 publica `dist/`. O build usa `base: '/'` (`vite.config.js`); caminhos de `public/`
 no conteúdo (ex.: `/cv/...`, `/img/...`) passam por `assetUrl` e acompanham o `base` se ele mudar.
 
-O build pré-renderiza cada rota num `.html` próprio (título, descrição, Open Graph, conteúdo em inglês),
-gera `404.html` (rotas desconhecidas e caminhos antigos) e `sitemap.xml` — ver `docs/features/seo.md`.
+O build pré-renderiza `/` e cada estudo de caso num `.html` próprio (título, descrição, Open Graph, conteúdo em inglês) e
+os caminhos antigos em inglês (`/resume` etc.) como cópias de `/`; gera `404.html` (rotas desconhecidas e caminhos antigos
+em português) e `sitemap.xml` (só `/`) — ver `docs/features/seo.md`.
 `public/robots.txt` e `public/llms.txt` orientam buscadores e agentes de IA.
