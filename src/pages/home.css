@@ -49,7 +49,13 @@
 .hero__social {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 22px;
+  gap: 4px 20px;
+}
+
+/* Ícone antes do texto de cada link. Medido no Chromium: os três links com ícone somam 329px a 390px
+   de janela, numa linha de 335px. */
+.hero__social .link {
+  gap: 6px;
 }
 
 .hero__aside {
@@ -141,8 +147,8 @@
 }
 
 .worked__label {
-  font-size: 12px;
-  color: var(--faint);
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .worked__list {
@@ -152,14 +158,24 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
-  font-weight: 500;
-  color: var(--muted);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .worked__list li {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+/* Com espaço, as sete empresas em duas linhas alinhadas (4 + 3) e o rótulo ao lado; sem ele, a lista
+   quebra livre e o rótulo fica em cima. */
+@media (min-width: 900px) {
+  .worked__list {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+  }
 }
 
 .metrics {

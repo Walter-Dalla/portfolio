@@ -78,7 +78,12 @@ a.contact__card:hover {
   border-color: var(--accent);
 }
 
+/* Altura do ícone (18px) em todos os rótulos: os valores ficam na mesma linha, com ícone ou sem. */
 .contact__card-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
   font-size: 12px;
   color: var(--faint);
 }

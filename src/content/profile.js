@@ -58,6 +58,9 @@ export const workedAt = [
   { name: { pt: 'Linx (Grupo Stone)', en: 'Linx (Stone Group)' }, logo: companyLogos.linx },
   { name: 'AgileEngine', logo: companyLogos.agileengine },
   { name: 'Qyon', logo: companyLogos.qyon },
+  { name: 'Act Digital', logo: companyLogos.actDigital },
+  { name: 'Ez.Devs', logo: companyLogos.ezDevs },
+  { name: 'Assertiva', logo: companyLogos.assertiva },
 ]
 
 // `value` é texto ou `{ pt, en }` quando a notação do número muda com o idioma.
