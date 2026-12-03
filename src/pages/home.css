@@ -170,11 +170,13 @@
 }
 
 /* Com espaço, as sete empresas em duas linhas alinhadas (4 + 3) e o rótulo ao lado; sem ele, a lista
-   quebra livre e o rótulo fica em cima. */
-@media (min-width: 900px) {
+   quebra livre e o rótulo fica em cima. Medido no Chromium: a grade precisa de ~902px de `.site`
+   (janela de ~917px, com a barra de rolagem de 15px); 940px deixa folga para a troca de fontes. */
+@media (min-width: 940px) {
   .worked__list {
     display: grid;
-    grid-template-columns: repeat(4, max-content);
+    /* `minmax(0, …)`: com fonte mais larga que a medida, a coluna encolhe e o nome quebra, sem rolagem lateral. */
+    grid-template-columns: repeat(4, minmax(0, max-content));
   }
 }
 
