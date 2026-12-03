@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { useOutletContext, useParams } from 'react-router'
+import { Link, useOutletContext, useParams } from 'react-router'
 import { findProject } from '../content/projects.js'
 import { useI18n } from '../i18n/context.js'
 import { Project } from '../pages/ProjectDetail.jsx'
@@ -61,6 +61,12 @@ export function CaseModal() {
     if (e.target === e.currentTarget) closeCase()
   }
 
+  // A volta para a lista fecha o caso em vez de navegar.
+  const closeLink = (e) => {
+    e.preventDefault()
+    closeCase()
+  }
+
   return (
     <div
       ref={sheetRef}
@@ -71,9 +77,14 @@ export function CaseModal() {
       onClick={onBackdropClick}
     >
       <div className="case-modal__sheet">
-        <button ref={closeRef} type="button" className="case-modal__close" onClick={closeCase} aria-label={t('lightboxClose')}>
-          ×
-        </button>
+        <div className="case-modal__bar">
+          <Link to="/projects" className="link link--text case-modal__back" onClick={closeLink}>
+            {t('backToProjects')}
+          </Link>
+          <button ref={closeRef} type="button" className="case-modal__close" onClick={closeCase}>
+            {t('lightboxClose')} <span aria-hidden="true">×</span>
+          </button>
+        </div>
         {project ? (
           // `key` zera o estado (visualizador, índice) ao trocar de caso.
           <Project key={project.slug} project={project} titleId={TITLE_ID} onClose={closeCase} />

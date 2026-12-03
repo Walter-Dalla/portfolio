@@ -57,26 +57,42 @@
   }
 }
 
-/* Fechar fica no topo da folha e acompanha a rolagem dela. */
-.case-modal__close {
+/* Topo do modal: barra presa ao alto ao rolar, com a volta para a lista e o fechar com rótulo. */
+.case-modal__bar {
   position: sticky;
-  top: 16px;
-  z-index: 1;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: 16px 16px 0 auto;
-  border: 1px solid var(--border);
-  border-radius: 50%;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px var(--gutter);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.case-modal__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--strong);
+  border-radius: 999px;
   background: var(--bg);
   color: var(--text);
-  font-size: 22px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1;
   cursor: pointer;
+}
+
+.case-modal__close > span {
+  font-size: 20px;
 }
 
 .case-modal__close:hover {
   border-color: var(--accent);
 }
+
