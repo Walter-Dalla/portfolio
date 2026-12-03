@@ -9,12 +9,13 @@ const TITLE_ID = 'case-modal-title'
 
 /**
  * Estudo de caso aberto como modal (folha de tela cheia) sobre a página única, na rota `/projects/:slug`.
- * O fechar recebe o foco ao abrir e o devolve a quem abriu ao fechar; Esc fecha; a página de trás não rola.
+ * O fechar recebe o foco ao abrir (a página única o devolve a quem abriu ao fechar); Esc fecha; a página de trás
+ * não rola.
  * `closeCase` vem da página única (Outlet), que sabe se fechar é voltar no histórico ou ir à seção Projetos.
  */
 export function CaseModal() {
   const { slug } = useParams()
-  const { closeCase, openerRef } = useOutletContext()
+  const { closeCase } = useOutletContext()
   const { t } = useI18n()
   const closeRef = useRef(null)
   const sheetRef = useRef(null)
@@ -37,21 +38,17 @@ export function CaseModal() {
     }
   }, [])
 
+  // O foco vai ao fechar ao abrir; a volta a quem abriu fica com a página única (SinglePage), depois de ela deixar de
+  // ser inerte.
   useEffect(() => {
-    // Quem abriu vem da página única (guardado antes de ela ficar inerte); `document.activeElement` já é o body aqui.
-    const opener = openerRef?.current
     closeRef.current?.focus()
     function onKey(e) {
       // Com o visualizador de imagens aberto dentro do caso, o Esc é dele: fecha só a imagem.
       if (e.key === 'Escape' && !sheetRef.current?.querySelector('.lightbox')) closeCaseRef.current()
     }
     document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      // Sem rolar: ao voltar, a posição de antes já foi restaurada.
-      if (opener?.isConnected) opener.focus({ preventScroll: true })
-    }
-  }, [openerRef])
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
 
   // Anterior/próximo trocam o caso sem mexer na janela: a folha volta ao topo. Efeito de layout, antes do da
   // rolagem no Layout, para que uma âncora do caso (#architecture) ainda role a folha depois disto.
