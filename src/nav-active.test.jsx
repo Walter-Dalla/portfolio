@@ -75,14 +75,33 @@ describe('menu marca a seção que está na tela', () => {
     expect(marked()).toEqual(['Projetos'])
   })
 
-  it('#achievements (fora do menu) não é observado pelo cabeçalho e não marca item errado', () => {
+  it('em #achievements (sem item no menu) nenhum item fica marcado, nem o Início', () => {
     renderApp('/')
-    intersect('projects')
+    intersect('about')
+    expect(marked()).toEqual(['Sobre'])
+    // Sobre sai da faixa e Conquistas entra, no meio da página.
+    const about = document.getElementById('about')
     const achievements = document.getElementById('achievements')
-    const header = observers.filter((o) => o.connected && o.elements.has(document.getElementById('projects')))
-    expect(header.some((o) => o.elements.has(achievements))).toBe(false)
+    const header = observers.filter((o) => o.connected && o.elements.has(about))
+    expect(header.some((o) => o.elements.has(achievements))).toBe(true)
+    act(() =>
+      header.forEach((o) =>
+        o.callback([
+          { target: about, isIntersecting: false },
+          { target: achievements, isIntersecting: true },
+        ]),
+      ),
+    )
+    expect(marked()).toEqual([])
+    expect(menu().getAllByRole('link').filter((a) => a.classList.contains('active'))).toEqual([])
+  })
+
+  it('Conquistas saindo da faixa sem outra seção entrar devolve o Início', () => {
+    renderApp('/')
     intersect('achievements')
-    expect(marked()).toEqual(['Projetos'])
+    expect(marked()).toEqual([])
+    intersect('achievements', false)
+    expect(marked()).toEqual(['Início'])
   })
 
   it('em /nao-existe nenhum item tem aria-current', () => {
