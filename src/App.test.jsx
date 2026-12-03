@@ -8,6 +8,7 @@ describe('rotas', () => {
   it.each([
     ['/', 'Walter Dalla Torre Neto'],
     ['/projects/insect-behavioral-analysis', 'Ferramenta para Análise Comportamental de Insetos'],
+    ['/ai', 'Como trabalho com IA'],
     ['/projects/wh-harness', 'wh-harness'],
     ['/nao-existe', 'Página não encontrada'],
     // Caminhos antigos em português redirecionam para os atuais.
@@ -30,7 +31,6 @@ describe('rotas', () => {
     ['/curriculo', 'resume', 'Currículo'],
     ['/projects', 'projects', 'Projetos'],
     ['/projetos', 'projects', 'Projetos'],
-    ['/ai', 'ai', 'Como trabalho com IA'],
     ['/about', 'about', 'Oi, eu sou o Walter.'],
     ['/sobre', 'about', 'Oi, eu sou o Walter.'],
     ['/contact', 'contact', 'Vamos conversar.'],

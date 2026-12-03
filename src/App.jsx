@@ -3,6 +3,7 @@ import { CaseModal } from './components/CaseModal.jsx'
 import { Layout } from './components/Layout.jsx'
 import { LEGACY_REDIRECTS, SECTIONS } from './components/sections.js'
 import { LanguageProvider } from './i18n/LanguageProvider.jsx'
+import { AiPage } from './pages/AiPage.jsx'
 import { NotFound } from './pages/NotFound.jsx'
 import { ProjectDetail } from './pages/ProjectDetail.jsx'
 import { SinglePage } from './pages/SinglePage.jsx'
@@ -39,6 +40,8 @@ export function App() {
             ) : (
               <Route index element={<SinglePage />} />
             )}
+            {/* Página própria de "Como trabalho com IA"; na página única fica só a chamada. */}
+            <Route path="ai" element={<AiPage />} />
             {/* Os caminhos das antigas páginas (links já compartilhados) levam à seção na página única. */}
             {SECTIONS.flatMap(({ id, paths }) =>
               paths.map((path) => (
