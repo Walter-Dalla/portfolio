@@ -24,7 +24,7 @@ function LocationProbe() {
 describe('página única', () => {
   it('em / as seções vêm, na ordem, depois do Início', () => {
     renderApp('/')
-    const ids = [...document.querySelectorAll('main > section[id]')].map((s) => s.id)
+    const ids = [...document.querySelectorAll('main > div > section[id]')].map((s) => s.id)
     expect(ids).toEqual(ORDER)
   })
 

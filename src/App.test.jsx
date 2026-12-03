@@ -10,14 +10,18 @@ describe('rotas', () => {
     ['/projects/insect-behavioral-analysis', 'Ferramenta para Análise Comportamental de Insetos'],
     ['/projects/wh-harness', 'wh-harness'],
     ['/nao-existe', 'Página não encontrada'],
-    ['/projects/nao-existe', 'Página não encontrada'],
-    ['/projects/mongodb-benchmark', 'Página não encontrada'],
     // Caminhos antigos em português redirecionam para os atuais.
     ['/projetos/analise-comportamental-insetos', 'Ferramenta para Análise Comportamental de Insetos'],
     ['/projetos/wh-harness', 'wh-harness'],
   ])('%s mostra o título "%s"', (path, title) => {
     renderApp(path)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title)
+  })
+
+  // Caso inexistente (ou que saiu do site) abre o modal com o aviso, sobre a página única.
+  it.each(['/projects/nao-existe', '/projects/mongodb-benchmark'])('%s mostra "Projeto não encontrado." no diálogo', (path) => {
+    renderApp(path)
+    expect(within(screen.getByRole('dialog')).getByText('Projeto não encontrado.')).toBeInTheDocument()
   })
 
   // Os caminhos das antigas páginas (em inglês e em português) levam à seção na página única.
@@ -162,9 +166,11 @@ describe('conteúdo pendente', () => {
 
   it('mostra o cliente e a tag de projeto de cliente no GoPrint', () => {
     renderApp('/projects/goprint')
-    expect(screen.getByText('cliente')).toBeInTheDocument()
-    expect(screen.getByText('Andelph Group')).toBeInTheDocument()
-    expect(screen.getByText('Projeto de cliente')).toBeInTheDocument()
+    // A página única fica por trás do caso: o texto é procurado no diálogo.
+    const dialog = within(screen.getByRole('dialog', { name: 'GoPrint' }))
+    expect(dialog.getByText('cliente')).toBeInTheDocument()
+    expect(dialog.getByText('Andelph Group')).toBeInTheDocument()
+    expect(dialog.getByText('Projeto de cliente')).toBeInTheDocument()
   })
 
   it('liga a página Sobre ao currículo, aos projetos e às conquistas', () => {

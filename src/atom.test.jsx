@@ -51,7 +51,7 @@ describe('Atom: projeto fora da lista', () => {
   it('/ não tem link para o Atom fora das seções', () => {
     renderApp('/')
     const links = [...document.querySelectorAll('a[href="/projects/atom"]')]
-    expect(links.filter((a) => !a.closest('main > section[id]'))).toEqual([])
+    expect(links.filter((a) => !a.closest('main > div > section[id]'))).toEqual([])
   })
 
   it('/projects/atom mostra a página do projeto, sem IA e sem vizinhos', () => {

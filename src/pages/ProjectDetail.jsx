@@ -72,8 +72,20 @@ function SectionBody({ section }) {
   )
 }
 
-function Project({ project }) {
+/**
+ * Corpo do estudo de caso. Na página própria (`ProjectDetail`) a volta e "todos os projetos" são links para a
+ * lista; no modal (`CaseModal`), `onClose` os faz fechar o caso e anterior/próximo trocam de caso sem
+ * empilhar histórico. `titleId` é o `id` do título, que nomeia o modal.
+ */
+export function Project({ project, onClose, titleId }) {
   const { t, l } = useI18n()
+  // No modal, a volta para a lista fecha o caso em vez de navegar.
+  const closeLink = onClose
+    ? (e) => {
+        e.preventDefault()
+        onClose()
+      }
+    : undefined
   const index = projects.indexOf(project)
   // Projeto fora da lista (`unlistedProjects`) não tem vizinhos na navegação.
   const many = index !== -1 && projects.length > 1
@@ -130,7 +142,7 @@ function Project({ project }) {
 
   return (
     <div className="container page project">
-      <Link to="/projects" className="link link--muted project__back">
+      <Link to="/projects" className="link link--muted project__back" onClick={closeLink}>
         {t('backToProjects')}
       </Link>
 
@@ -139,7 +151,7 @@ function Project({ project }) {
           <span>{l(project.period)}</span>
           <span>{l(project.kind)}</span>
         </div>
-        <h1 className="project__title">{l(project.title)}</h1>
+        <h1 id={titleId} className="project__title">{l(project.title)}</h1>
         <p className="project__lede">{l(project.lede)}</p>
         {demoUrl && (
           <div className="project__demo-row">
@@ -252,15 +264,15 @@ function Project({ project }) {
       {embedUrl && <ProjectEmbed url={embedUrl} title={l(project.title)} />}
       <nav aria-label={t('allProjects')} className="project__pager mono">
         {prev && (
-          <Link to={`/projects/${prev.slug}`} className="link project__pager-prev">
+          <Link to={`/projects/${prev.slug}`} replace={Boolean(onClose)} className="link project__pager-prev">
             ← {t('prevProject')}: {l(prev.title)}
           </Link>
         )}
-        <Link to="/projects" className="link link--muted project__pager-all">
+        <Link to="/projects" className="link link--muted project__pager-all" onClick={closeLink}>
           {t('allProjects')}
         </Link>
         {next && (
-          <Link to={`/projects/${next.slug}`} className="link project__pager-next">
+          <Link to={`/projects/${next.slug}`} replace={Boolean(onClose)} className="link project__pager-next">
             {t('nextProject')}: {l(next.title)} →
           </Link>
         )}

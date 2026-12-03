@@ -11,7 +11,8 @@ import { useActiveSection } from './useActiveSection.js'
 // só é refeito quando a rota muda.
 const MENU_SECTION_IDS = SECTIONS.filter((s) => s.menu).map((s) => s.id)
 
-export function Header() {
+// `inert`: um estudo de caso está aberto como modal por cima; o cabeçalho sai do Tab e da árvore de acessibilidade.
+export function Header({ inert = false }) {
   const { t, lang, setLang } = useI18n()
   const { theme, toggleTheme } = useTheme()
   const { pathname } = useLocation()
@@ -36,7 +37,11 @@ export function Header() {
   }, [menuOpen])
 
   return (
-    <header className={`site-header${menuOpen ? ' site-header--open' : ''}`}>
+    <header
+      className={`site-header${menuOpen ? ' site-header--open' : ''}`}
+      inert={inert}
+      aria-hidden={inert ? 'true' : undefined}
+    >
       <div className="container site-header__inner">
         <Link to="/" className="site-header__brand">
           {t('siteName')}
