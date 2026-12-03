@@ -83,7 +83,7 @@ export function Home() {
         <ul aria-labelledby="worked-label" className="worked__list">
           {workedAt.map((item) => (
             <li key={item.logo}>
-              <CompanyLogo src={item.logo} loading="eager" />
+              <CompanyLogo src={item.logo} size={48} loading="eager" />
               {l(item.name)}
             </li>
           ))}

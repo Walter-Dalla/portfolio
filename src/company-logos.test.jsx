@@ -13,23 +13,26 @@ describe('logos das empresas', () => {
     expect(paths.filter((p) => !existsSync(resolve(process.cwd(), 'public' + p)))).toEqual([])
   })
 
-  it('"Onde atuei" usa as logos de BTG, Linx, AgileEngine e Qyon, nessa ordem', () => {
+  it('"Onde atuei" usa as logos de BTG, Linx, AgileEngine, Qyon, Act Digital, Ez.Devs e Assertiva, nessa ordem', () => {
     expect(workedAt.map((w) => w.logo)).toEqual([
       companyLogos.btg,
       companyLogos.linx,
       companyLogos.agileengine,
       companyLogos.qyon,
+      companyLogos.actDigital,
+      companyLogos.ezDevs,
+      companyLogos.assertiva,
     ])
   })
 
-  it('no Início cada empresa da faixa tem a logo decorativa de 40px, sem link', () => {
+  it('no Início cada empresa da faixa tem a logo decorativa de 48px, sem link', () => {
     renderApp('/')
     const list = screen.getByRole('list', { name: 'Onde atuei' })
     const imgs = [...list.querySelectorAll('img.company-logo')]
     expect(imgs.map((img) => img.getAttribute('src'))).toEqual(workedAt.map((w) => w.logo))
     for (const img of imgs) {
       expect(img).toHaveAttribute('alt', '')
-      expect(img).toHaveAttribute('width', '40')
+      expect(img).toHaveAttribute('width', '48')
     }
     expect(within(list).queryAllByRole('link')).toHaveLength(0)
   })

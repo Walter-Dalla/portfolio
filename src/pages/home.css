@@ -141,8 +141,8 @@
 }
 
 .worked__label {
-  font-size: 12px;
-  color: var(--faint);
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .worked__list {
@@ -152,14 +152,24 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
-  font-weight: 500;
-  color: var(--muted);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .worked__list li {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+/* Com espaço, as sete empresas em duas linhas alinhadas (4 + 3) e o rótulo ao lado; sem ele, a lista
+   quebra livre e o rótulo fica em cima. */
+@media (min-width: 900px) {
+  .worked__list {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+  }
 }
 
 .metrics {
