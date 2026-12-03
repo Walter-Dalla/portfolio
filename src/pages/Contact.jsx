@@ -83,14 +83,21 @@ export function Contact() {
             {profile.location} · {profile.timezone}
           </span>
         </div>
-        {company && (
-          <div className="contact__card">
-            <span className="mono contact__card-label">{t('companyLabel')}</span>
-            <span className="contact__card-value">{company.name}</span>
-            <span className="mono contact__card-meta">CNPJ {company.cnpj}</span>
-          </div>
-        )}
       </div>
+
+      {company && (
+        <section className="contact__company card--accent" aria-labelledby="contato-empresa">
+          <span className="eyebrow">{t('companyLabel')}</span>
+          <h3 id="contato-empresa" className="contact__company-name">
+            {company.name}
+          </h3>
+          <span className="contact__company-meta">
+            CNPJ <span className="mono">{company.cnpj}</span> · {company.location}
+          </span>
+          <p className="contact__company-text">{l(company.text)}</p>
+          <span className="contact__company-note">{l(company.activity)}</span>
+        </section>
+      )}
     </div>
   )
 }

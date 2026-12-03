@@ -123,7 +123,41 @@ a.contact__card:hover {
   color: var(--muted);
 }
 
-.contact__card-meta {
-  font-size: 13px;
+/* Bloco da empresa (PJ), depois dos cartões: nome, CNPJ e local, texto e atividade. */
+.contact__company {
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: clamp(24px, 4cqi, 40px);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.contact__company-name {
+  margin: 0;
+  font-size: clamp(20px, 2cqi, 24px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.contact__company-meta {
+  font-size: 15px;
   color: var(--muted);
+}
+
+.contact__company-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 760px;
+}
+
+.contact__company-note {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--faint);
+  max-width: 760px;
 }

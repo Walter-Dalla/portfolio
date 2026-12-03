@@ -359,20 +359,3 @@ h5.xp__role {
     align-items: flex-start;
   }
 }
-
-.company {
-  border: 1px solid var(--accent);
-  border-radius: 12px;
-  padding: clamp(24px, 4cqi, 40px);
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.company__text {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
-  max-width: 760px;
-}

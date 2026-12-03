@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { credentials, education, experiences, languages, skillGroups } from '../content/experiences.js'
-import { company, resumePdf } from '../content/profile.js'
+import { resumePdf } from '../content/profile.js'
 import { useI18n } from '../i18n/context.js'
 import { CompanyLogo } from '../components/CompanyLogo.jsx'
 import { DownloadIcon } from '../components/Icons.jsx'
@@ -93,21 +93,19 @@ function ExperienceExtra({ extra }) {
   )
 }
 
-// Seções do currículo: âncora, texto do eyebrow ("01 · experiência") e se existe nesta página.
+// Seções do currículo: âncora e texto do eyebrow ("01 · experiência").
 const SECTIONS = [
   { id: 'experiencia', key: 'experienceEyebrow' },
   { id: 'stack', key: 'skillsEyebrow' },
   { id: 'formacao', key: 'educationEyebrow' },
-  { id: 'empresa', key: 'companyEyebrow', when: () => Boolean(company) },
 ]
 
 function ResumeIndex() {
   const { t } = useI18n()
-  const sections = SECTIONS.filter((s) => !s.when || s.when())
-  const active = useActiveSection(sections.map((s) => s.id))
+  const active = useActiveSection(SECTIONS.map((s) => s.id))
   return (
     <nav aria-label={t('resumeIndexLabel')} className="page-nav mono">
-      {sections.map((s) => {
+      {SECTIONS.map((s) => {
         const [num, label] = t(s.key).split(' · ')
         return (
           <a key={s.id} href={`#${s.id}`} className="page-nav__link" aria-current={active === s.id ? 'true' : undefined}>
@@ -297,20 +295,6 @@ export function Resume() {
         )}
         {credentials.length > 0 && <Credentials />}
       </section>
-
-      {company && (
-        <section id="empresa" className="resume__section" aria-labelledby="empresa-titulo">
-          <SectionHeading as="h3" id="empresa-titulo" eyebrow={t('companyEyebrow')} title={t('companyTitle')} />
-          <div className="company card--accent">
-            <h4 className="xp__role">{company.name}</h4>
-            <span className="xp__company">
-              CNPJ <span className="mono">{company.cnpj}</span> · {company.location}
-            </span>
-            <p className="company__text">{l(company.text)}</p>
-            <span className="xp__note">{l(company.activity)}</span>
-          </div>
-        </section>
-      )}
     </div>
   )
 }

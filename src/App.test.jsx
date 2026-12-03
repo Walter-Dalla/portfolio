@@ -340,7 +340,7 @@ describe('currículo', () => {
     renderApp('/resume')
     const index = screen.getByRole('navigation', { name: 'Seções do currículo' })
     expect(within(index).getByRole('link', { name: /experiência/ })).toHaveAttribute('href', '#experiencia')
-    expect(within(index).getByRole('link', { name: /empresa/ })).toHaveAttribute('href', '#empresa')
+    expect(within(index).queryByRole('link', { name: /empresa/ })).toBeNull()
     expect(document.getElementById('stack')).not.toBeNull()
   })
 })
