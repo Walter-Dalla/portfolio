@@ -1,11 +1,14 @@
 // Metadados de SEO por rota: título, descrição e imagem usados no pré-render (scripts/prerender.mjs),
 // no sitemap.xml e nas tags Open Graph. O HTML pré-renderizado é em inglês (idioma padrão do site).
-// O site é uma página só (`/`, com as seções por âncora); só os estudos de caso têm rota própria, que abre o caso
-// como modal sobre a página única. Só `/` é indexável: é o canonical de tudo e a única rota do sitemap; a rota de
-// cada caso guarda título, descrição e imagem próprios para a prévia do link compartilhado.
+// O site é uma página só (`/`, com as seções por âncora), mais a página própria `/ai` (Como trabalho com IA); os
+// estudos de caso têm rota própria, que abre o caso como modal sobre a página única. Só `/` e `/ai` são indexáveis
+// (as rotas do sitemap); o caso tem `/` como canonical e guarda título, descrição e imagem próprios para a prévia
+// do link compartilhado.
 import { LEGACY_REDIRECTS, SECTIONS, sectionHref } from './components/sections.js'
+import { aiPage } from './content/ai.js'
 import { profile } from './content/profile.js'
 import { projects, unlistedProjects } from './content/projects.js'
+import { strings } from './i18n/strings.js'
 
 export const SITE_URL = 'https://walterdalla.uk'
 export const SITE_NAME = 'Walter Dalla'
@@ -27,6 +30,8 @@ const STATIC_ROUTES = [
     title: `${profile.name} — ${en(profile.tagline)}`,
     description: `${en(profile.pitch)} Portfolio of ${profile.name}: resume, projects and contact.`,
   },
+  // Página própria, canônica de si mesma.
+  { path: '/ai', title: `${en(strings.aiTitle)} — ${SITE_NAME}`, description: en(aiPage.lede) },
 ]
 
 // Rota de um estudo de caso: o canonical aponta para a página única, onde o caso abre como modal.
@@ -54,16 +59,18 @@ export function seoRoutes() {
 }
 
 /**
- * Caminhos em inglês das antigas páginas (o primeiro de cada seção e depois o de cada LEGACY_REDIRECTS), com o
- * destino na página única. O pré-render grava um .html para cada um com o conteúdo de `/`, para links antigos
- * (CV, LinkedIn) não caírem no 404.html.
+ * Caminhos em inglês das antigas páginas (o primeiro de cada seção que tem caminho antigo e depois o de cada
+ * LEGACY_REDIRECTS), com o destino na página única. O pré-render grava um .html para cada um com o conteúdo de `/`,
+ * para links antigos (CV, LinkedIn) não caírem no 404.html.
  */
 export const redirectRoutes = () => [
-  ...SECTIONS.map(({ id, paths }) => ({ path: paths[0], to: sectionHref(id) })),
+  ...SECTIONS.filter(({ paths }) => paths.length > 0).map(({ id, paths }) => ({ path: paths[0], to: sectionHref(id) })),
   ...LEGACY_REDIRECTS.map(({ paths, hash }) => ({ path: paths[0], to: sectionHref(hash) })),
 ]
 
-/** Rotas do sitemap.xml: só a página única (`/`); os estudos de caso têm `/` como canonical. */
-export const sitemapRoutes = () => seoRoutes().filter((r) => r.path === '/')
+const STATIC_PATHS = new Set(STATIC_ROUTES.map((r) => r.path))
+
+/** Rotas do sitemap.xml: a página única (`/`) e as páginas próprias (`/ai`); os estudos de caso têm `/` como canonical. */
+export const sitemapRoutes = () => seoRoutes().filter((r) => STATIC_PATHS.has(r.path))
 
 export const absoluteUrl = (path) => `${SITE_URL}${path === '/' ? '/' : path}`

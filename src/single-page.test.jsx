@@ -45,7 +45,7 @@ describe('página única', () => {
     expect(SECTIONS.filter((s) => !s.menu).map((s) => s.id)).toEqual([])
   })
 
-  it('o menu leva ao Início e às âncoras das seções', () => {
+  it('o menu leva ao Início, às âncoras das seções e à página própria da IA', () => {
     renderApp('/')
     const nav = within(screen.getByRole('navigation', { name: 'Principal' }))
     expect(nav.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
@@ -53,7 +53,7 @@ describe('página única', () => {
       '/#about',
       '/#resume',
       '/#projects',
-      '/#ai',
+      '/ai',
       '/#contact',
     ])
   })

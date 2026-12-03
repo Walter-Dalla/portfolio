@@ -143,6 +143,7 @@ export const strings = {
   aiProjectsTitle: { pt: 'Nos meus projetos', en: 'In my projects' },
   aiSeeResume: { pt: 'ver no currículo →', en: 'see in resume →' },
   aiSeeProject: { pt: 'ver o projeto →', en: 'see the project →' },
+  aiTeaserLink: { pt: 'ver como trabalho com IA →', en: 'see how I work with AI →' },
 
   // 404
   notFoundTitle: { pt: 'Página não encontrada', en: 'Page not found' },
