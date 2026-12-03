@@ -8,11 +8,12 @@ const card = (label) =>
   [...document.querySelectorAll('.skills__group > .eyebrow')].find((e) => e.textContent === label).closest('.skills__group')
 
 describe('dados dos cursos', () => {
-  it('tem 4 itens, 2 da AWS e 2 da Full Cycle', () => {
-    expect(credentials).toHaveLength(4)
+  it('tem 23 itens: 2 da AWS, 2 da Full Cycle e 19 da Alura', () => {
+    expect(credentials).toHaveLength(23)
     const count = (issuer) => credentials.filter((c) => c.issuer === issuer).length
     expect(count('AWS')).toBe(2)
     expect(count('Full Cycle')).toBe(2)
+    expect(count('Alura')).toBe(19)
   })
 
   it('tem data AAAA-MM e link https único em cada item', () => {
@@ -33,7 +34,7 @@ describe('dados dos cursos', () => {
 })
 
 describe('cartão de cursos no currículo', () => {
-  it('mostra os 4 cursos sem clique, na ordem dos dados', () => {
+  it('mostra os 4 primeiros cursos sem clique, na ordem dos dados', () => {
     renderApp('/resume')
     const courses = within(card('cursos'))
     expect(courses.getByText('cursos', { selector: '.eyebrow' })).toBeVisible()
@@ -49,19 +50,18 @@ describe('cartão de cursos no currículo', () => {
     expect(within(ddd).getByText('08/2023')).toBeInTheDocument()
   })
 
-  it('não tem botão de mostrar mais', () => {
+  it('tem o botão de ver mais com o número de cursos escondidos', () => {
     renderApp('/resume')
-    expect(screen.queryByRole('button', { name: /mostrar mais/ })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /mostrar menos/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'ver mais (19)' })).toBeInTheDocument()
   })
 
-  it('traduz o rótulo e os links em inglês, com a mesma data', () => {
+  it('traduz o rótulo, os links e o botão em inglês, com a mesma data', () => {
     localStorage.setItem('wd-lang', 'en')
     renderApp('/resume')
     const courses = within(card('courses'))
     expect(courses.getAllByRole('link', { name: 'see credential ↗' })).toHaveLength(4)
     const ddd = courses.getByText('Curso de Domain Driven Design').closest('li')
     expect(within(ddd).getByText('08/2023')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /show more/ })).not.toBeInTheDocument()
+    expect(courses.getByRole('button', { name: 'show more (19)' })).toBeInTheDocument()
   })
 })
