@@ -15,3 +15,4 @@ Seção `#contact` da página única, a última (`/contact` e `/contato` redirec
 - [curriculo.md](curriculo.md): links dos PDFs via `availableResumes`; o bloco da empresa PJ saiu do Currículo.
 - [inicio.md](inicio.md): o hero mostra a mesma disponibilidade e o botão "fale comigo →" para `/#contact`.
 - [layout.md](layout.md): o rodapé esconde o bloco "Fale comigo" na página única, porque esta seção já traz os contatos (em `/ai` ele aparece).
+- [recomendacoes.md](recomendacoes.md): o link "ver no LinkedIn ↗" do fim da seção usa o mesmo `profile.linkedin`.
