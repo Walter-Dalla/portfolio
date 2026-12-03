@@ -45,6 +45,15 @@ describe('estudo de caso em modal', () => {
     expect(screen.queryByRole('navigation', { name: 'Principal' })).toBeNull()
   })
 
+  // O Tab que sai da última peça da folha volta ao começo do documento: nada fora do diálogo pode receber foco.
+  it('com o caso aberto, nenhum elemento focável fora do diálogo fica fora de um bloco inerte', () => {
+    renderApp('/projects/goprint')
+    const dialog = screen.getByRole('dialog', { name: 'GoPrint' })
+    const focusable = [...document.querySelectorAll('a[href], button, input, select, textarea, iframe, [tabindex]')]
+    const leaking = focusable.filter((el) => !dialog.contains(el) && el.tabIndex >= 0 && !el.closest('[inert]'))
+    expect(leaking.map((el) => el.outerHTML.slice(0, 80))).toEqual([])
+  })
+
   it('em / não há diálogo e nada fica inerte', () => {
     renderApp('/')
     expect(screen.queryByRole('dialog')).toBeNull()

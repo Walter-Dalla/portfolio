@@ -20,7 +20,8 @@ export function Layout({ caseAsModal = false }) {
 
   return (
     <div className="site">
-      <a href="#conteudo" className="skip-link">
+      {/* Com o caso aberto, o atalho também fica por trás da folha: o Tab não pode sair do modal para ele. */}
+      <a href="#conteudo" className="skip-link" inert={caseOpen} aria-hidden={caseOpen ? 'true' : undefined}>
         {t('skipToContent')}
       </a>
       <Header inert={caseOpen} />
