@@ -29,7 +29,6 @@ describe('Atom: projeto fora da lista', () => {
     expect(atom.facts.status).toEqual({ pt: 'Concluído', en: 'Completed' })
     expect(atom.repo).toBe('https://github.com/Walter-Dalla/Atom')
     expect(atom.categories).toEqual(['web'])
-    expect(atom.featured).toBe(false)
     expect(atom.brief).toEqual({
       problem: null,
       action: {

@@ -17,10 +17,10 @@ function onlySpan(button) {
 }
 
 describe('botão de copiar: largura estável', () => {
-  it('em /contact, cada botão "Copiar e-mail" traz os dois textos em data-* e um único span', () => {
+  it('em /contact, o único botão "Copiar e-mail" traz os dois textos em data-* e um único span', () => {
     renderApp('/contact')
     const buttons = copyButtons('Copiar e-mail')
-    expect(buttons.length).toBeGreaterThanOrEqual(2)
+    expect(buttons).toHaveLength(1)
     for (const button of buttons) {
       expect(button).toHaveClass('copy-btn')
       expect(button).toHaveAttribute('data-label', 'Copiar e-mail')

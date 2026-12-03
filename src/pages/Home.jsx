@@ -1,19 +1,14 @@
 import { Link } from 'react-router'
-import { company, metrics, profile, workedAt } from '../content/profile.js'
-import { projects } from '../content/projects.js'
+import { metrics, profile, workedAt } from '../content/profile.js'
 import { useI18n } from '../i18n/context.js'
 import { CompanyLogo } from '../components/CompanyLogo.jsx'
-import { CopyButton } from '../components/CopyButton.jsx'
 import { DownloadIcon } from '../components/Icons.jsx'
 import { Media } from '../components/Media.jsx'
-import { ProjectCard } from '../components/ProjectCard.jsx'
-import { SectionHeading } from '../components/SectionHeading.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
 import './home.css'
 
 export function Home() {
   const { t, l, lang } = useI18n()
-  const featured = projects.filter((p) => p.featured)
   const [resume] = availableResumes(lang)
   const availability = l(profile.availability)
   const location = (
@@ -107,60 +102,6 @@ export function Home() {
           </div>
         </div>
       </section>
-
-      <section className="container home-section reveal">
-        <div className="home-section__head">
-          <SectionHeading eyebrow={t('featuredEyebrow')} title={t('featuredTitle')} />
-          <Link to="/projects" className="link">
-            {t('seeAllProjects')}
-          </Link>
-        </div>
-        <div className="grid home-projects">
-          {featured.map((p) => (
-            <ProjectCard key={p.slug} project={p} compact />
-          ))}
-        </div>
-      </section>
-
-      {company && (
-        <section className="container home-section" aria-labelledby="home-contato-titulo">
-          <SectionHeading id="home-contato-titulo" eyebrow={t('homeContactEyebrow')} title={t('companyTitle')} />
-          <div className="home-company">
-            <h3 className="home-company__name">{company.name}</h3>
-            <span className="home-company__meta">
-              CNPJ <span className="mono">{company.cnpj}</span> · {company.location}
-            </span>
-            <p className="home-company__text">{l(company.text)}</p>
-            <ul className="home-company__contacts">
-              <li className="home-company__contact">
-                <span className="mono home-company__label">{t('email')}</span>
-                <span className="home-company__value">
-                  <a href={`mailto:${profile.email}`} className="link link--text home-company__email">
-                    {profile.email}
-                  </a>
-                  <CopyButton text={profile.email} label={t('copyEmail')} className="link link--muted copy-link" />
-                </span>
-              </li>
-              <li className="home-company__contact">
-                <span className="mono home-company__label">linkedin</span>
-                <span className="home-company__value">
-                  <a href={profile.linkedin} className="link link--text" target="_blank" rel="noreferrer">
-                    {profile.linkedinHandle}
-                  </a>
-                </span>
-              </li>
-              <li className="home-company__contact">
-                <span className="mono home-company__label">github</span>
-                <span className="home-company__value">
-                  <a href={profile.github} className="link link--text" target="_blank" rel="noreferrer">
-                    {profile.githubHandle}
-                  </a>
-                </span>
-              </li>
-            </ul>
-          </div>
-        </section>
-      )}
     </>
   )
 }

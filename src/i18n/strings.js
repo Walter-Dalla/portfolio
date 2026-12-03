@@ -35,10 +35,6 @@ export const strings = {
   resumeShort: { pt: 'Currículo', en: 'Resume' },
   workedAtLabel: { pt: 'Onde atuei', en: "Where I've worked" },
   metricsLabel: { pt: 'Métricas de impacto', en: 'Impact metrics' },
-  featuredEyebrow: { pt: '01 · projetos em destaque', en: '01 · featured projects' },
-  featuredTitle: { pt: 'Coisas que eu construí', en: 'Things I built' },
-  seeAllProjects: { pt: 'ver todos os projetos →', en: 'see all projects →' },
-  homeContactEyebrow: { pt: '02 · contato', en: '02 · contact' },
 
   // Projetos
   readCaseStudy: { pt: 'ler estudo de caso →', en: 'read case study →' },

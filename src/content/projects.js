@@ -1,4 +1,4 @@
-// Projetos: a lista alimenta Início (os `featured`), Projetos e a página de cada projeto.
+// Projetos: a lista alimenta a seção Projetos e a página de cada projeto.
 // Campos `null` não aparecem. `sections` é o estudo de caso; seção sem parágrafos nem passos não entra.
 // Seção: { title, paragraphs } e, opcionais, `steps: [{ label, text }]` (lista numerada),
 // `links: [{ href, label }]` (abrem em nova aba) e `excerpt: { caption, lines }` (trecho em fonte mono).
@@ -70,7 +70,6 @@ function simpleProject({
   ai = null,
   tags,
   repo = null,
-  featured = false,
   status = IN_DEVELOPMENT,
   client = null,
   cover = null,
@@ -91,7 +90,6 @@ function simpleProject({
     title,
     period,
     kind,
-    featured,
     categories,
     summary,
     lede: summary,
@@ -122,7 +120,6 @@ export const projects = [
     period: { pt: '2026 – atual', en: '2026 – present' },
     kind: { pt: 'plugin · Claude Code', en: 'plugin · Claude Code' },
     categories: ['ai'],
-    featured: true,
     summary: {
       pt: 'Plugin open source que leva uma tarefa de software da solicitação ao pull request (análise, plano, agentes em paralelo, QA, retrospectiva) em qualquer repositório.',
       en: 'Open-source plugin that takes a software task from request to pull request (analysis, plan, parallel agents, QA, retrospective) in any repository.',
@@ -280,7 +277,6 @@ export const projects = [
     period: { pt: '2026 – atual', en: '2026 – present' },
     kind: 'SaaS B2B',
     categories: ['dotnet', 'web'],
-    featured: true,
     summary: {
       pt: 'SaaS B2B feito para a Andelph Group: chamados de manutenção de impressoras, em que um prestador de serviço atende múltiplas empresas clientes.',
       en: 'B2B SaaS built for Andelph Group: printer-repair tickets, where a service provider serves multiple client companies.',
@@ -375,7 +371,6 @@ export const projects = [
     period: '2026',
     kind: { pt: 'app web · PWA', en: 'web app · PWA' },
     categories: ['web'],
-    featured: true,
     summary: {
       pt: 'Tracker de leituras mobile-first (PWA + API): estante, notas, resenhas e histórico por ano, com login Google.',
       en: 'Mobile-first reading tracker (PWA + API): shelves, ratings, reviews and yearly history, with Google login.',
@@ -473,7 +468,6 @@ export const projects = [
     title: { pt: 'Ferramenta para Análise Comportamental de Insetos', en: 'Tool for Insect Behavioral Analysis' },
     period: { pt: '2024 – atual', en: '2024 – present' },
     kind: { pt: 'pesquisa · UNICAMP', en: 'research · UNICAMP' },
-    featured: true,
     categories: ['research'],
     summary: {
       pt: 'Software de análise de imagens para comportamento de insetos, em uso em produção por 3 laboratórios de farmacologia da UNICAMP.',
