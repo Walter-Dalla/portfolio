@@ -5,23 +5,36 @@
 const CANDIDATES = 'main section[id], main h2, main h3, main article'
 
 /**
- * Primeiro bloco, na ordem do documento, que ainda aparece abaixo do cabeçalho fixo, com a distância do topo
- * dele ao topo da janela: `{ el, top }`. `null` no topo da página ou sem bloco.
+ * Bloco na linha de leitura (logo abaixo do cabeçalho fixo), com a distância do topo dele ao topo da janela:
+ * `{ el, top }`. É o primeiro bloco, na ordem do documento, que começa nessa linha ou abaixo dela, ainda dentro
+ * da janela; sem ele, o mais interno que atravessa a linha (a seção em volta, por último). A seção em volta não
+ * basta quando há um bloco dentro dela na tela: o texto dentro da seção também muda de altura com o idioma.
+ * `null` no topo da página ou sem bloco.
  */
 export function pickAnchor() {
   if (window.scrollY === 0) return null
   const header = document.querySelector('.site-header')
-  const headerHeight = header ? header.getBoundingClientRect().height : 0
-  for (const el of document.querySelectorAll(CANDIDATES)) {
+  const line = header ? header.getBoundingClientRect().height : 0
+  let crossing = null
+  const candidates = document.querySelectorAll(CANDIDATES)
+  for (let index = 0; index < candidates.length; index++) {
+    const el = candidates[index]
     const { top, bottom } = el.getBoundingClientRect()
-    if (bottom > headerHeight) return { el, top }
+    if (top >= line && top < window.innerHeight) return { el, top, index }
+    // Na ordem do documento, um bloco aninhado vem depois do que o contém: o último que atravessa é o mais interno.
+    if (top < line && bottom > line) crossing = { el, top, index }
   }
-  return null
+  return crossing
 }
 
-/** Rola a janela para o bloco guardado por `pickAnchor` voltar a ficar onde estava. */
+/**
+ * Rola a janela para o bloco guardado por `pickAnchor` voltar a ficar onde estava. Um bloco cuja `key` depende
+ * do idioma é outro elemento depois da troca: o da mesma posição entre os blocos o substitui.
+ */
 export function restoreAnchor(anchor) {
-  if (!anchor?.el.isConnected) return
-  const delta = anchor.el.getBoundingClientRect().top - anchor.top
+  if (!anchor) return
+  const el = anchor.el.isConnected ? anchor.el : document.querySelectorAll(CANDIDATES)[anchor.index]
+  if (!el) return
+  const delta = el.getBoundingClientRect().top - anchor.top
   if (Math.abs(delta) > 1) window.scrollBy({ top: delta, left: 0, behavior: 'instant' })
 }
