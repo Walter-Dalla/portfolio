@@ -5,7 +5,7 @@ import { DEFAULT_IMAGE, seoRoutes, sitemapRoutes } from './seo.js'
 
 // Texto em inglês de um campo bilíngue ({ pt, en }) ou de um texto único.
 const en = (content) => (content && typeof content === 'object' ? content.en : content)
-const caseRoutes =() => seoRoutes().filter((r) => r.path.startsWith('/projects/'))
+const caseRoutes = () => seoRoutes().filter((r) => r.path.startsWith('/projects/'))
 
 describe('seo dos estudos de caso: só / é indexável', () => {
   it('o sitemap só tem a página única', () => {
