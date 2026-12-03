@@ -1,36 +1,98 @@
-/* Estudo de caso aberto sobre a página única: folha de tela cheia com rolagem própria, acima do cabeçalho
-   (z-index 20) e abaixo do visualizador de imagens (.lightbox, 100). Fica dentro de .site, então as medidas
-   em cqi de project-detail.css seguem a largura do site. */
+/* Estudo de caso aberto sobre a página única. O diálogo (.case-modal) é o fundo escurecido e o contêiner de
+   rolagem, acima do cabeçalho (z-index 20) e abaixo do visualizador de imagens (.lightbox, 100); dentro dele, a
+   folha (.case-modal__sheet) traz o caso. A folha é a raiz das medidas em cqi do caso (project-detail.css), para
+   que nada passe da largura dela. */
 .case-modal {
   position: fixed;
   inset: 0;
   z-index: 50;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--bg);
-  color: var(--text);
+  background: rgb(0 0 0 / 0.6);
+  animation: case-modal-backdrop-in 200ms ease-out;
 }
 
-/* Fechar fica no topo da folha e acompanha a rolagem dela. */
-.case-modal__close {
-  position: sticky;
-  top: 16px;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: 16px 16px 0 auto;
-  border: 1px solid var(--border);
-  border-radius: 50%;
+/* No desktop, folha centrada, com margem e cantos arredondados; a página aparece escurecida em volta.
+   `overflow: clip` recorta os cantos sem virar contêiner de rolagem (a barra do topo segue presa ao diálogo).
+   A animação não deixa `transform` no estado final: o visualizador de imagens (position: fixed), desenhado dentro
+   da folha, ficaria preso a ela. */
+.case-modal__sheet {
+  container-type: inline-size;
+  width: min(100% - 48px, 1240px);
+  min-height: calc(100% - 64px);
+  margin: 32px auto;
+  overflow: clip;
+  border-radius: 16px;
   background: var(--bg);
   color: var(--text);
-  font-size: 22px;
+  box-shadow: var(--shadow);
+  animation: case-modal-sheet-in 200ms ease-out;
+}
+
+/* Abaixo de 760px de largura do site, a folha ocupa a tela, sem margem nem raio. */
+@container (max-width: 759px) {
+  .case-modal__sheet {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+@keyframes case-modal-backdrop-in {
+  from {
+    background-color: rgb(0 0 0 / 0);
+  }
+}
+
+@keyframes case-modal-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Topo do modal: barra presa ao alto ao rolar, com a volta para a lista e o fechar com rótulo. */
+.case-modal__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px var(--gutter);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.case-modal__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1;
   cursor: pointer;
+}
+
+.case-modal__close > span {
+  font-size: 20px;
 }
 
 .case-modal__close:hover {
   border-color: var(--accent);
 }
+

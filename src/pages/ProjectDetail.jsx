@@ -74,8 +74,8 @@ function SectionBody({ section }) {
 
 /**
  * Corpo do estudo de caso. Na página própria (`ProjectDetail`) a volta e "todos os projetos" são links para a
- * lista; no modal (`CaseModal`), `onClose` os faz fechar o caso e anterior/próximo trocam de caso sem
- * empilhar histórico. `titleId` é o `id` do título, que nomeia o modal.
+ * lista; no modal (`CaseModal`), a volta fica na barra do topo do modal, `onClose` faz "todos os projetos" fechar
+ * o caso e anterior/próximo trocam de caso sem empilhar histórico. `titleId` é o `id` do título, que nomeia o modal.
  */
 export function Project({ project, onClose, titleId }) {
   const { t, l } = useI18n()
@@ -142,9 +142,12 @@ export function Project({ project, onClose, titleId }) {
 
   return (
     <div className="container page project">
-      <Link to="/projects" className="link link--muted project__back" onClick={closeLink}>
-        {t('backToProjects')}
-      </Link>
+      {/* No modal, a volta para a lista fica na barra do topo dele. */}
+      {!onClose && (
+        <Link to="/projects" className="link link--muted project__back">
+          {t('backToProjects')}
+        </Link>
+      )}
 
       <div className="project__intro">
         <div className="project__meta mono">
