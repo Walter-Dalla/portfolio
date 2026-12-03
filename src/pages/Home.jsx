@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { metrics, profile, workedAt } from '../content/profile.js'
 import { useI18n } from '../i18n/context.js'
+import { StableText } from '../i18n/StableText.jsx'
 import { CompanyLogo } from '../components/CompanyLogo.jsx'
 import { DownloadIcon, GithubIcon, LinkedinIcon, MailIcon } from '../components/Icons.jsx'
 import { Media } from '../components/Media.jsx'
@@ -36,16 +37,16 @@ export function Home() {
           )}
           <div className="btn-row">
             <Link to={sectionHref('projects')} className="btn btn--primary">
-              {t('seeProjects')}
+              <StableText k="seeProjects" />
             </Link>
             <Link to={sectionHref('contact')} className="btn btn--secondary">
-              {t('heroContact')}
+              <StableText k="heroContact" />
             </Link>
             {/* Só o PDF do idioma da interface (ou o que existir); o outro fica na página Currículo. */}
             {resume && (
               <a href={resumeHref(resume)} download={resumeFileName(resume)} className="btn btn--secondary">
                 <DownloadIcon />
-                {t('downloadResume')} <span className="btn__hint">{resume.toUpperCase()}</span>
+                <StableText k="downloadResume" /> <span className="btn__hint">{resume.toUpperCase()}</span>
               </a>
             )}
           </div>

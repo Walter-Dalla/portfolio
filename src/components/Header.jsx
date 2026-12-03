@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useI18n } from '../i18n/context.js'
+import { StableText } from '../i18n/StableText.jsx'
 import { useTheme } from '../theme/context.js'
 import { MenuIcon, MoonIcon, SunIcon, XIcon } from './Icons.jsx'
 import { NAV_ITEMS } from './nav.js'
@@ -70,7 +71,7 @@ export function Header({ inert = false }) {
                     if (item.to === '/') scrollToTop()
                   }}
                 >
-                  {t(item.key)}
+                  <StableText k={item.key} />
                 </Link>
               )
             })}
