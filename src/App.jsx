@@ -1,19 +1,16 @@
-import { Navigate, Route, Routes, useParams } from 'react-router'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router'
+import { CaseModal } from './components/CaseModal.jsx'
 import { Layout } from './components/Layout.jsx'
+import { SECTIONS } from './components/sections.js'
 import { LanguageProvider } from './i18n/LanguageProvider.jsx'
-import { About } from './pages/About.jsx'
-import { Ai } from './pages/Ai.jsx'
-import { Achievements } from './pages/Achievements.jsx'
-import { Contact } from './pages/Contact.jsx'
-import { Home } from './pages/Home.jsx'
 import { NotFound } from './pages/NotFound.jsx'
 import { ProjectDetail } from './pages/ProjectDetail.jsx'
-import { Projects } from './pages/Projects.jsx'
-import { Resume } from './pages/Resume.jsx'
+import { SinglePage } from './pages/SinglePage.jsx'
 import { ThemeProvider } from './theme/ThemeProvider.jsx'
 
-// Caminhos antigos em português (links já compartilhados) redirecionam para os atuais, em inglês.
-const LEGACY_PATHS = { curriculo: 'resume', projetos: 'projects', conquistas: 'achievements', sobre: 'about', contato: 'contact' }
+// Estudo de caso como modal sobre a página única; `false` devolve a página de projeto própria (ProjectDetail).
+const CASE_AS_MODAL = true
+
 const LEGACY_PROJECT_SLUGS = { 'analise-comportamental-insetos': 'insect-behavioral-analysis' }
 
 function LegacyProjectRedirect() {
@@ -21,23 +18,34 @@ function LegacyProjectRedirect() {
   return <Navigate to={`/projects/${LEGACY_PROJECT_SLUGS[slug] ?? slug}`} replace />
 }
 
+// Caminho de uma antiga página leva à âncora da seção sem perder a query (/projects?cat=research
+// mantém o filtro).
+function SectionRedirect({ id }) {
+  const { search } = useLocation()
+  return <Navigate to={{ pathname: '/', search, hash: `#${id}` }} replace />
+}
+
 export function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
         <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="resume" element={<Resume />} />
-            <Route path="projects" element={<Projects />} />
-            <Route path="projects/:slug" element={<ProjectDetail />} />
-            <Route path="ai" element={<Ai />} />
-            <Route path="achievements" element={<Achievements />} />
-            <Route path="about" element={<About />} />
-            <Route path="contact" element={<Contact />} />
-            {Object.entries(LEGACY_PATHS).map(([pt, en]) => (
-              <Route key={pt} path={pt} element={<Navigate to={`/${en}`} replace />} />
-            ))}
+          <Route element={<Layout caseAsModal={CASE_AS_MODAL} />}>
+            {CASE_AS_MODAL ? (
+              // O caso é filho da página única: ela segue montada (sem remontar) por trás do modal.
+              <Route path="/" element={<SinglePage />}>
+                <Route path="projects/:slug" element={<CaseModal />} />
+              </Route>
+            ) : (
+              <Route index element={<SinglePage />} />
+            )}
+            {/* Os caminhos das antigas páginas (links já compartilhados) levam à seção na página única. */}
+            {SECTIONS.flatMap(({ id, paths }) =>
+              paths.map((path) => (
+                <Route key={path} path={path.slice(1)} element={<SectionRedirect id={id} />} />
+              )),
+            )}
+            {!CASE_AS_MODAL && <Route path="projects/:slug" element={<ProjectDetail />} />}
             <Route path="projetos/:slug" element={<LegacyProjectRedirect />} />
             <Route path="*" element={<NotFound />} />
           </Route>

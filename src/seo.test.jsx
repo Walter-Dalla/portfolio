@@ -9,10 +9,11 @@ import { BrowserRouter } from 'react-router'
 import { App } from './App.jsx'
 
 describe('seo', () => {
-  it('lista todas as páginas públicas, com título e descrição', () => {
+  it('lista a página única e os estudos de caso, com título e descrição', () => {
     const routes = seoRoutes()
     const paths = routes.map((r) => r.path)
-    expect(paths).toEqual(expect.arrayContaining(['/', '/resume', '/projects', '/ai', '/achievements', '/about', '/contact']))
+    expect(paths[0]).toBe('/')
+    for (const old of ['/resume', '/projects', '/ai', '/achievements', '/about', '/contact']) expect(paths).not.toContain(old)
     for (const p of projects) expect(paths).toContain(`/projects/${p.slug}`)
     for (const r of routes) {
       expect(r.title).toMatch(/Walter Dalla/)

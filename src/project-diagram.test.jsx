@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { projects } from './content/projects.js'
 import { seoRoutes } from './seo.js'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 const h2Texts = () => screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
 // Só as seções numeradas do texto do projeto (sem o título do rodapé).
@@ -70,8 +70,8 @@ describe('diagramas de arquitetura no site', () => {
     localStorage.setItem('wd-lang', 'en')
     renderApp('/projects/kittycafe')
     expect(within(arch()).getByRole('heading', { level: 2 }).textContent).toBe('04Architecture')
-    expect(within(arch()).getByText('// stack by layer')).toBeInTheDocument()
-    expect(within(arch()).getByText('// architecture decisions')).toBeInTheDocument()
+    expect(within(arch()).getByText('stack by layer')).toBeInTheDocument()
+    expect(within(arch()).getByText('architecture decisions')).toBeInTheDocument()
   })
 
   it('no GoPrint o bloco "Arquitetura" traz o explorador, a stack por camada e as decisões', () => {
@@ -83,7 +83,7 @@ describe('diagramas de arquitetura no site', () => {
       }),
     ).toBeInTheDocument()
     expect(within(block).getByRole('region', { name: 'Componente selecionado' })).toHaveTextContent('ASP.NET Core')
-    expect(within(block).getByText('// stack por camada')).toBeInTheDocument()
+    expect(within(block).getByText('stack por camada')).toBeInTheDocument()
     expect(within(block).getAllByRole('term').map((dt) => dt.textContent)).toEqual([
       'Front-end',
       'API',
@@ -92,7 +92,7 @@ describe('diagramas de arquitetura no site', () => {
       'Infra',
       'Qualidade',
     ])
-    expect(within(block).getByText('// decisões de arquitetura')).toBeInTheDocument()
+    expect(within(block).getByText('decisões de arquitetura')).toBeInTheDocument()
     expect(
       within(block)
         .getAllByRole('heading', { level: 3 })
@@ -126,12 +126,12 @@ describe('diagramas de arquitetura no site', () => {
   })
 
   it('o card do Homelab usa a miniatura do diagrama no lugar da faixa sem capa', () => {
-    renderApp('/projects')
-    const cards = screen.getAllByRole('article')
+    const section = renderSection('projects', '/projects')
+    const cards = section.getAllByRole('article')
     expect(cards).toHaveLength(projects.length)
     const homelab = cards.find((card) => card.querySelector('a[href="/projects/homelab"]'))
     expect(homelab.querySelector('.card__cover--diagram svg[aria-hidden="true"]')).not.toBeNull()
-    expect(screen.queryByText(/sem capa ainda/)).toBeNull()
+    expect(section.queryByText(/sem capa ainda/)).toBeNull()
   })
 
   it('o Homelab continua com a imagem padrão no SEO', () => {

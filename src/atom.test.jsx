@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { findProject, projects, unlistedProjects } from './content/projects.js'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 const ABOUT_PT =
   'O Atom foi o trabalho de conclusão do curso técnico em informática, requisito para o certificado. Com ele dá para criar questionários totalmente customizáveis, enviá-los e analisar as respostas de forma simples. Foi feito por uma equipe de 5 pessoas; o backend é em Java com Spring Boot, o frontend em React e o banco é MySQL. A banca deu nota média 9,5. O repositório público é o do backend; o do frontend é privado.'
@@ -29,7 +29,6 @@ describe('Atom: projeto fora da lista', () => {
     expect(atom.facts.status).toEqual({ pt: 'Concluído', en: 'Completed' })
     expect(atom.repo).toBe('https://github.com/Walter-Dalla/Atom')
     expect(atom.categories).toEqual(['web'])
-    expect(atom.featured).toBe(false)
     expect(atom.brief).toEqual({
       problem: null,
       action: {
@@ -40,9 +39,19 @@ describe('Atom: projeto fora da lista', () => {
     })
   })
 
-  it.each(['/projects', '/', '/ai'])('%s não tem link para o Atom', (path) => {
-    renderApp(path)
-    expect(document.querySelector('a[href="/projects/atom"]')).toBeNull()
+  it.each([
+    ['/projects', 'projects'],
+    ['/ai', 'ai'],
+  ])('%s: a seção #%s não tem link para o Atom', (path, id) => {
+    const { section } = renderSection(id, path)
+    expect(section.querySelector('a[href="/projects/atom"]')).toBeNull()
+  })
+
+  // Na página única o Atom só é citado nas seções (Currículo e Conquistas), não no Início.
+  it('/ não tem link para o Atom fora das seções', () => {
+    renderApp('/')
+    const links = [...document.querySelectorAll('a[href="/projects/atom"]')]
+    expect(links.filter((a) => !a.closest('main > div > section[id]'))).toEqual([])
   })
 
   it('/projects/atom mostra a página do projeto, sem IA e sem vizinhos', () => {

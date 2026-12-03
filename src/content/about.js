@@ -1,8 +1,10 @@
 // Página Sobre. Parágrafos e fatos com valor `null` não aparecem;
 // a galeria só aparece com pelo menos uma foto. `links` e `link` apontam para rotas do site.
 // Fatos de carreira seguem o CV (src/content/experiences.js) e o LinkedIn; os de projetos, src/content/projects.js.
-const RESUME_LINK = { to: '/resume', label: { pt: 'ver no currículo →', en: 'see in resume →' } }
-const ACHIEVEMENTS_LINK = { to: '/achievements', label: { pt: 'ver em conquistas →', en: 'see in achievements →' } }
+import { sectionHref } from '../components/sections.js'
+
+const RESUME_LINK = { to: sectionHref('resume'), label: { pt: 'ver no currículo →', en: 'see in resume →' } }
+const ACHIEVEMENTS_LINK = { to: sectionHref('achievements'), label: { pt: 'ver em conquistas →', en: 'see in achievements →' } }
 
 export const about = {
   intro: {
@@ -16,14 +18,14 @@ export const about = {
         pt: 'Sou um arquiteto de software que gosta de ficar perto do código. Antes de desenhar uma solução, levanto requisitos direto com CEOs e CTOs dos clientes e vou ver a operação de perto. Pela minha própria consultoria, trabalho remotamente com times dos EUA e do Brasil, em inglês e português.',
         en: 'I am a software architect who likes to stay close to the code. Before I design a solution, I gather requirements directly with client CEOs and CTOs and go see the operation first-hand. Through my own consultancy, I work remotely with US and Brazilian teams, in English and Portuguese.',
       },
-      links: [{ to: '/contact', label: { pt: 'falar comigo →', en: 'get in touch →' } }],
+      links: [{ to: sectionHref('contact'), label: { pt: 'falar comigo →', en: 'get in touch →' } }],
     },
     {
       text: {
         pt: 'Minha carreira passou pelo varejo e alimentação na Linx, onde desenhei a arquitetura offline-first do novo PDV. O trabalho de que mais me orgulho foi no BTG Pactual: propus e desenhei a arquitetura que levou a latência P95 da análise antifraude do PIX de ~7s para ~4,5s, abaixo do novo limite de 5s do Banco Central. Na Qyon, como único arquiteto, reduzi em 23% os custos de AWS. Hoje, na AgileEngine, construo fluxos de engenharia com agentes de IA: eles mudam a velocidade com que trabalho, mas o que mantém tudo seguro continua sendo arquitetura e padrões de engenharia. Ao longo do caminho, treinei e mentorei mais de 8 desenvolvedores.',
         en: "My career went through retail and food service at Linx, where I designed the offline-first architecture of the new POS. The work I'm proudest of was at BTG Pactual: I proposed and designed the architecture that took the P95 latency of PIX fraud screening from ~7s to ~4.5s, under the Central Bank's new 5s limit. At Qyon, as the sole architect, I cut AWS costs by 23%. Today, at AgileEngine, I build engineering workflows with AI agents: they change how fast I move, but architecture and engineering standards are still what keeps it safe. Along the way, I have trained and mentored 8+ developers.",
       },
-      links: [{ to: '/resume', label: { pt: 'ver currículo completo →', en: 'see full resume →' } }],
+      links: [{ to: sectionHref('resume'), label: { pt: 'ver currículo completo →', en: 'see full resume →' } }],
     },
     {
       text: {
@@ -35,7 +37,7 @@ export const about = {
         { to: '/projects/kittycafe', label: 'KittyCafé →' },
         { to: '/projects/goprint', label: 'GoPrint →' },
         { to: '/projects/homelab', label: 'Homelab →' },
-        { to: '/projects', label: { pt: 'todos os projetos →', en: 'all projects →' } },
+        { to: sectionHref('projects'), label: { pt: 'todos os projetos →', en: 'all projects →' } },
       ],
     },
     {
@@ -55,7 +57,7 @@ export const about = {
           to: '/projects/insect-behavioral-analysis',
           label: { pt: 'ver o projeto →', en: 'see the project →' },
         },
-        { to: '/achievements', label: { pt: 'ver conquistas →', en: 'see achievements →' } },
+        { to: sectionHref('achievements'), label: { pt: 'ver conquistas →', en: 'see achievements →' } },
       ],
     },
   ],

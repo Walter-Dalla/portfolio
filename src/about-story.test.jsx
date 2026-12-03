@@ -46,13 +46,13 @@ const STORY = [
 ]
 
 const LINKS = [
-  '/achievements',
-  '/resume',
-  '/resume',
-  '/resume',
-  '/resume',
+  '/#achievements',
+  '/#resume',
+  '/#resume',
+  '/#resume',
+  '/#resume',
   '/projects/insect-behavioral-analysis',
-  '/resume',
+  '/#resume',
   '/projects/wh-harness',
 ]
 

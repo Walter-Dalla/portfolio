@@ -21,6 +21,10 @@ jsdom não aplica CSS: bloco com `hidden` e `display` próprio precisa de `[hidd
 Todo arquivo de teste roda em jsdom (`src/test/setup.js` usa `window`): `// @vitest-environment node` falha; trabalho de Node vai por `execFileSync` [retro pending-002-095]
 Largura de media query = largura de `.site` (`cqi`) + 15px da barra de rolagem no Chromium desktop; medir no navegador antes de fixar um limite [retro pending-002-095]
 No jsdom, `scrollWidth`/`clientWidth` ficam em `Element.prototype`: simular ali e restaurar o descritor [retro pending-002-095]
+jsdom ignora `inert`, foco do navegador, carga de fontes e reflow: foco ao fechar modal, ordem de Tab, âncora durante a troca de fontes e rolagem com mudança de barra (390px) se conferem no Chromium (`cdp.mjs`), e o Aceite afirma `document.activeElement` explicitamente [retro inicio-para-rh]
+Largura de texto no Chromium não é linear no tamanho da fonte (salta a cada .5px): conferir um `clamp` calculado no limite onde a grade muda, ±1px [retro inicio-para-rh]
+Renomear tag JSX por `sed`: depois, `grep '</\?hN'` no arquivo (o fechamento em outra linha quebra a suíte inteira) [retro inicio-para-rh]
+Valores de dentro de um teste: escrever JSON em `.impl/<slug>/proto/`; o stdout do `npx vitest` chega condensado [retro inicio-para-rh]
 
 ## Checks
 `npm run lint` — por item e no QA final [package.json]
@@ -33,7 +37,7 @@ Sem API nem banco [owner]
 — (sem API, DTO ou formato persistido; só frontend) [owner]
 
 ## Union files
-`src/i18n/strings.js` `src/content/projects.js` (só acrescentar chaves e campos) [retro 2026-11-11]
+`src/i18n/strings.js` `src/content/projects.js` (só acrescentar chaves e campos; apagar ou editar só quando o arquivo de lane manda, com WARNING no board) [retro 2026-11-11, inicio-para-rh]
 
 ## Protected files
 `CLAUDE.md` `.claude/profile/*` `.claude/agents/*` `docs/features/*` `docs/GLOSSARIO.md` [inferred]
@@ -48,6 +52,9 @@ Cada rota tocada × os dois tamanhos × os dois temas; combinação não rodada 
 Medir posições antes do print de página inteira (o print muda o layout); print por área tocada (seletor), página inteira só como arquivo [retro pendencias]
 Dois prints do mesmo código diferem nas áreas animadas (pulso do cabeçalho, diagrama de arquitetura): comparar antes/depois contra dois "antes" [retro pending-002-095]
 Comparar com a base: `git archive <base>` para o scratchpad, link simbólico de `node_modules` e `vite` na próxima porta de QA [retro pending-002-095]
+Correção no navegador se confere na primeira interação de uma sessão fria (nova execução do `cdp.mjs`), não só depois de outro abrir/fechar [retro inicio-para-rh]
+Foco perdido: registrar `focusin`/`focusout` com `new Error().stack` e `relatedTarget`; pilha vazia = o navegador tirou o foco (`inert`) [retro inicio-para-rh]
+Menu de âncoras: varrer a página inteira de cima a baixo e listar as transições do item ativo (seção sem item de menu incluída) [retro inicio-para-rh]
 
 ## Closing docs
 Changelog: — · Status de features: — · Pendências do dono: `pending/` (mover concluídas para `pending/done/`) · Mapa de features: `/wh:feature-docs` [inferred]

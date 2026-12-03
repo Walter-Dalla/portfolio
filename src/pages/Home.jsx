@@ -1,33 +1,16 @@
 import { Link } from 'react-router'
-import { architectureHref, architectureIntro, architectureSystems } from '../content/architecture.js'
-import { findDiagram } from '../content/diagrams.js'
-import { company, metrics, profile, workedAt } from '../content/profile.js'
-import { projects } from '../content/projects.js'
+import { metrics, profile, workedAt } from '../content/profile.js'
 import { useI18n } from '../i18n/context.js'
-import { ArchDiagram, diagramSize } from '../components/ArchDiagram.jsx'
-import { CopyButton } from '../components/CopyButton.jsx'
+import { CompanyLogo } from '../components/CompanyLogo.jsx'
 import { DownloadIcon } from '../components/Icons.jsx'
 import { Media } from '../components/Media.jsx'
-import { ProjectCard } from '../components/ProjectCard.jsx'
-import { SectionHeading } from '../components/SectionHeading.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
-import { usePageTitle } from '../components/usePageTitle.js'
+import { sectionHref } from '../components/sections.js'
 import './home.css'
-
-const EXPLORE = [
-  { to: '/resume', cmd: 'cat resume.md', title: 'navResume', text: 'exploreResume' },
-  { to: '/about', cmd: 'open about-me', title: 'navAbout', text: 'exploreAbout' },
-  { to: '/contact', cmd: 'ping walter', title: 'navContact', text: 'exploreContact' },
-]
 
 export function Home() {
   const { t, l, lang } = useI18n()
-  usePageTitle(t('homeTitle'))
-  const featured = projects.filter((p) => p.featured)
   const [resume] = availableResumes(lang)
-  // A chamada de arquitetura mostra a miniatura do primeiro sistema da lista; cada link abre o projeto já na arquitetura.
-  const firstSystem = architectureSystems[0]
-  const archPreview = firstSystem ? findDiagram(firstSystem.slug) : null
   const availability = l(profile.availability)
   const location = (
     <span className="hero__location mono">
@@ -40,7 +23,6 @@ export function Home() {
     <>
       <section className="container hero">
         <div className="hero__text">
-          <span className="eyebrow">$ whoami</span>
           <h1 className="hero__title">{profile.name}</h1>
           <p className="hero__tagline">{l(profile.tagline)}</p>
           <p className="hero__pitch">{l(profile.pitch)}</p>
@@ -53,10 +35,10 @@ export function Home() {
             </p>
           )}
           <div className="btn-row">
-            <Link to="/projects" className="btn btn--primary">
+            <Link to={sectionHref('projects')} className="btn btn--primary">
               {t('seeProjects')}
             </Link>
-            <Link to="/contact" className="btn btn--secondary">
+            <Link to={sectionHref('contact')} className="btn btn--secondary">
               {t('heroContact')}
             </Link>
             {/* Só o PDF do idioma da interface (ou o que existir); o outro fica na página Currículo. */}
@@ -99,8 +81,11 @@ export function Home() {
           {t('workedAtLabel')}
         </span>
         <ul aria-labelledby="worked-label" className="worked__list">
-          {workedAt.map((name, i) => (
-            <li key={i}>{l(name)}</li>
+          {workedAt.map((item) => (
+            <li key={item.logo}>
+              <CompanyLogo src={item.logo} />
+              {l(item.name)}
+            </li>
           ))}
         </ul>
       </div>
@@ -110,7 +95,7 @@ export function Home() {
           <div className="metrics__grid">
             {metrics.map((m, i) => (
               <div key={i} className="metric">
-                <span className={m.long ? 'metric__value metric__value--long' : 'metric__value'}>{l(m.value)}</span>
+                <span className="metric__value">{l(m.value)}</span>
                 <span className="metric__label">{l(m.label)}</span>
                 <span className="metric__source">{m.source}</span>
               </div>
@@ -118,102 +103,6 @@ export function Home() {
           </div>
         </div>
       </section>
-
-      <section className="container home-section reveal">
-        <div className="home-section__head">
-          <SectionHeading eyebrow={t('featuredEyebrow')} title={t('featuredTitle')} />
-          <Link to="/projects" className="link">
-            {t('seeAllProjects')}
-          </Link>
-        </div>
-        <div className="grid home-projects">
-          {featured.map((p) => (
-            <ProjectCard key={p.slug} project={p} compact />
-          ))}
-        </div>
-      </section>
-
-      {archPreview && (
-        <section className="container home-section reveal">
-          <div className="home-arch">
-            <div className="home-arch__text">
-              <SectionHeading eyebrow={t('homeArchEyebrow')} title={t('homeArchTitle')} />
-              <p className="home-arch__lede">{l(architectureIntro.lede)}</p>
-              <ul className="home-arch__systems" aria-label={t('homeArchSystemsLabel')}>
-                {architectureSystems.map((p) => (
-                  <li key={p.slug}>
-                    <Link to={architectureHref(p.slug)} className="tag home-arch__system">
-                      {l(p.title)} <span aria-hidden="true">→</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Link
-              to={architectureHref(firstSystem.slug)}
-              className="home-arch__figure"
-              style={{ maxWidth: diagramSize(archPreview).width }}
-              tabIndex={-1}
-              aria-hidden="true"
-            >
-              <ArchDiagram diagram={archPreview} compact />
-            </Link>
-          </div>
-        </section>
-      )}
-
-      <section className="container home-section reveal">
-        <SectionHeading eyebrow={t('exploreEyebrow')} title={t('exploreTitle')} />
-        <div className="explore">
-          {EXPLORE.map((item) => (
-            <Link key={item.to} to={item.to} className="explore__card">
-              <span className="explore__cmd mono">{item.cmd}</span>
-              <span className="explore__title">{t(item.title)} →</span>
-              <span className="explore__text">{t(item.text)}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {company && (
-        <section className="container home-section" aria-labelledby="home-contato-titulo">
-          <SectionHeading id="home-contato-titulo" eyebrow={t('homeContactEyebrow')} title={t('companyTitle')} />
-          <div className="home-company">
-            <h3 className="home-company__name">{company.name}</h3>
-            <span className="home-company__meta">
-              CNPJ <span className="mono">{company.cnpj}</span> · {company.location}
-            </span>
-            <p className="home-company__text">{l(company.text)}</p>
-            <ul className="home-company__contacts">
-              <li className="home-company__contact">
-                <span className="mono home-company__label">{t('email')}</span>
-                <span className="home-company__value">
-                  <a href={`mailto:${profile.email}`} className="link link--text home-company__email">
-                    {profile.email}
-                  </a>
-                  <CopyButton text={profile.email} label={t('copyEmail')} className="link link--muted copy-link" />
-                </span>
-              </li>
-              <li className="home-company__contact">
-                <span className="mono home-company__label">linkedin</span>
-                <span className="home-company__value">
-                  <a href={profile.linkedin} className="link link--text" target="_blank" rel="noreferrer">
-                    {profile.linkedinHandle}
-                  </a>
-                </span>
-              </li>
-              <li className="home-company__contact">
-                <span className="mono home-company__label">github</span>
-                <span className="home-company__value">
-                  <a href={profile.github} className="link link--text" target="_blank" rel="noreferrer">
-                    {profile.githubHandle}
-                  </a>
-                </span>
-              </li>
-            </ul>
-          </div>
-        </section>
-      )}
     </>
   )
 }

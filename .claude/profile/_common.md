@@ -14,7 +14,7 @@ Medir ou dirigir a página (clique, largura de texto, mensagens de iframe): CDP 
 Páginas do Credly não carregam no headless: a conferência desses links fica com o dono [retro pending-002-095]
 
 ## Git
-Principal: `master`. Remote de PR: `origin` (github.com/Walter-Dalla/portfolio) [git remote]
+Principal: `main`. Remote de PR: `origin` (github.com/Walter-Dalla/portfolio) [git remote]
 Identidade: `Walter Dalla` (config local) [git config]
 Branches protegidas: — [owner]
 

@@ -36,7 +36,8 @@ describe('demo e fluxo embutido do wh-harness no idioma do site', () => {
     const before = frame.getAttribute('src')
     expect(before).toBe(`${PT}?embed=1&theme=dark`)
 
-    fireEvent.click(screen.getByRole('button', { name: 'EN' }))
+    // O cabeçalho fica por trás do caso aberto como modal (`aria-hidden`).
+    fireEvent.click(screen.getByRole('button', { name: 'EN', hidden: true }))
 
     const after = screen.getByTitle('wh-harness — Interactive demo')
     expect(after).toBe(frame)

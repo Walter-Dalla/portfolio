@@ -1,10 +1,10 @@
-import { screen, within } from '@testing-library/react'
+import { within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { experiences } from './content/experiences.js'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 const timeline = () => document.getElementById('experiencia')
-const entry = (title) => within(timeline()).getByRole('heading', { level: 3, name: title }).closest('article')
+const entry = (title) => within(timeline()).getByRole('heading', { level: 4, name: title }).closest('article')
 
 describe('linha do tempo por vínculo', () => {
   it('mostra 5 entradas', () => {
@@ -17,8 +17,8 @@ describe('linha do tempo por vínculo', () => {
   it('agrupa AgileEngine e Qyon sob a empresa PJ', () => {
     renderApp('/resume')
     const group = within(entry('Consultor independente'))
-    group.getByRole('heading', { level: 4, name: 'Desenvolvedor Fullstack Sênior Orientado a IA' })
-    group.getByRole('heading', { level: 4, name: 'Arquiteto de Sistemas & DevOps' })
+    group.getByRole('heading', { level: 5, name: 'Desenvolvedor Fullstack Sênior Orientado a IA' })
+    group.getByRole('heading', { level: 5, name: 'Arquiteto de Sistemas & DevOps' })
     group.getByText('09/2025 — atual')
     group.getByText(
       'Pela minha empresa, a Walter Serviços de Arquitetura de Software LTDA, atendi a Qyon e atendo a AgileEngine e a Andelph Group.',
@@ -30,7 +30,7 @@ describe('linha do tempo por vínculo', () => {
   it('agrupa BTG e Act Digital em dois cargos, como no LinkedIn', () => {
     renderApp('/resume')
     const group = within(entry('BTG Pactual e Act Digital'))
-    const roles = group.getAllByRole('heading', { level: 4 })
+    const roles = group.getAllByRole('heading', { level: 5 })
     expect(roles).toHaveLength(2)
     expect(roles[0]).toHaveTextContent('Arquiteto de Sistemas de TI')
     expect(roles[1]).toHaveTextContent('Desenvolvedor Backend Pleno')
@@ -55,15 +55,15 @@ describe('linha do tempo por vínculo', () => {
   it('mostra os freelas como cargo simples', () => {
     renderApp('/resume')
     const single = within(entry('Desenvolvedor Freelancer'))
-    expect(single.queryAllByRole('heading', { level: 4 })).toHaveLength(0)
+    expect(single.queryAllByRole('heading', { level: 5 })).toHaveLength(0)
     single.getByText('Autônomo · Brasil')
   })
 
   it('agrupa os dois estágios da Assertiva', () => {
     renderApp('/resume')
     const group = within(entry('Assertiva'))
-    group.getByRole('heading', { level: 4, name: 'Estagiário Backend - N3' })
-    group.getByRole('heading', { level: 4, name: 'Estagiário Backend' })
+    group.getByRole('heading', { level: 5, name: 'Estagiário Backend - N3' })
+    group.getByRole('heading', { level: 5, name: 'Estagiário Backend' })
     group.getByText('Assertiva · Campinas-SP · 06/2019 — 09/2019')
     group.getByText('Assertiva · Campinas-SP · 10/2018 — 05/2019')
     expect(group.getAllByRole('listitem')).toHaveLength(7)
@@ -83,30 +83,23 @@ describe('linha do tempo por vínculo', () => {
     tl.getByText('Started embedded at Linx through Ez.Devs, then was hired directly.')
     tl.getByText('09/2025 — present')
   })
-
-  it('conta cargos, não entradas, na Home', () => {
-    renderApp('/')
-    screen.getByText(
-      '9 cargos desde 2018 — de estágio a arquiteto, passando por BTG Pactual e Linx (Grupo Stone).',
-    )
-  })
 })
 
 describe('formação', () => {
   it('segue o CV em português', () => {
-    renderApp('/resume')
-    screen.getByRole('heading', {
-      level: 3,
+    const resume = renderSection('resume', '/resume')
+    resume.getByRole('heading', {
+      level: 4,
       name: 'Bacharelado em Sistemas de Informação (equivalente a Ciência da Computação)',
     })
-    screen.getByText('COTIL / UNICAMP (Universidade Estadual de Campinas) · Limeira-SP')
+    resume.getByText('COTIL / UNICAMP (Universidade Estadual de Campinas) · Limeira-SP')
   })
 
   it('segue o CV em inglês', () => {
     localStorage.setItem('wd-lang', 'en')
-    renderApp('/resume')
-    screen.getByRole('heading', {
-      level: 3,
+    const resume = renderSection('resume', '/resume')
+    resume.getByRole('heading', {
+      level: 4,
       name: "Bachelor's Degree in Information Systems (Computer Science-equivalent)",
     })
   })

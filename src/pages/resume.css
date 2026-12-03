@@ -166,7 +166,22 @@
   border-top: 1px solid var(--border);
 }
 
-h4.xp__role {
+/* Logo da empresa (`logo` do cargo ou do grupo) à esquerda do cargo e da empresa; a coluna de texto
+   pode encolher, para a linha da empresa quebrar dentro dela no celular. */
+.xp__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.xp__head-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+h5.xp__role {
   font-size: clamp(17px, 1.7cqi, 20px);
 }
 

@@ -7,12 +7,12 @@ import { Tags } from './Tags.jsx'
 
 /**
  * Cartão de projeto. Capa e título levam ao estudo de caso; o cartão inteiro reage ao mouse.
- * `compact` (Início): capa 16:9, título h3, meta numa linha. Padrão (Projetos): capa 16:10, título h2, tipo à direita.
+ * Capa 16:10, período e tipo em lados opostos. O título é h3: o cartão fica dentro de uma seção (h2)
+ * da página única.
  * Sem `cover`, a miniatura do diagrama de arquitetura (se houver) ou uma faixa baixa com o caminho substitui a capa.
  */
-export function ProjectCard({ project, compact = false }) {
+export function ProjectCard({ project }) {
   const { t, l } = useI18n()
-  const Title = compact ? 'h3' : 'h2'
   const kind = l(project.kind)
   const href = `/projects/${project.slug}`
   const diagram = project.cover ? null : findDiagram(project.slug)
@@ -21,7 +21,7 @@ export function ProjectCard({ project, compact = false }) {
     <article className="card card--link">
       {project.cover ? (
         <Link to={href} className="card__cover" tabIndex={-1} aria-hidden="true">
-          <Media src={project.cover} alt={project.title} ratio={compact ? '16 / 9' : '16 / 10'} />
+          <Media src={project.cover} alt={project.title} ratio="16 / 10" />
         </Link>
       ) : diagram ? (
         <Link
@@ -29,29 +29,23 @@ export function ProjectCard({ project, compact = false }) {
           className="card__cover card__cover--diagram"
           tabIndex={-1}
           aria-hidden="true"
-          style={{ aspectRatio: compact ? '16 / 9' : '16 / 10' }}
+          style={{ aspectRatio: '16 / 10' }}
         >
           <ArchDiagram diagram={diagram} compact />
         </Link>
       ) : (
         <span className="card__path mono" aria-hidden="true">
-          ~/projects/{project.slug} · {t('noCover')}
+          {t('noCover')}
         </span>
       )}
       <div className="card__body">
-        {compact ? (
-          <span className="card__meta">
-            {l(project.period)} · {kind}
-          </span>
-        ) : (
-          <div className="card__meta">
-            <span>{l(project.period)}</span>
-            <span>{kind}</span>
-          </div>
-        )}
-        <Title className="card__title">
+        <div className="card__meta">
+          <span>{l(project.period)}</span>
+          <span>{kind}</span>
+        </div>
+        <h3 className="card__title">
           <Link to={href}>{l(project.title)}</Link>
-        </Title>
+        </h3>
         <p className="card__text">{l(project.summary)}</p>
         <Tags items={project.tags} />
         <div className="link-row card__links">

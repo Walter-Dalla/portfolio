@@ -5,12 +5,10 @@ import { Zoom } from '../components/Lightbox.jsx'
 import { useLightbox } from '../components/useLightbox.jsx'
 import { Media } from '../components/Media.jsx'
 import { SectionHeading } from '../components/SectionHeading.jsx'
-import { usePageTitle } from '../components/usePageTitle.js'
 import './about.css'
 
 export function About() {
   const { t, l } = useI18n()
-  usePageTitle(t('navAbout'))
   const facts = about.facts.filter((f) => f.value)
   const gallery = about.gallery ?? []
   // Sem galeria, a história vira a seção 01.
@@ -22,8 +20,8 @@ export function About() {
     <div className="container page about">
       <section className="about__intro">
         <div className="about__text">
-          <span className="eyebrow">$ open about-me</span>
-          <h1 className="page-title">{t('aboutTitle')}</h1>
+          <span className="eyebrow">{t('navAbout')}</span>
+          <h2 className="page-title">{t('aboutTitle')}</h2>
           <p className="about__lede">{l(about.intro)}</p>
           {about.paragraphs.map((p, i) => (
             <div key={i} className="about__block">
@@ -53,7 +51,7 @@ export function About() {
 
       {gallery.length > 0 && (
         <section className="about__section">
-          <SectionHeading eyebrow={t('galleryEyebrow')} title={t('galleryTitle')} />
+          <SectionHeading as="h3" eyebrow={t('galleryEyebrow')} title={t('galleryTitle')} />
           <div className="about-gallery">
             {gallery.map((photo, i) => (
               <figure key={photo.src} className={`about-gallery__item about-gallery__item--${photo.size ?? 'normal'}`}>
@@ -69,7 +67,7 @@ export function About() {
       )}
 
       <section className="about__section">
-        <SectionHeading eyebrow={storyEyebrow} title={t('storyTitle')} />
+        <SectionHeading as="h3" eyebrow={storyEyebrow} title={t('storyTitle')} />
         <ol className="story">
           {about.story.map((step) => (
             <li key={step.year} className="story__step">

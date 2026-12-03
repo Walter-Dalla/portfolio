@@ -2,38 +2,45 @@ import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { projects } from './content/projects.js'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 describe('rotas', () => {
   it.each([
     ['/', 'Walter Dalla Torre Neto'],
-    ['/resume', 'Currículo'],
-    ['/projects', 'Projetos'],
     ['/projects/insect-behavioral-analysis', 'Ferramenta para Análise Comportamental de Insetos'],
     ['/projects/wh-harness', 'wh-harness'],
-    ['/achievements', 'Conquistas acadêmicas'],
-    ['/about', 'Oi, eu sou o Walter.'],
-    ['/contact', 'Vamos conversar.'],
     ['/nao-existe', 'Página não encontrada'],
-    ['/projects/nao-existe', 'Página não encontrada'],
-    ['/projects/mongodb-benchmark', 'Página não encontrada'],
     // Caminhos antigos em português redirecionam para os atuais.
-    ['/curriculo', 'Currículo'],
-    ['/projetos', 'Projetos'],
     ['/projetos/analise-comportamental-insetos', 'Ferramenta para Análise Comportamental de Insetos'],
     ['/projetos/wh-harness', 'wh-harness'],
-    ['/conquistas', 'Conquistas acadêmicas'],
-    ['/sobre', 'Oi, eu sou o Walter.'],
-    ['/contato', 'Vamos conversar.'],
   ])('%s mostra o título "%s"', (path, title) => {
     renderApp(path)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title)
   })
 
-  it('marca o item ativo da navegação', () => {
-    renderApp('/about')
-    const nav = screen.getByRole('navigation', { name: 'Principal' })
-    expect(within(nav).getByRole('link', { name: 'Sobre' })).toHaveAttribute('aria-current', 'page')
+  // Caso inexistente (ou que saiu do site) abre o modal com o aviso, sobre a página única.
+  it.each(['/projects/nao-existe', '/projects/mongodb-benchmark'])('%s mostra "Projeto não encontrado." no diálogo', (path) => {
+    renderApp(path)
+    expect(within(screen.getByRole('dialog')).getByText('Projeto não encontrado.')).toBeInTheDocument()
+  })
+
+  // Os caminhos das antigas páginas (em inglês e em português) levam à seção na página única.
+  it.each([
+    ['/resume', 'resume', 'Currículo'],
+    ['/curriculo', 'resume', 'Currículo'],
+    ['/projects', 'projects', 'Projetos'],
+    ['/projetos', 'projects', 'Projetos'],
+    ['/ai', 'ai', 'Como trabalho com IA'],
+    ['/achievements', 'achievements', 'Conquistas acadêmicas'],
+    ['/conquistas', 'achievements', 'Conquistas acadêmicas'],
+    ['/about', 'about', 'Oi, eu sou o Walter.'],
+    ['/sobre', 'about', 'Oi, eu sou o Walter.'],
+    ['/contact', 'contact', 'Vamos conversar.'],
+    ['/contato', 'contact', 'Vamos conversar.'],
+  ])('%s mostra a seção #%s com o título "%s"', (path, id, title) => {
+    const section = renderSection(id, path)
+    expect(section.getByRole('heading', { level: 2 })).toHaveTextContent(title)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Walter Dalla Torre Neto')
   })
 })
 
@@ -50,15 +57,15 @@ describe('tema', () => {
 describe('idioma', () => {
   it('abre em inglês quando não há escolha salva', () => {
     localStorage.removeItem('wd-lang')
-    renderApp('/contact')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("Let's talk.")
+    const contact = renderSection('contact', '/contact')
+    expect(contact.getByRole('heading', { level: 2 })).toHaveTextContent("Let's talk.")
     expect(document.documentElement.lang).toBe('en')
   })
 
   it('troca a interface e o conteúdo para inglês', async () => {
-    renderApp('/contact')
+    const contact = renderSection('contact', '/contact')
     await userEvent.click(screen.getByRole('button', { name: 'EN' }))
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("Let's talk.")
+    expect(contact.getByRole('heading', { level: 2 })).toHaveTextContent("Let's talk.")
     expect(screen.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'true')
     expect(document.documentElement.lang).toBe('en')
     expect(localStorage.getItem('wd-lang')).toBe('en')
@@ -74,14 +81,14 @@ describe('idioma', () => {
 
 describe('projetos', () => {
   it('filtra por categoria', async () => {
-    renderApp('/projects')
-    expect(screen.getAllByRole('article')).toHaveLength(projects.length)
-    await userEvent.click(screen.getByRole('button', { name: 'pesquisa' }))
-    const cards = screen.getAllByRole('article')
+    const section = renderSection('projects', '/projects')
+    expect(section.getAllByRole('article')).toHaveLength(projects.length)
+    await userEvent.click(section.getByRole('button', { name: 'pesquisa' }))
+    const cards = section.getAllByRole('article')
     expect(cards).toHaveLength(1)
     expect(cards[0]).toHaveTextContent('Ferramenta para Análise Comportamental de Insetos')
-    await userEvent.click(screen.getByRole('button', { name: `todos · ${projects.length}` }))
-    expect(screen.getAllByRole('article')).toHaveLength(projects.length)
+    await userEvent.click(section.getByRole('button', { name: `todos · ${projects.length}` }))
+    expect(section.getAllByRole('article')).toHaveLength(projects.length)
   })
 
   it('liga o estudo de caso de insetos ao TCC', () => {
@@ -128,8 +135,8 @@ describe('projetos', () => {
   })
 
   it('só mostra link de repositório quando ele existe', () => {
-    renderApp('/projects')
-    const repos = screen.getAllByRole('link', { name: 'repositório ↗' })
+    const section = renderSection('projects', '/projects')
+    const repos = section.getAllByRole('link', { name: 'repositório ↗' })
     const withRepo = projects.filter((p) => p.repo)
     expect(repos).toHaveLength(withRepo.length)
     expect(repos.map((a) => a.getAttribute('href'))).toEqual(withRepo.map((p) => p.repo))
@@ -159,16 +166,18 @@ describe('conteúdo pendente', () => {
 
   it('mostra o cliente e a tag de projeto de cliente no GoPrint', () => {
     renderApp('/projects/goprint')
-    expect(screen.getByText('cliente')).toBeInTheDocument()
-    expect(screen.getByText('Andelph Group')).toBeInTheDocument()
-    expect(screen.getByText('Projeto de cliente')).toBeInTheDocument()
+    // A página única fica por trás do caso: o texto é procurado no diálogo.
+    const dialog = within(screen.getByRole('dialog', { name: 'GoPrint' }))
+    expect(dialog.getByText('cliente')).toBeInTheDocument()
+    expect(dialog.getByText('Andelph Group')).toBeInTheDocument()
+    expect(dialog.getByText('Projeto de cliente')).toBeInTheDocument()
   })
 
   it('liga a página Sobre ao currículo, aos projetos e às conquistas', () => {
     renderApp('/about')
-    expect(screen.getByRole('link', { name: 'ver currículo completo →' })).toHaveAttribute('href', '/resume')
-    expect(screen.getByRole('link', { name: 'todos os projetos →' })).toHaveAttribute('href', '/projects')
-    expect(screen.getByRole('link', { name: 'ver conquistas →' })).toHaveAttribute('href', '/achievements')
+    expect(screen.getByRole('link', { name: 'ver currículo completo →' })).toHaveAttribute('href', '/#resume')
+    expect(screen.getByRole('link', { name: 'todos os projetos →' })).toHaveAttribute('href', '/#projects')
+    expect(screen.getByRole('link', { name: 'ver conquistas →' })).toHaveAttribute('href', '/#achievements')
     expect(screen.getByRole('link', { name: 'GoPrint →' })).toHaveAttribute('href', '/projects/goprint')
   })
 
@@ -201,7 +210,7 @@ describe('conteúdo pendente', () => {
 })
 
 describe('navegação', () => {
-  it('abre e fecha o menu do celular, fechando ao trocar de página', async () => {
+  it('abre e fecha o menu do celular, fechando ao clicar num item', async () => {
     renderApp('/')
     const toggle = screen.getByRole('button', { name: 'Abrir menu' })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
@@ -209,7 +218,7 @@ describe('navegação', () => {
     expect(screen.getByRole('button', { name: 'Fechar menu' })).toHaveAttribute('aria-expanded', 'true')
     const nav = screen.getByRole('navigation', { name: 'Principal' })
     await userEvent.click(within(nav).getByRole('link', { name: 'Projetos' }))
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Projetos')
+    expect(document.getElementById('projects')).not.toBeNull()
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute('aria-expanded', 'false')
   })
 
@@ -220,12 +229,10 @@ describe('navegação', () => {
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('rola ao topo numa página nova, mas não ao trocar só o filtro', async () => {
+  it('não rola ao topo ao trocar só o filtro', async () => {
     renderApp('/')
-    window.scrollTo.mockClear()
     const nav = screen.getByRole('navigation', { name: 'Principal' })
     await userEvent.click(within(nav).getByRole('link', { name: 'Projetos' }))
-    expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }))
     window.scrollTo.mockClear()
     await userEvent.click(screen.getByRole('button', { name: 'web' }))
     expect(window.scrollTo).not.toHaveBeenCalled()
@@ -234,8 +241,8 @@ describe('navegação', () => {
   it('a página 404 oferece atalhos', () => {
     renderApp('/nao-existe')
     const hint = screen.getByRole('navigation', { name: 'Talvez você procure:' })
-    expect(within(hint).getByRole('link', { name: 'Projetos →' })).toHaveAttribute('href', '/projects')
-    expect(within(hint).getByRole('link', { name: 'Contato →' })).toHaveAttribute('href', '/contact')
+    expect(within(hint).getByRole('link', { name: 'Projetos →' })).toHaveAttribute('href', '/#projects')
+    expect(within(hint).getByRole('link', { name: 'Contato →' })).toHaveAttribute('href', '/#contact')
   })
 })
 
@@ -274,10 +281,10 @@ describe('tema do sistema', () => {
 
 describe('cards e estudo de caso', () => {
   it('título e capa do card levam ao estudo de caso', () => {
-    renderApp('/projects')
-    const card = screen.getAllByRole('article')[0]
+    const section = renderSection('projects', '/projects')
+    const card = section.getAllByRole('article')[0]
     const slug = projects[0].slug
-    const title = within(card).getByRole('heading', { level: 2 })
+    const title = within(card).getByRole('heading', { level: 3 })
     expect(within(title).getByRole('link')).toHaveAttribute('href', `/projects/${slug}`)
     expect(card).toHaveClass('card--link')
   })
@@ -289,11 +296,11 @@ describe('cards e estudo de caso', () => {
   })
 
   it('lê o filtro da URL e o grava ao trocar', async () => {
-    renderApp('/projects?cat=research')
-    expect(screen.getAllByRole('article')).toHaveLength(1)
-    expect(screen.getByRole('button', { name: 'pesquisa' })).toHaveAttribute('aria-pressed', 'true')
-    await userEvent.click(screen.getByRole('button', { name: `todos · ${projects.length}` }))
-    expect(screen.getAllByRole('article')).toHaveLength(projects.length)
+    const section = renderSection('projects', '/?cat=research#projects')
+    expect(section.getAllByRole('article')).toHaveLength(1)
+    expect(section.getByRole('button', { name: 'pesquisa' })).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(section.getByRole('button', { name: `todos · ${projects.length}` }))
+    expect(section.getAllByRole('article')).toHaveLength(projects.length)
   })
 
   it('pagina para o projeto anterior e o próximo', () => {
@@ -316,7 +323,9 @@ describe('cards e estudo de caso', () => {
     const dialog = screen.getByRole('dialog', { name: 'Imagem ampliada' })
     expect(within(dialog).getByRole('img')).toBeInTheDocument()
     await userEvent.keyboard('{Escape}')
-    expect(screen.queryByRole('dialog')).toBeNull()
+    // O Esc fecha só a imagem ampliada; o caso (modal) segue aberto.
+    expect(screen.queryByRole('dialog', { name: 'Imagem ampliada' })).toBeNull()
+    expect(screen.getByRole('dialog', { name: 'Ferramenta para Análise Comportamental de Insetos' })).toBeInTheDocument()
   })
 
   it('a capa do estudo de caso carrega com prioridade', () => {

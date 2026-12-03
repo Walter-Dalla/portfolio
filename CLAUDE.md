@@ -5,9 +5,9 @@ Site de portfólio pessoal, só frontend (sem backend): SPA React 19 + Vite, tem
 ## Onde mora cada coisa
 
 - `index.html` — página raiz do Vite (fontes, tema salvo antes do primeiro paint).
-- `src/main.jsx` — entrada; `src/App.jsx` — rotas (`react-router`).
-- `src/pages/` — uma página por rota, cada uma com seu `.css`.
-- `src/components/` — layout (`Header`, `Footer`, `Layout`) e peças comuns (`ProjectCard`, `Media`, `Tags`).
+- `src/main.jsx` — entrada; `src/App.jsx` — a página única, os redirecionamentos dos caminhos antigos e a rota do estudo de caso em modal (`react-router`).
+- `src/pages/` — `SinglePage` (o site numa página) e uma seção por antiga página (Início, Currículo, Projetos, IA, Sobre, Conquistas, Contato), mais `ProjectDetail` e `NotFound`; cada uma com seu `.css`.
+- `src/components/` — layout (`Header`, `Footer`, `Layout`) e peças comuns (`ProjectCard`, `Media`, `Tags`, `CaseModal`, `sections.js`).
 - `src/content/` — todo o conteúdo do site, bilíngue `{ pt, en }`; `null` esconde o bloco.
 - `src/i18n/` — idioma (`useI18n`) e textos de interface (`src/i18n/strings.js`).
 - `src/theme/` — tema claro/escuro (`useTheme`).

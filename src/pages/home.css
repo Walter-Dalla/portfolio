@@ -36,7 +36,14 @@
   font-size: clamp(22px, 2.2cqi, 28px);
   line-height: 1.3;
   font-weight: 500;
-  max-width: 640px;
+}
+
+/* No desktop o pitch fica numa linha; abaixo disso quebra livre. Medido no Chromium: a 1024px de janela o
+   texto PT ocupa 760px (EN 643px) numa coluna de 913px; a 1440px, 986px numa de 1104px. */
+@media (min-width: 1024px) {
+  .hero__pitch {
+    white-space: nowrap;
+  }
 }
 
 .hero__social {
@@ -123,11 +130,12 @@
   }
 }
 
-/* Faixa "Onde atuei" (workedAt), entre o hero e as métricas: rótulo e nomes numa linha. */
+/* Faixa "Onde atuei" (workedAt), entre o hero e as métricas: rótulo e empresas (logo e nome) numa linha,
+   centrados na altura da logo. */
 .worked {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 12px 32px;
   padding-bottom: clamp(32px, 4cqi, 48px);
 }
@@ -146,6 +154,12 @@
   gap: 8px 28px;
   font-weight: 500;
   color: var(--muted);
+}
+
+.worked__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .metrics {
@@ -168,23 +182,21 @@
   gap: 8px;
 }
 
+/* Os quatro valores num tamanho só, cada um numa linha. O mais largo é "7s→4,5s", medido no Chromium
+   (mono 600, -0.03em): 3,99 × a fonte a 60px e 152,8px a 38px (4,02 ×). O Chromium arredonda o avanço
+   dos glifos para o px inteiro mais próximo da fonte: 37,46px mede 146,6px e 37,51px já mede 152,6px.
+   Espaço útil da célula, de 320 a 1440px de janela: 152px no mais estreito (janela de 908px, raiz do
+   site 893px, quando a grade passa a 4 colunas de 200px), crescendo 0,225px por px de raiz até 227px
+   (container de 1200px). Daí: mínimo 37px (148,8px no texto), máximo 56px (texto de 225,9px) e
+   4.1cqi, que só chega a 37,5px (texto de 152,8px) na raiz de 915px, com a célula já em 156,9px;
+   4.2cqi passaria de 37,5px na raiz de 893px e estouraria a célula. */
 .metric__value {
   font-family: var(--mono);
-  font-size: clamp(44px, 4.6cqi, 60px);
+  font-size: clamp(37px, 4.1cqi, 56px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--accent);
-}
-
-/* Valor longo (antes → depois): fonte menor e numa linha só, sem estourar a célula (medido de
-   320 a 1440px: a célula mais estreita comporta até 27px). Mantém a altura do valor cheio, com o
-   texto embaixo, para os rótulos da linha ficarem alinhados. */
-.metric__value--long {
-  display: flex;
-  align-items: flex-end;
-  min-height: clamp(44px, 4.6cqi, 60px);
-  font-size: clamp(24px, 2.2cqi, 30px);
   white-space: nowrap;
 }
 
@@ -197,220 +209,4 @@
   font-family: var(--mono);
   font-size: 12px;
   color: var(--faint);
-}
-
-.home-section {
-  padding-top: clamp(64px, 8cqi, 112px);
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.home-section__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-}
-
-.home-projects {
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 640px) {
-  .home-projects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Chamada da arquitetura: texto e sistemas em cima, miniatura de um diagrama embaixo. */
-.home-arch {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 32px clamp(32px, 5cqi, 64px);
-  padding: clamp(24px, 4cqi, 48px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-}
-
-.home-arch__text {
-  flex: 1 1 360px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-}
-
-.home-arch__lede {
-  margin: 0;
-  max-width: 560px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-.home-arch__systems {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.home-arch__system {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  border: 1px solid transparent;
-  transition:
-    border-color 0.15s,
-    color 0.15s;
-}
-
-.home-arch__system:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* Miniatura na linha de baixo, na largura do cartão, até a largura natural do diagrama (`max-width` vem do
-   Home.jsx), centralizada. */
-.home-arch__figure {
-  flex-basis: 100%;
-  min-width: 0;
-  margin-inline: auto;
-  display: block;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
-  transition: border-color 0.15s;
-}
-
-.home-arch__figure:hover {
-  border-color: var(--accent);
-}
-
-.home-arch__figure .arch-diagram__svg--compact {
-  height: auto;
-}
-
-/* Abaixo de 904px de janela o rótulo dos nós (13px no viewBox) cairia de 11px na tela: a seção segue só com
-   o texto e os sistemas. O limiar sai de `diagramSize` do primeiro sistema (828px de largura), do gutter do
-   container, do padding e da borda do cartão e da figura (889px de raiz do site), mais os 15px da barra de
-   rolagem, que a media query conta e o cqi não; o cálculo está em src/home-arch-figure.test.jsx. */
-@media (max-width: 903px) {
-  .home-arch__figure {
-    display: none;
-  }
-}
-
-.explore {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-}
-
-.explore__card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
-  color: var(--text);
-  transition:
-    border-color 0.15s,
-    transform 0.15s,
-    box-shadow 0.15s;
-}
-
-.explore__card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-
-.explore__cmd {
-  font-size: 12px;
-  color: var(--faint);
-}
-
-.explore__title {
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.explore__text {
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-/* Cartão "Atendimento como PJ": mesmo desenho do cartão da empresa em /resume (resume.css,
-   .company), com o contato (o mesmo do rodapé) em linha; o e-mail nunca quebra no meio. */
-.home-company {
-  border: 1px solid var(--accent);
-  border-radius: 12px;
-  padding: clamp(24px, 4cqi, 40px);
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.home-company__name {
-  margin: 0;
-  font-size: clamp(20px, 2cqi, 24px);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.home-company__meta {
-  font-size: 15px;
-  color: var(--muted);
-}
-
-.home-company__text {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
-  max-width: 760px;
-}
-
-.home-company__contacts {
-  margin: 6px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 40px;
-}
-
-.home-company__contact {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.home-company__label {
-  font-size: 12px;
-  color: var(--accent);
-}
-
-.home-company__value {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 16px;
-}
-
-.home-company__email {
-  white-space: nowrap;
 }

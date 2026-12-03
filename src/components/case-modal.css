@@ -1,0 +1,36 @@
+/* Estudo de caso aberto sobre a página única: folha de tela cheia com rolagem própria, acima do cabeçalho
+   (z-index 20) e abaixo do visualizador de imagens (.lightbox, 100). Fica dentro de .site, então as medidas
+   em cqi de project-detail.css seguem a largura do site. */
+.case-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Fechar fica no topo da folha e acompanha a rolagem dela. */
+.case-modal__close {
+  position: sticky;
+  top: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 16px 16px 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.case-modal__close:hover {
+  border-color: var(--accent);
+}

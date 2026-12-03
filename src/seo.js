@@ -1,9 +1,11 @@
 // Metadados de SEO por rota: título, descrição e imagem usados no pré-render (scripts/prerender.mjs),
 // no sitemap.xml e nas tags Open Graph. O HTML pré-renderizado é em inglês (idioma padrão do site).
-import { aiPage } from './content/ai.js'
+// O site é uma página só (`/`, com as seções por âncora); só os estudos de caso têm rota própria, que abre o caso
+// como modal sobre a página única. Só `/` é indexável: é o canonical de tudo e a única rota do sitemap; a rota de
+// cada caso guarda título, descrição e imagem próprios para a prévia do link compartilhado.
+import { SECTIONS, sectionHref } from './components/sections.js'
 import { profile } from './content/profile.js'
 import { projects, unlistedProjects } from './content/projects.js'
-import { strings } from './i18n/strings.js'
 
 export const SITE_URL = 'https://walterdalla.uk'
 export const SITE_NAME = 'Walter Dalla'
@@ -25,48 +27,21 @@ const STATIC_ROUTES = [
     title: `${profile.name} — ${en(profile.tagline)}`,
     description: `${en(profile.pitch)} Portfolio of ${profile.name}: resume, projects, achievements and contact.`,
   },
-  {
-    path: '/resume',
-    title: `${en(strings.resumeTitle)} — ${SITE_NAME}`,
-    description: en(strings.resumeLead),
-  },
-  {
-    path: '/projects',
-    title: `${en(strings.projectsTitle)} — ${SITE_NAME}`,
-    description: en(strings.projectsLead),
-  },
-  {
-    path: '/ai',
-    title: `${en(strings.aiTitle)} — ${SITE_NAME}`,
-    description: en(aiPage.lede),
-  },
-  {
-    path: '/achievements',
-    title: `${en(strings.achievementsTitle)} — ${SITE_NAME}`,
-    description: en(strings.achievementsLead),
-  },
-  {
-    path: '/about',
-    title: `About — ${SITE_NAME}`,
-    description: en(strings.exploreAbout),
-  },
-  {
-    path: '/contact',
-    title: `Contact — ${SITE_NAME}`,
-    description: `Get in touch with ${profile.name}: e-mail, LinkedIn and GitHub.`,
-  },
 ]
 
+// Rota de um estudo de caso: o canonical aponta para a página única, onde o caso abre como modal.
 const projectRoute = (p) => ({
   path: `/projects/${p.slug}`,
+  canonical: '/',
   title: `${en(p.title)} — ${SITE_NAME}`,
   description: en(p.summary),
   image: p.cover ?? DEFAULT_IMAGE,
 })
 
 /**
- * Todas as rotas pré-renderizadas do site, com título, descrição e imagem (en). Os projetos fora da lista
- * (`unlistedProjects`) entram com `noindex: true`: têm página para o link direto, mas ficam fora do sitemap.
+ * Todas as rotas pré-renderizadas do site, com título, descrição e imagem (en); as de caso trazem `canonical: '/'`.
+ * Os projetos fora da lista (`unlistedProjects`) entram também com `noindex: true`: têm página para o link direto,
+ * mas ficam fora dos buscadores.
  */
 export function seoRoutes() {
   const projectRoutes = projects.map(projectRoute)
@@ -78,7 +53,13 @@ export function seoRoutes() {
   }))
 }
 
-/** Rotas do sitemap.xml: as de `seoRoutes()` sem `noindex`. */
-export const sitemapRoutes = () => seoRoutes().filter((r) => !r.noindex)
+/**
+ * Caminhos em inglês das antigas páginas (o primeiro de cada seção), com o destino na página única. O pré-render
+ * grava um .html para cada um com o conteúdo de `/`, para links antigos (CV, LinkedIn) não caírem no 404.html.
+ */
+export const redirectRoutes = () => SECTIONS.map(({ id, paths }) => ({ path: paths[0], to: sectionHref(id) }))
+
+/** Rotas do sitemap.xml: só a página única (`/`); os estudos de caso têm `/` como canonical. */
+export const sitemapRoutes = () => seoRoutes().filter((r) => r.path === '/')
 
 export const absoluteUrl = (path) => `${SITE_URL}${path === '/' ? '/' : path}`

@@ -1,15 +1,16 @@
 import { Link, useLocation } from 'react-router'
-import { company, profile } from '../content/profile.js'
+import { profile } from '../content/profile.js'
 import { findProject } from '../content/projects.js'
 import { useI18n } from '../i18n/context.js'
 import { CopyButton } from './CopyButton.jsx'
 
-export function Footer() {
+// `caseOpen`: um estudo de caso está aberto como modal sobre a página única; o rodapé fica inerte por trás.
+export function Footer({ caseOpen = false }) {
   const { t } = useI18n()
-  // No Início o cartão "Atendimento como PJ" já traz os mesmos três contatos logo acima.
-  const showContact = !(useLocation().pathname === '/' && company)
+  // Na página única (também por trás de um caso aberto) a seção Contato já traz os mesmos contatos logo acima.
+  const showContact = useLocation().pathname !== '/' && !caseOpen
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" inert={caseOpen} aria-hidden={caseOpen ? 'true' : undefined}>
       <div className="container site-footer__inner">
         {showContact && (
           <section className="site-footer__contact" aria-labelledby="footer-contact-title">
