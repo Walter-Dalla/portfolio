@@ -17,11 +17,10 @@ const REMOVED = [
   'exploreContact',
 ]
 
-describe('Início: só projetos em destaque e contato depois das métricas', () => {
-  it('as seções numeradas são "01 · projetos em destaque" e "02 · contato"', () => {
+describe('Início: termina nas métricas, sem seções próprias', () => {
+  it('não há .home-section em main', () => {
     renderApp('/')
-    const eyebrows = [...document.querySelectorAll('main .home-section .eyebrow')].map((e) => e.textContent)
-    expect(eyebrows).toEqual(['01 · projetos em destaque', '02 · contato'])
+    expect(document.querySelectorAll('main .home-section')).toHaveLength(0)
   })
 
   it('não tem a chamada de arquitetura nem "Mais sobre mim"', () => {

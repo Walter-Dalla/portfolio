@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/context.js'
 import { CopyButton } from '../components/CopyButton.jsx'
 import { DownloadIcon } from '../components/Icons.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
+import { sectionHref } from '../components/sections.js'
 import './contact.css'
 
 const PDF_LABEL = { pt: 'pdfPt', en: 'pdfEn' }
@@ -54,7 +55,7 @@ export function Contact() {
                 {t(PDF_LABEL[code])}
               </a>
             ))}
-            <Link to="/resume" className="link">
+            <Link to={sectionHref('resume')} className="link">
               {t('contactSeeResume')}
             </Link>
           </div>

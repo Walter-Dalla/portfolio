@@ -5,15 +5,22 @@ import { useLocation, useNavigationType } from 'react-router'
 const positions = new Map()
 
 // Rola até o elemento da âncora (#secao). O router não faz isso sozinho ao navegar para /pagina#secao.
-function scrollToHash(hash) {
+function scrollToHash(hash, behavior) {
   const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
-  target?.scrollIntoView?.({ behavior: 'instant', block: 'start' })
+  target?.scrollIntoView?.({ behavior, block: 'start' })
   return Boolean(target)
+}
+
+// Quem pede menos movimento no sistema não ganha rolagem animada.
+function prefersReducedMotion() {
+  return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)
 }
 
 /**
  * Página nova abre no topo, ou na âncora (#secao) quando o link traz uma; "voltar"/"avançar" restaura a posição
  * em que a pessoa estava. Trocar só a query (?cat=…) não mexe na rolagem.
+ * Clique num link para uma âncora da página em que a pessoa já está (o menu da página única) rola suave até a
+ * seção, salvo `prefers-reduced-motion`; primeira carga, voltar/avançar e chegada de outra página pulam direto.
  */
 export function useScrollRestoration() {
   const location = useLocation()
@@ -40,10 +47,11 @@ export function useScrollRestoration() {
       const saved = positions.get(location.key)
       if (saved != null) window.scrollTo?.({ top: saved, left: 0, behavior: 'instant' })
       // Primeira carga já com âncora: a seção só existe depois que a página é desenhada.
-      else scrollToHash(location.hash)
+      else scrollToHash(location.hash, 'instant')
       return
     }
-    if (scrollToHash(location.hash)) return
+    const smooth = !pathChanged && !prefersReducedMotion()
+    if (scrollToHash(location.hash, smooth ? 'smooth' : 'instant')) return
     // Pulo imediato: a rolagem suave (html) é só para o botão de voltar ao topo.
     if (pathChanged) window.scrollTo?.({ top: 0, left: 0, behavior: 'instant' })
   }, [location.key, location.pathname, location.hash, navigationType])

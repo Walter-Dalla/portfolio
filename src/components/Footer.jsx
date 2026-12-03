@@ -1,13 +1,13 @@
 import { Link, useLocation } from 'react-router'
-import { company, profile } from '../content/profile.js'
+import { profile } from '../content/profile.js'
 import { findProject } from '../content/projects.js'
 import { useI18n } from '../i18n/context.js'
 import { CopyButton } from './CopyButton.jsx'
 
 export function Footer() {
   const { t } = useI18n()
-  // No Início o cartão "Atendimento como PJ" já traz os mesmos três contatos logo acima.
-  const showContact = !(useLocation().pathname === '/' && company)
+  // Na página única a seção Contato já traz os mesmos contatos logo acima.
+  const showContact = useLocation().pathname !== '/'
   return (
     <footer className="site-footer">
       <div className="container site-footer__inner">
