@@ -25,7 +25,7 @@ const STATIC_ROUTES = [
   {
     path: '/',
     title: `${profile.name} — ${en(profile.tagline)}`,
-    description: `${en(profile.pitch)} Portfolio of ${profile.name}: resume, projects, achievements and contact.`,
+    description: `${en(profile.pitch)} Portfolio of ${profile.name}: resume, projects and contact.`,
   },
 ]
 

@@ -54,7 +54,7 @@ export const about = {
           to: '/projects/insect-behavioral-analysis',
           label: { pt: 'ver o projeto →', en: 'see the project →' },
         },
-        { to: sectionHref('achievements'), label: { pt: 'ver conquistas →', en: 'see achievements →' } },
+        { to: sectionHref('formacao'), label: { pt: 'ver formação →', en: 'see education →' } },
       ],
     },
   ],

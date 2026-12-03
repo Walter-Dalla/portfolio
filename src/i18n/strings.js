@@ -7,7 +7,6 @@ export const strings = {
   navResume: { pt: 'Currículo', en: 'Resume' },
   navProjects: { pt: 'Projetos', en: 'Projects' },
   navAi: { pt: 'IA', en: 'AI' },
-  navAchievements: { pt: 'Conquistas', en: 'Achievements' },
   navAbout: { pt: 'Sobre', en: 'About' },
   navContact: { pt: 'Contato', en: 'Contact' },
   langLabel: { pt: 'Idioma', en: 'Language' },
@@ -118,17 +117,6 @@ export const strings = {
   },
   pdfPt: { pt: 'Baixar PDF · PT', en: 'Download PDF · PT' },
   pdfEn: { pt: 'Download PDF · EN', en: 'Download PDF · EN' },
-
-  // Conquistas
-  achievementsTitle: { pt: 'Conquistas acadêmicas', en: 'Academic achievements' },
-  achievementsLead: {
-    pt: 'Formação, pesquisa e cursos.',
-    en: 'Education, research and courses.',
-  },
-  seeProof: { pt: 'ver comprovante ↗', en: 'see proof ↗' },
-  seePost: { pt: 'ver publicação ↗', en: 'see post ↗' },
-  seeDiploma: { pt: 'ver diploma ↗', en: 'see diploma ↗' },
-  aboutProject: { pt: 'sobre o projeto →', en: 'about the project →' },
 
   // Sobre
   aboutTitle: { pt: 'Oi, eu sou o Walter.', en: "Hi, I'm Walter." },

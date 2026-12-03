@@ -5,13 +5,12 @@ import { App } from './App.jsx'
 import { SECTIONS } from './components/sections.js'
 import { renderApp } from './test/renderApp.jsx'
 
-const ORDER = ['about', 'resume', 'projects', 'ai', 'achievements', 'contact']
+const ORDER = ['about', 'resume', 'projects', 'ai', 'contact']
 const TITLES = {
   resume: 'Currículo',
   projects: 'Projetos',
   ai: 'Como trabalho com IA',
   about: 'Oi, eu sou o Walter.',
-  achievements: 'Conquistas acadêmicas',
   contact: 'Vamos conversar.',
 }
 
@@ -41,9 +40,9 @@ describe('página única', () => {
     expect(section.getByRole('heading', { level: 2 })).toHaveTextContent(TITLES[id])
   })
 
-  it('SECTIONS segue a ordem da página e só Conquistas fica fora do menu', () => {
+  it('SECTIONS segue a ordem da página e todas têm item no menu', () => {
     expect(SECTIONS.map((s) => s.id)).toEqual(ORDER)
-    expect(SECTIONS.filter((s) => !s.menu).map((s) => s.id)).toEqual(['achievements'])
+    expect(SECTIONS.filter((s) => !s.menu).map((s) => s.id)).toEqual([])
   })
 
   it('o menu leva ao Início e às âncoras das seções', () => {

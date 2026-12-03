@@ -442,13 +442,6 @@ export const languages = [
   },
 ]
 
-// Nomes curtos dos cursos: o texto do cartão "Cursos" em Conquistas.
-export const certifications = [
-  'AWS Academy Graduate — Cloud Foundations',
-  'Domain Driven Design',
-  'Fundamentos da arquitetura de software',
-]
-
 // Cursos com credencial (do LinkedIn), listados no cartão de cursos do currículo, nesta ordem: os 4 primeiros
 // à vista, o resto atrás do "ver mais".
 // `issued` é 'AAAA-MM' e aparece como MM/AAAA; o título é o nome do curso, sem tradução.

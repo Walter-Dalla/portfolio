@@ -28,7 +28,7 @@ export const profile = {
   },
 }
 
-// Empresa pela qual presto serviços como PJ. `null` esconde os blocos em Currículo e Contato.
+// Empresa pela qual presto serviços como PJ. `null` esconde o bloco em Contato.
 export const company = {
   name: 'Walter Serviços de Arquitetura de Software LTDA',
   cnpj: '62.427.598/0001-57',
