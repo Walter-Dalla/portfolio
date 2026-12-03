@@ -47,6 +47,12 @@
   gap: 32px;
 }
 
+/* Seção sem título: o eyebrow é o próprio título, com a cara do eyebrow comum. */
+.resume__section h3.eyebrow {
+  margin: 0;
+  font-weight: 400;
+}
+
 /* Índice das seções: chips com âncora; a da seção visível fica em destaque. */
 .page-nav {
   display: flex;

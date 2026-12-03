@@ -180,7 +180,7 @@ export function Resume() {
       <ResumeIndex />
 
       <section id="experiencia" className="resume__section" aria-labelledby="experiencia-titulo">
-        <SectionHeading as="h3" id="experiencia-titulo" eyebrow={t('experienceEyebrow')} title={t('experienceTitle')} />
+        <SectionHeading as="h3" id="experiencia-titulo" eyebrow={t('experienceEyebrow')} />
         <div className="timeline">
           {experiences.map((xp, i) => (
             <Experience key={`${l(xp.company)}-${i}`} xp={xp} last={i === experiences.length - 1} />
@@ -189,7 +189,7 @@ export function Resume() {
       </section>
 
       <section id="stack" className="resume__section" aria-labelledby="stack-titulo">
-        <SectionHeading as="h3" id="stack-titulo" eyebrow={t('skillsEyebrow')} title={t('skillsTitle')} />
+        <SectionHeading as="h3" id="stack-titulo" eyebrow={t('skillsEyebrow')} />
         <div className="skills">
           {skillGroups.map((group) => (
             <div key={l(group.label)} className={`skills__group${group.featured ? ' card--accent' : ''}`}>
@@ -201,7 +201,7 @@ export function Resume() {
       </section>
 
       <section id="formacao" className="resume__section" aria-labelledby="formacao-titulo">
-        <SectionHeading as="h3" id="formacao-titulo" eyebrow={t('educationEyebrow')} title={t('educationTitle')} />
+        <SectionHeading as="h3" id="formacao-titulo" eyebrow={t('educationEyebrow')} />
         <div className="education">
           {education.map((ed) => (
             <article key={l(ed.title)} className="education__item">
