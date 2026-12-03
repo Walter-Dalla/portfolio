@@ -113,15 +113,17 @@ function Position({ xp, as: Heading = 'h4', showPeriod = false }) {
   )
 }
 
-function Experience({ xp, last }) {
+// Entrada da linha do tempo. Num grupo de vínculos, a linha lateral desce do ponto até o fim do grupo;
+// a entrada de um cargo só fica com o ponto.
+function Experience({ xp }) {
   const { l } = useI18n()
   return (
     <article className="xp">
       <div className="xp__rail">
         <span className={`xp__dot xp__dot--${xp.stage ?? 'past'}`} />
-        {!last && <span className="xp__line" />}
+        {xp.positions && <span className="xp__line" />}
       </div>
-      <div className={`xp__body${last ? '' : ' xp__body--spaced'}`}>
+      <div className="xp__body">
         <span className={`xp__period mono${xp.stage ? ' xp__period--accent' : ''}`}>{l(xp.period)}</span>
         {xp.positions ? (
           <>
@@ -183,7 +185,7 @@ export function Resume() {
         <SectionHeading as="h3" id="experiencia-titulo" eyebrow={t('experienceEyebrow')} />
         <div className="timeline">
           {experiences.map((xp, i) => (
-            <Experience key={`${l(xp.company)}-${i}`} xp={xp} last={i === experiences.length - 1} />
+            <Experience key={`${l(xp.company)}-${i}`} xp={xp} />
           ))}
         </div>
       </section>
