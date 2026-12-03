@@ -14,7 +14,7 @@ const TITLE_ID = 'case-modal-title'
  */
 export function CaseModal() {
   const { slug } = useParams()
-  const { closeCase } = useOutletContext()
+  const { closeCase, openerRef } = useOutletContext()
   const { t } = useI18n()
   const closeRef = useRef(null)
   const sheetRef = useRef(null)
@@ -38,7 +38,8 @@ export function CaseModal() {
   }, [])
 
   useEffect(() => {
-    const opener = document.activeElement
+    // Quem abriu vem da página única (guardado antes de ela ficar inerte); `document.activeElement` já é o body aqui.
+    const opener = openerRef?.current
     closeRef.current?.focus()
     function onKey(e) {
       // Com o visualizador de imagens aberto dentro do caso, o Esc é dele: fecha só a imagem.
@@ -48,9 +49,9 @@ export function CaseModal() {
     return () => {
       document.removeEventListener('keydown', onKey)
       // Sem rolar: ao voltar, a posição de antes já foi restaurada.
-      opener?.focus?.({ preventScroll: true })
+      if (opener?.isConnected) opener.focus({ preventScroll: true })
     }
-  }, [])
+  }, [openerRef])
 
   // Anterior/próximo trocam o caso sem mexer na janela: a folha volta ao topo. Efeito de layout, antes do da
   // rolagem no Layout, para que uma âncora do caso (#architecture) ainda role a folha depois disto.
