@@ -7,19 +7,26 @@ import { NAV_ITEMS } from './nav.js'
 import { SECTIONS, sectionHref } from './sections.js'
 import { useActiveSection } from './useActiveSection.js'
 
-// Seções com item no menu. Constante de módulo: a lista não muda entre renders, então o observador
-// só é refeito quando a rota muda.
-const MENU_SECTION_IDS = SECTIONS.filter((s) => s.menu).map((s) => s.id)
+// Todas as seções são observadas, inclusive as sem item no menu (Conquistas): enquanto uma delas está na
+// tela nenhum item fica marcado, e o Início só volta no topo da página. Constantes de módulo: as listas
+// não mudam entre renders, então o observador só é refeito quando a rota muda.
+const SECTION_IDS = SECTIONS.map((s) => s.id)
+const MENU_SECTION_IDS = new Set(SECTIONS.filter((s) => s.menu).map((s) => s.id))
 
 // `inert`: um estudo de caso está aberto como modal por cima; o cabeçalho sai do Tab e da árvore de acessibilidade.
 export function Header({ inert = false }) {
   const { t, lang, setLang } = useI18n()
   const { theme, toggleTheme } = useTheme()
   const { pathname } = useLocation()
-  // O item da seção que está na tela fica marcado; no topo da página única, o Início. Fora de / (404,
-  // página de projeto) nenhum. O `pathname` faz o cabeçalho, que não remonta, observar a página nova.
-  const activeSection = useActiveSection(MENU_SECTION_IDS, pathname, { clearOnLeave: true })
-  const currentTo = pathname !== '/' ? null : activeSection ? sectionHref(activeSection) : '/'
+  // O item da seção que está na tela fica marcado; no topo da página única, o Início; numa seção sem item,
+  // nenhum. Fora de / (404, página de projeto) nenhum. O `pathname` faz o cabeçalho, que não remonta,
+  // observar a página nova.
+  const activeSection = useActiveSection(SECTION_IDS, pathname, { clearOnLeave: true })
+  let currentTo = null
+  if (pathname === '/') {
+    if (!activeSection) currentTo = '/'
+    else if (MENU_SECTION_IDS.has(activeSection)) currentTo = sectionHref(activeSection)
+  }
   // No celular a navegação fica num menu; no desktop ela está sempre visível (CSS).
   // O menu guarda a rota em que foi aberto: trocar de página fecha sem precisar de efeito. Os itens levam a
   // âncoras da mesma página (o caminho não muda), então o clique num item também fecha.
