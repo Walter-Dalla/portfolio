@@ -3,7 +3,7 @@
 // O site é uma página só (`/`, com as seções por âncora); só os estudos de caso têm rota própria, que abre o caso
 // como modal sobre a página única. Só `/` é indexável: é o canonical de tudo e a única rota do sitemap; a rota de
 // cada caso guarda título, descrição e imagem próprios para a prévia do link compartilhado.
-import { SECTIONS, sectionHref } from './components/sections.js'
+import { LEGACY_REDIRECTS, SECTIONS, sectionHref } from './components/sections.js'
 import { profile } from './content/profile.js'
 import { projects, unlistedProjects } from './content/projects.js'
 
@@ -54,10 +54,14 @@ export function seoRoutes() {
 }
 
 /**
- * Caminhos em inglês das antigas páginas (o primeiro de cada seção), com o destino na página única. O pré-render
- * grava um .html para cada um com o conteúdo de `/`, para links antigos (CV, LinkedIn) não caírem no 404.html.
+ * Caminhos em inglês das antigas páginas (o primeiro de cada seção e depois o de cada LEGACY_REDIRECTS), com o
+ * destino na página única. O pré-render grava um .html para cada um com o conteúdo de `/`, para links antigos
+ * (CV, LinkedIn) não caírem no 404.html.
  */
-export const redirectRoutes = () => SECTIONS.map(({ id, paths }) => ({ path: paths[0], to: sectionHref(id) }))
+export const redirectRoutes = () => [
+  ...SECTIONS.map(({ id, paths }) => ({ path: paths[0], to: sectionHref(id) })),
+  ...LEGACY_REDIRECTS.map(({ paths, hash }) => ({ path: paths[0], to: sectionHref(hash) })),
+]
 
 /** Rotas do sitemap.xml: só a página única (`/`); os estudos de caso têm `/` como canonical. */
 export const sitemapRoutes = () => seoRoutes().filter((r) => r.path === '/')
