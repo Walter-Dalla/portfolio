@@ -9,10 +9,18 @@ import { AiTeaser } from './AiTeaser.jsx'
 import { Contact } from './Contact.jsx'
 import { Home } from './Home.jsx'
 import { Projects } from './Projects.jsx'
+import { Recommendations } from './Recommendations.jsx'
 import { Resume } from './Resume.jsx'
 
 // Componente de cada seção, pelo `id` de SECTIONS; seção com página própria (`page`) desenha só a chamada.
-const SECTION_COMPONENTS = { resume: Resume, projects: Projects, ai: AiTeaser, about: About, contact: Contact }
+const SECTION_COMPONENTS = {
+  resume: Resume,
+  recommendations: Recommendations,
+  projects: Projects,
+  ai: AiTeaser,
+  about: About,
+  contact: Contact,
+}
 
 // O site inteiro numa página: o Início e depois cada seção, com a âncora no `id`. Com um estudo de caso aberto
 // (rota filha `/projects/:slug`), o caso vem no `Outlet` como modal e a página fica por trás, inerte.
