@@ -24,13 +24,9 @@ describe('seo de projeto fora da lista', () => {
     expect(marked.sort()).toEqual([...unlisted].sort())
   })
 
-  it('o sitemap tem todas as rotas, menos o Atom e o portfólio', () => {
-    const sitemap = sitemapRoutes().map((r) => r.path)
-    for (const path of unlisted) expect(sitemap).not.toContain(path)
-    const others = seoRoutes()
-      .map((r) => r.path)
-      .filter((p) => !unlisted.includes(p))
-    expect(sitemap).toEqual(others)
+  // Só a página única é indexável: os estudos de caso, listados ou não, têm `/` como canonical.
+  it('o sitemap só tem /', () => {
+    expect(sitemapRoutes().map((r) => r.path)).toEqual(['/'])
   })
 
   it('as páginas fora da lista pré-renderizam', () => {

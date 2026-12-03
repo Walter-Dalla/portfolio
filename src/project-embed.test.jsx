@@ -6,6 +6,7 @@ import { renderApp } from './test/renderApp.jsx'
 
 const ORIGIN = 'https://walter-dalla.github.io'
 
+// O caso abre como modal: o cabeçalho (idioma, tema) fica por trás, `aria-hidden`; as consultas a ele usam `hidden: true`.
 function renderFlow() {
   renderApp('/projects/wh-harness')
   const frame = screen.getByTitle('wh-harness — Demonstração interativa')
@@ -23,13 +24,13 @@ describe('fluxo embutido: tema e idioma por mensagem', () => {
 
   it('trocar o idioma manda a mensagem de idioma', () => {
     const { post } = renderFlow()
-    fireEvent.click(screen.getByRole('button', { name: 'EN' }))
+    fireEvent.click(screen.getByRole('button', { name: 'EN', hidden: true }))
     expect(post).toHaveBeenCalledWith({ type: 'wh-flow:lang', lang: 'en' }, ORIGIN)
   })
 
   it('trocar o tema manda a mensagem de tema', () => {
     const { post } = renderFlow()
-    fireEvent.click(screen.getByRole('button', { name: 'Alternar tema claro/escuro' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Alternar tema claro/escuro', hidden: true }))
     expect(post).toHaveBeenCalledWith({ type: 'wh-flow:theme', theme: 'light' }, ORIGIN)
   })
 

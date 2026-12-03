@@ -1,6 +1,8 @@
 // Metadados de SEO por rota: título, descrição e imagem usados no pré-render (scripts/prerender.mjs),
 // no sitemap.xml e nas tags Open Graph. O HTML pré-renderizado é em inglês (idioma padrão do site).
-// O site é uma página só (`/`, com as seções por âncora); só os estudos de caso têm rota própria.
+// O site é uma página só (`/`, com as seções por âncora); só os estudos de caso têm rota própria, que abre o caso
+// como modal sobre a página única. Só `/` é indexável: é o canonical de tudo e a única rota do sitemap; a rota de
+// cada caso guarda título, descrição e imagem próprios para a prévia do link compartilhado.
 import { SECTIONS, sectionHref } from './components/sections.js'
 import { profile } from './content/profile.js'
 import { projects, unlistedProjects } from './content/projects.js'
@@ -27,16 +29,19 @@ const STATIC_ROUTES = [
   },
 ]
 
+// Rota de um estudo de caso: o canonical aponta para a página única, onde o caso abre como modal.
 const projectRoute = (p) => ({
   path: `/projects/${p.slug}`,
+  canonical: '/',
   title: `${en(p.title)} — ${SITE_NAME}`,
   description: en(p.summary),
   image: p.cover ?? DEFAULT_IMAGE,
 })
 
 /**
- * Todas as rotas pré-renderizadas do site, com título, descrição e imagem (en). Os projetos fora da lista
- * (`unlistedProjects`) entram com `noindex: true`: têm página para o link direto, mas ficam fora do sitemap.
+ * Todas as rotas pré-renderizadas do site, com título, descrição e imagem (en); as de caso trazem `canonical: '/'`.
+ * Os projetos fora da lista (`unlistedProjects`) entram também com `noindex: true`: têm página para o link direto,
+ * mas ficam fora dos buscadores.
  */
 export function seoRoutes() {
   const projectRoutes = projects.map(projectRoute)
@@ -54,7 +59,7 @@ export function seoRoutes() {
  */
 export const redirectRoutes = () => SECTIONS.map(({ id, paths }) => ({ path: paths[0], to: sectionHref(id) }))
 
-/** Rotas do sitemap.xml: as de `seoRoutes()` sem `noindex`. */
-export const sitemapRoutes = () => seoRoutes().filter((r) => !r.noindex)
+/** Rotas do sitemap.xml: só a página única (`/`); os estudos de caso têm `/` como canonical. */
+export const sitemapRoutes = () => seoRoutes().filter((r) => r.path === '/')
 
 export const absoluteUrl = (path) => `${SITE_URL}${path === '/' ? '/' : path}`

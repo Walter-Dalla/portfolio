@@ -81,13 +81,14 @@ describe('âncora da arquitetura', () => {
     expect(scrolled).toContain(arch())
   })
 
-  it('sair de um endereço com âncora para outra página abre no topo', async () => {
+  // O caso abre como modal, com o cabeçalho inerte por trás: a saída é o fechar, que (link direto) leva a
+  // `/#projects`. A regra "caminho novo sem âncora abre no topo" tem caso próprio em case-modal-behavior.test.jsx.
+  it('fechar um caso aberto por endereço com âncora leva à seção Projetos', async () => {
     const user = userEvent.setup()
     renderApp('/projects/portfolio#architecture')
     expect(arch()).toBeNull()
-    window.scrollTo.mockClear()
-    // A marca leva a `/`, sem âncora (os itens do menu levam a `/#secao` e rolam até ela).
-    await user.click(within(screen.getByRole('banner')).getByRole('link', { name: 'Walter Dalla' }))
-    expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }))
+    scrolled = []
+    await user.click(screen.getByRole('button', { name: 'Fechar' }))
+    expect(scrolled).toContain(document.getElementById('projects'))
   })
 })

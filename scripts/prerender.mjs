@@ -1,9 +1,10 @@
 // Pré-render para SEO: roda depois de `vite build` (cliente) e `vite build --ssr` (dist-ssr/).
 // Para cada rota pública (a página única `/` e os estudos de caso) gera um .html em dist/ com o app já
-// renderizado em inglês, título, descrição, canonical e Open Graph próprios. Os caminhos em inglês das antigas
-// páginas (`redirectRoutes()`, ex.: `/resume`) ganham um .html com o conteúdo e o head de `/`, para links antigos
-// responderem 200; no cliente o app redireciona para a âncora (`/#resume`). Também gera dist/404.html e
-// dist/sitemap.xml (sem as rotas `noindex`).
+// renderizado em inglês, título, descrição e Open Graph próprios. O HTML de um caso é a página única com o caso
+// aberto como modal; o canonical dele é `/` (o `canonical` da rota), e `og:url`, título e imagem seguem os do caso,
+// para a prévia do link compartilhado. Os caminhos em inglês das antigas páginas (`redirectRoutes()`, ex.: `/resume`)
+// ganham um .html com o conteúdo e o head de `/`, para links antigos responderem 200; no cliente o app redireciona
+// para a âncora (`/#resume`). Também gera dist/404.html e dist/sitemap.xml (só `/`).
 // O GitHub Pages serve `/resume` a partir de `resume.html`, sem redirecionar para `/resume/`.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -20,12 +21,12 @@ const template = await readFile(join(dist, 'index.html'), 'utf8')
 const escape = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-function page({ path, title, description, image, html, route, noindex = false }) {
+function page({ path, canonical, title, description, image, html, route, noindex = false }) {
   const url = absoluteUrl(path)
   const head = [
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(description)}" />`,
-    `<link rel="canonical" href="${url}" />`,
+    `<link rel="canonical" href="${absoluteUrl(canonical ?? path)}" />`,
     `<meta property="og:type" content="${path === '/' ? 'profile' : 'article'}" />`,
     `<meta property="og:site_name" content="${escape(SITE_NAME)}" />`,
     `<meta property="og:locale" content="en_US" />`,
