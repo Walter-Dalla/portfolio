@@ -194,7 +194,7 @@ export function Resume() {
         <SectionHeading as="h3" id="stack-titulo" eyebrow={t('skillsEyebrow')} />
         <div className="skills">
           {skillGroups.map((group) => (
-            <div key={l(group.label)} className={`skills__group${group.featured ? ' card--accent' : ''}`}>
+            <div key={l(group.label)} className="skills__group">
               <span className="eyebrow">{l(group.label)}</span>
               <Tags items={group.items} className="skills__tags" />
             </div>

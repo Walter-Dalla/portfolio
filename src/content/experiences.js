@@ -345,11 +345,10 @@ export const experiences = [
   },
 ]
 
-// Grupos de habilidades do currículo. `featured` ganha borda de acento.
+// Grupos de habilidades do currículo.
 export const skillGroups = [
   {
     label: { pt: 'ia & agentes', en: 'ai & agents' },
-    featured: true,
     items: [{ pt: 'Orquestração de Agentes de IA (Claude, Codex)', en: 'AI Agent Orchestration (Claude, Codex)' }],
   },
   {

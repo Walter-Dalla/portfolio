@@ -256,10 +256,6 @@ h5.xp__role {
   gap: 14px;
 }
 
-.skills__group.card--accent {
-  border-color: var(--accent);
-}
-
 .skills__tags .tag {
   padding: 5px 10px;
 }
