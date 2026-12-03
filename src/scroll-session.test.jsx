@@ -88,7 +88,15 @@ describe('restauração de rolagem com as posições na sessão', () => {
       sessionStorage.setItem('wd-scroll', value)
       navigationType('reload')
       expect(() => renderApp('/')).not.toThrow()
-      expect(topCalls().filter((top) => top !== 0)).toEqual([])
+      // Primeira carga em / sem âncora e sem posição válida: nenhuma rolagem acontece.
+      expect(window.scrollTo).not.toHaveBeenCalled()
     },
   )
+
+  it('uma posição válida 0 na sessão é restaurada', () => {
+    sessionStorage.setItem('wd-scroll', '{"default": 0}')
+    navigationType('reload')
+    renderApp('/')
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' })
+  })
 })
