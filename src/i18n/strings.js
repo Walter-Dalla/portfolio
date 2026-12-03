@@ -136,8 +136,6 @@ export const strings = {
   quickFactsLabel: { pt: 'Fatos rápidos', en: 'Quick facts' },
   galleryEyebrow: { pt: '01 · galeria', en: '01 · gallery' },
   galleryTitle: { pt: 'Fora do trabalho', en: 'Outside work' },
-  storyEyebrow: { pt: '02 · história', en: '02 · story' },
-  storyTitle: { pt: 'Como cheguei aqui', en: 'How I got here' },
 
   // Contato
   contactTitle: { pt: 'Vamos conversar.', en: "Let's talk." },
