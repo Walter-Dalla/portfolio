@@ -5,6 +5,7 @@ import { MemoryRouter, useLocation } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { App } from './App.jsx'
 import { SECTIONS } from './components/sections.js'
+import { clearScrollPositions } from './components/useScrollRestoration.js'
 import { renderApp } from './test/renderApp.jsx'
 
 const INSECTS = 'Ferramenta para Análise Comportamental de Insetos'
@@ -23,6 +24,9 @@ describe('estudo de caso em modal: Esc, rolagem e âncora', () => {
   })
   afterEach(() => {
     delete Element.prototype.scrollIntoView
+    // Mesmo com um teste vermelho no meio, o próximo não herda o scrollY falso nem as posições guardadas.
+    delete window.scrollY
+    clearScrollPositions()
   })
 
   it('com a galeria aberta, Esc fecha só a imagem ampliada; o segundo Esc fecha o caso', async () => {
@@ -84,7 +88,6 @@ describe('estudo de caso em modal: Esc, rolagem e âncora', () => {
     window.scrollTo.mockClear()
     await user.click(screen.getByRole('button', { name: 'Fechar' }))
     expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 5000 }))
-    delete window.scrollY
   })
 
   it('trocar de caso pelo "próximo" não mexe na janela', async () => {

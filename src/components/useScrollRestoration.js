@@ -4,6 +4,12 @@ import { useLocation, useNavigationType } from 'react-router'
 // Posição de rolagem de cada entrada do histórico (chave do react-router), só nesta sessão.
 const positions = new Map()
 
+// Esquece as posições guardadas. Para testes: no MemoryRouter a primeira entrada tem sempre a chave `default`, e uma
+// posição guardada num teste seria restaurada no seguinte.
+export function clearScrollPositions() {
+  positions.clear()
+}
+
 // Rola até o elemento da âncora (#secao). O router não faz isso sozinho ao navegar para /pagina#secao.
 function scrollToHash(hash, behavior) {
   const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
