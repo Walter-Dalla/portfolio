@@ -81,7 +81,7 @@ describe('página Como trabalho com IA', () => {
 
   it('leva ao currículo, que continua com o bullet original', () => {
     const ai = renderSection('ai', '/ai')
-    expect(ai.getByRole('link', { name: 'ver no currículo →' })).toHaveAttribute('href', '/resume')
+    expect(ai.getByRole('link', { name: 'ver no currículo →' })).toHaveAttribute('href', '/#resume')
   })
 
   it('o currículo continua mostrando o bullet marcado uma vez', () => {

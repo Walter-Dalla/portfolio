@@ -5,6 +5,7 @@ import { CompanyLogo } from '../components/CompanyLogo.jsx'
 import { DownloadIcon } from '../components/Icons.jsx'
 import { Media } from '../components/Media.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
+import { sectionHref } from '../components/sections.js'
 import './home.css'
 
 export function Home() {
@@ -34,10 +35,10 @@ export function Home() {
             </p>
           )}
           <div className="btn-row">
-            <Link to="/projects" className="btn btn--primary">
+            <Link to={sectionHref('projects')} className="btn btn--primary">
               {t('seeProjects')}
             </Link>
-            <Link to="/contact" className="btn btn--secondary">
+            <Link to={sectionHref('contact')} className="btn btn--secondary">
               {t('heroContact')}
             </Link>
             {/* Só o PDF do idioma da interface (ou o que existir); o outro fica na página Currículo. */}

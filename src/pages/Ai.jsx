@@ -5,6 +5,7 @@ import { findProject, projects } from '../content/projects.js'
 import { useI18n } from '../i18n/context.js'
 import { Rich } from '../components/Rich.jsx'
 import { SectionHeading } from '../components/SectionHeading.jsx'
+import { sectionHref } from '../components/sections.js'
 import './ai.css'
 
 const HARNESS_SLUG = 'wh-harness'
@@ -54,7 +55,7 @@ export function Ai() {
             </li>
           ))}
         </ul>
-        <Link to="/resume" className="link">
+        <Link to={sectionHref('resume')} className="link">
           {t('aiSeeResume')}
         </Link>
       </section>

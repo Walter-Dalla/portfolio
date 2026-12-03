@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { useI18n } from '../i18n/context.js'
+import { sectionHref } from '../components/sections.js'
 import { usePageTitle } from '../components/usePageTitle.js'
 
 export function NotFound() {
@@ -16,13 +17,13 @@ export function NotFound() {
         </Link>
         <p className="lead not-found__hint">{t('notFoundHint')}</p>
         <nav aria-label={t('notFoundHint')} className="link-row">
-          <Link to="/projects" className="link link--text">
+          <Link to={sectionHref('projects')} className="link link--text">
             {t('navProjects')} →
           </Link>
-          <Link to="/resume" className="link link--text">
+          <Link to={sectionHref('resume')} className="link link--text">
             {t('navResume')} →
           </Link>
-          <Link to="/contact" className="link link--text">
+          <Link to={sectionHref('contact')} className="link link--text">
             {t('navContact')} →
           </Link>
         </nav>

@@ -22,7 +22,7 @@ describe('Contato: currículo em destaque', () => {
     const en = b.getByRole('link', { name: 'Download PDF · EN' })
     expect(en).toHaveAttribute('href', '/cv/walter-dalla-cv-en.pdf')
     expect(en).toHaveClass('btn--secondary')
-    expect(b.getByRole('link', { name: 'ver currículo online →' })).toHaveAttribute('href', '/resume')
+    expect(b.getByRole('link', { name: 'ver currículo online →' })).toHaveAttribute('href', '/#resume')
   })
 
   it('vem logo depois do e-mail e antes dos cartões', () => {
@@ -38,6 +38,6 @@ describe('Contato: currículo em destaque', () => {
     const pdfs = b.getAllByRole('link').filter((a) => a.classList.contains('btn'))
     expect(pdfs[0]).toHaveTextContent('Download PDF · EN')
     expect(pdfs[0]).toHaveClass('btn--primary')
-    expect(screen.getByRole('link', { name: 'see resume online →' })).toHaveAttribute('href', '/resume')
+    expect(screen.getByRole('link', { name: 'see resume online →' })).toHaveAttribute('href', '/#resume')
   })
 })

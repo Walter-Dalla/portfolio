@@ -169,9 +169,9 @@ describe('conteúdo pendente', () => {
 
   it('liga a página Sobre ao currículo, aos projetos e às conquistas', () => {
     renderApp('/about')
-    expect(screen.getByRole('link', { name: 'ver currículo completo →' })).toHaveAttribute('href', '/resume')
-    expect(screen.getByRole('link', { name: 'todos os projetos →' })).toHaveAttribute('href', '/projects')
-    expect(screen.getByRole('link', { name: 'ver conquistas →' })).toHaveAttribute('href', '/achievements')
+    expect(screen.getByRole('link', { name: 'ver currículo completo →' })).toHaveAttribute('href', '/#resume')
+    expect(screen.getByRole('link', { name: 'todos os projetos →' })).toHaveAttribute('href', '/#projects')
+    expect(screen.getByRole('link', { name: 'ver conquistas →' })).toHaveAttribute('href', '/#achievements')
     expect(screen.getByRole('link', { name: 'GoPrint →' })).toHaveAttribute('href', '/projects/goprint')
   })
 
@@ -235,8 +235,8 @@ describe('navegação', () => {
   it('a página 404 oferece atalhos', () => {
     renderApp('/nao-existe')
     const hint = screen.getByRole('navigation', { name: 'Talvez você procure:' })
-    expect(within(hint).getByRole('link', { name: 'Projetos →' })).toHaveAttribute('href', '/projects')
-    expect(within(hint).getByRole('link', { name: 'Contato →' })).toHaveAttribute('href', '/contact')
+    expect(within(hint).getByRole('link', { name: 'Projetos →' })).toHaveAttribute('href', '/#projects')
+    expect(within(hint).getByRole('link', { name: 'Contato →' })).toHaveAttribute('href', '/#contact')
   })
 })
 
