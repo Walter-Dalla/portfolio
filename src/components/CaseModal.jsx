@@ -8,7 +8,7 @@ import './case-modal.css'
 const TITLE_ID = 'case-modal-title'
 
 /**
- * Estudo de caso aberto como modal (folha de tela cheia) sobre a página única, na rota `/projects/:slug`.
+ * Estudo de caso aberto como modal (folha sobre um fundo escurecido) sobre a página única, na rota `/projects/:slug`.
  * O fechar recebe o foco ao abrir (a página única o devolve a quem abriu ao fechar); Esc fecha; a página de trás
  * não rola.
  * `closeCase` vem da página única (Outlet), que sabe se fechar é voltar no histórico ou ir à seção Projetos.
@@ -56,21 +56,35 @@ export function CaseModal() {
     if (sheetRef.current) sheetRef.current.scrollTop = 0
   }, [slug])
 
+  // O diálogo é também o fundo escurecido: clicar nele, fora da folha, fecha o caso.
+  const onBackdropClick = (e) => {
+    if (e.target === e.currentTarget) closeCase()
+  }
+
   return (
-    <div ref={sheetRef} className="case-modal" role="dialog" aria-modal="true" aria-labelledby={TITLE_ID}>
-      <button ref={closeRef} type="button" className="case-modal__close" onClick={closeCase} aria-label={t('lightboxClose')}>
-        ×
-      </button>
-      {project ? (
-        // `key` zera o estado (visualizador, índice) ao trocar de caso.
-        <Project key={project.slug} project={project} titleId={TITLE_ID} onClose={closeCase} />
-      ) : (
-        <div className="container page">
-          <p id={TITLE_ID} className="lead">
-            {t('projectNotFound')}
-          </p>
-        </div>
-      )}
+    <div
+      ref={sheetRef}
+      className="case-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={TITLE_ID}
+      onClick={onBackdropClick}
+    >
+      <div className="case-modal__sheet">
+        <button ref={closeRef} type="button" className="case-modal__close" onClick={closeCase} aria-label={t('lightboxClose')}>
+          ×
+        </button>
+        {project ? (
+          // `key` zera o estado (visualizador, índice) ao trocar de caso.
+          <Project key={project.slug} project={project} titleId={TITLE_ID} onClose={closeCase} />
+        ) : (
+          <div className="container page">
+            <p id={TITLE_ID} className="lead">
+              {t('projectNotFound')}
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
