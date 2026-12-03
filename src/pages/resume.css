@@ -295,6 +295,20 @@ h5.xp__role {
   color: var(--muted);
 }
 
+/* O item é flex: sem esta regra, `hidden` não esconde os cursos além dos primeiros. */
+.credentials__item[hidden] {
+  display: none;
+}
+
+/* "ver mais": botão com a cara de `.link`. */
+.credentials__more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .education {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));

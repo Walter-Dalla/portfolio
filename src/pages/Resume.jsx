@@ -1,3 +1,4 @@
+import { useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { credentials, education, experiences, languages, skillGroups } from '../content/experiences.js'
 import { company, resumePdf } from '../content/profile.js'
@@ -20,6 +21,53 @@ const PDF_LABEL = { pt: 'resumePdfPt', en: 'resumePdfEn' }
 function formatIssued(issued) {
   const [year, month] = issued.split('-')
   return `${month}/${year}`
+}
+
+// Cursos à vista antes do "ver mais"; os outros ficam no DOM, escondidos com `hidden`.
+const CREDENTIALS_SHOWN = 4
+
+// Cartão de cursos: lista completa, recolhida nos primeiros CREDENTIALS_SHOWN, e o botão que abre e fecha.
+function Credentials() {
+  const { t } = useI18n()
+  const [open, setOpen] = useState(false)
+  const button = useRef(null)
+  const listId = useId()
+  const rest = credentials.length - CREDENTIALS_SHOWN
+  const toggle = () => {
+    setOpen((value) => !value)
+    // O botão fica no mesmo lugar: o foco continua nele ao abrir e ao fechar (inclusive onde o clique não foca).
+    button.current?.focus()
+  }
+  return (
+    <div className="skills__group credentials">
+      <span className="eyebrow">{t('certificationsLabel')}</span>
+      <ul className="credentials__list" id={listId}>
+        {credentials.map((item, i) => (
+          <li key={item.url} className="credentials__item" hidden={!open && i >= CREDENTIALS_SHOWN}>
+            <span className="credentials__title">{item.title}</span>
+            <span className="credentials__meta">
+              <span className="mono">{formatIssued(item.issued)}</span>
+              <a href={item.url} className="link" target="_blank" rel="noreferrer">
+                {t('seeCredential')}
+              </a>
+            </span>
+          </li>
+        ))}
+      </ul>
+      {rest > 0 && (
+        <button
+          ref={button}
+          type="button"
+          className="link credentials__more"
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={toggle}
+        >
+          {open ? t('showLess') : `${t('showMore')} (${rest})`}
+        </button>
+      )}
+    </div>
+  )
 }
 
 function ExperienceExtra({ extra }) {
@@ -247,24 +295,7 @@ export function Resume() {
             </ul>
           </div>
         )}
-        {credentials.length > 0 && (
-          <div className="skills__group credentials">
-            <span className="eyebrow">{t('certificationsLabel')}</span>
-            <ul className="credentials__list">
-              {credentials.map((item) => (
-                <li key={item.url} className="credentials__item">
-                  <span className="credentials__title">{item.title}</span>
-                  <span className="credentials__meta">
-                    <span className="mono">{formatIssued(item.issued)}</span>
-                    <a href={item.url} className="link" target="_blank" rel="noreferrer">
-                      {t('seeCredential')}
-                    </a>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        {credentials.length > 0 && <Credentials />}
       </section>
 
       {company && (

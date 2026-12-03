@@ -112,6 +112,8 @@ export const strings = {
   companyLabel: { pt: 'empresa (PJ)', en: 'company' },
   certificationsLabel: { pt: 'cursos', en: 'courses' },
   seeCredential: { pt: 'ver credencial ↗', en: 'see credential ↗' },
+  showMore: { pt: 'ver mais', en: 'show more' },
+  showLess: { pt: 'ver menos', en: 'show less' },
   resumeCtaText: {
     pt: 'Versões em PDF, prontas para enviar ao seu time.',
     en: 'PDF versions, ready to share with your team.',
