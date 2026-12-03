@@ -30,6 +30,7 @@ Antes de fechar `Owns:`: `git grep` em `src/*.test.jsx` dos valores renderizados
 Item de conteúdo (`src/content/*.js`): `npm test` inteiro antes do commit (~25 s), não só os testes da área [retro pending-002-123]
 Limite pela largura do site: preferir `@container` em `.site` (já `container-type: inline-size`) à media query com +15px [retro pending-002-123]
 Rolagem no Chromium: medir depois de `document.fonts.status === 'loaded'`; código de reancoragem se confere também com `*{overflow-anchor:none}` injetado (a ancoragem nativa esconde o caminho do código) [retro pending-002-123]
+`<footer>`/`<header>` dentro de `article` ou `section` conta como `contentinfo`/`banner` no Testing Library: os testes acham o rodapé e o cabeçalho do site pelo papel; usar `div` [retro recomendacoes]
 
 ## Checks
 `npm run lint` — por item e no QA final [package.json]
@@ -66,12 +67,13 @@ Menu de âncoras: varrer a página inteira de cima a baixo e listar as transiç�
 
 ## Closing docs
 Changelog: — · Status de features: — · Pendências do dono: `pending/` (mover concluídas para `pending/done/`) · Mapa de features: `/wh:feature-docs` [inferred]
+Pendência que sai de `pending/`: tirar as perguntas dela de `pending/decisoes/dados.js` e atualizar `gerado` [retro recomendacoes]
 
 ## Report
 `docs/relatorios/<data>-<slug>.md` [skill default]
 
 ## Models
-— [skill default]
+QA final de tarefa com mudança visível (seção, layout, texto de tela): `opus`; o resto no padrão da skill [retro recomendacoes]
 
 ## Worktree commands
 Versão antiga de um arquivo: `git -C <wt> grep -n <padrão> <rev> -- <arquivo>` ou `git show <rev>:<arquivo> | sed -n '<a>,<b>p'`; `git show <rev>:<arquivo>` inteiro custa contexto [retro pending-002-123]
