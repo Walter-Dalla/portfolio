@@ -17,7 +17,7 @@ export function Header() {
   const { pathname } = useLocation()
   // O item da seção que está na tela fica marcado; no topo da página única, o Início. Fora de / (404,
   // página de projeto) nenhum. O `pathname` faz o cabeçalho, que não remonta, observar a página nova.
-  const activeSection = useActiveSection(MENU_SECTION_IDS, pathname)
+  const activeSection = useActiveSection(MENU_SECTION_IDS, pathname, { clearOnLeave: true })
   const currentTo = pathname !== '/' ? null : activeSection ? sectionHref(activeSection) : '/'
   // No celular a navegação fica num menu; no desktop ela está sempre visível (CSS).
   // O menu guarda a rota em que foi aberto: trocar de página fecha sem precisar de efeito. Os itens levam a
