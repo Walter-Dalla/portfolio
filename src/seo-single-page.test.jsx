@@ -15,10 +15,10 @@ describe('SEO da página única', () => {
 
   it('os caminhos em inglês das antigas páginas levam à âncora da seção', () => {
     expect(redirectRoutes()).toEqual([
+      { path: '/about', to: '/#about' },
       { path: '/resume', to: '/#resume' },
       { path: '/projects', to: '/#projects' },
       { path: '/ai', to: '/#ai' },
-      { path: '/about', to: '/#about' },
       { path: '/achievements', to: '/#achievements' },
       { path: '/contact', to: '/#contact' },
     ])

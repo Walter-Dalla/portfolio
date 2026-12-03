@@ -11,9 +11,6 @@ export function About() {
   const { t, l } = useI18n()
   const facts = about.facts.filter((f) => f.value)
   const gallery = about.gallery ?? []
-  // Sem galeria, a história vira a seção 01.
-  const storyNumber = gallery.length > 0 ? '02' : '01'
-  const storyEyebrow = t('storyEyebrow').replace(/^\d+/, storyNumber)
   const { open, lightbox } = useLightbox(gallery.map((photo) => ({ src: photo.src, alt: photo.caption })))
 
   return (
@@ -65,23 +62,6 @@ export function About() {
           {lightbox}
         </section>
       )}
-
-      <section className="about__section">
-        <SectionHeading as="h3" eyebrow={storyEyebrow} title={t('storyTitle')} />
-        <ol className="story">
-          {about.story.map((step) => (
-            <li key={step.year} className="story__step">
-              <span className="story__year mono">{step.year}</span>
-              <span className="story__text">{l(step.text)}</span>
-              {step.link && (
-                <Link to={step.link.to} className="link story__link">
-                  {l(step.link.label)}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
     </div>
   )
 }

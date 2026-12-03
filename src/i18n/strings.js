@@ -107,8 +107,6 @@ export const strings = {
   skillsEyebrow: { pt: '02 · habilidades', en: '02 · skills' },
   educationEyebrow: { pt: '03 · formação', en: '03 · education' },
   languagesLabel: { pt: 'idiomas', en: 'languages' },
-  companyEyebrow: { pt: '04 · empresa', en: '04 · company' },
-  companyTitle: { pt: 'Atendimento como PJ', en: 'Contracting through my company' },
   companyLabel: { pt: 'empresa (PJ)', en: 'company' },
   certificationsLabel: { pt: 'cursos', en: 'courses' },
   seeCredential: { pt: 'ver credencial ↗', en: 'see credential ↗' },
@@ -138,8 +136,6 @@ export const strings = {
   quickFactsLabel: { pt: 'Fatos rápidos', en: 'Quick facts' },
   galleryEyebrow: { pt: '01 · galeria', en: '01 · gallery' },
   galleryTitle: { pt: 'Fora do trabalho', en: 'Outside work' },
-  storyEyebrow: { pt: '02 · história', en: '02 · story' },
-  storyTitle: { pt: 'Como cheguei aqui', en: 'How I got here' },
 
   // Contato
   contactTitle: { pt: 'Vamos conversar.', en: "Let's talk." },
