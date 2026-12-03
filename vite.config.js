@@ -13,5 +13,7 @@ export default defineConfig({
     css: false,
     // As worktrees dos agentes moram em .claude/ e trazem cópias dos testes.
     exclude: [...configDefaults.exclude, '.claude/**'],
+    // Com a máquina carregada (lanes em paralelo), os 5 s padrão estouram em testes de página inteira.
+    testTimeout: 15000,
   },
 })
