@@ -31,8 +31,6 @@ describe('rotas', () => {
     ['/projects', 'projects', 'Projetos'],
     ['/projetos', 'projects', 'Projetos'],
     ['/ai', 'ai', 'Como trabalho com IA'],
-    ['/achievements', 'achievements', 'Conquistas acadêmicas'],
-    ['/conquistas', 'achievements', 'Conquistas acadêmicas'],
     ['/about', 'about', 'Oi, eu sou o Walter.'],
     ['/sobre', 'about', 'Oi, eu sou o Walter.'],
     ['/contact', 'contact', 'Vamos conversar.'],
@@ -145,7 +143,7 @@ describe('projetos', () => {
 
 describe('conteúdo pendente', () => {
   it('não mostra textos de placeholder do design', () => {
-    for (const path of ['/', '/resume', '/projects', '/achievements', '/about', '/contact']) {
+    for (const path of ['/', '/resume', '/projects', '/about', '/contact']) {
       const { container, unmount } = renderApp(path)
       expect(container.textContent).not.toMatch(/\[[A-ZÀ-Ú][A-ZÀ-Ú ]+/)
       unmount()
@@ -173,26 +171,20 @@ describe('conteúdo pendente', () => {
     expect(dialog.getByText('Projeto de cliente')).toBeInTheDocument()
   })
 
-  it('liga a página Sobre ao currículo, aos projetos e às conquistas', () => {
+  it('liga a página Sobre ao currículo, aos projetos e à formação', () => {
     renderApp('/about')
     expect(screen.getByRole('link', { name: 'ver currículo completo →' })).toHaveAttribute('href', '/#resume')
     expect(screen.getByRole('link', { name: 'todos os projetos →' })).toHaveAttribute('href', '/#projects')
-    expect(screen.getByRole('link', { name: 'ver conquistas →' })).toHaveAttribute('href', '/#achievements')
+    expect(screen.getByRole('link', { name: 'ver formação →' })).toHaveAttribute('href', '/#formacao')
     expect(screen.getByRole('link', { name: 'GoPrint →' })).toHaveAttribute('href', '/projects/goprint')
   })
 
   it('não menciona patente em nenhuma página', () => {
-    for (const path of ['/', '/resume', '/projects', '/projects/insect-behavioral-analysis', '/achievements', '/about']) {
+    for (const path of ['/', '/resume', '/projects', '/projects/insect-behavioral-analysis', '/about']) {
       const { container, unmount } = renderApp(path)
       expect(container.textContent).not.toMatch(/patent/i)
       unmount()
     }
-  })
-
-  it('mostra a adoção em destaque e os cursos em Conquistas', () => {
-    renderApp('/achievements')
-    expect(screen.getByRole('heading', { name: 'Software adotado por 3 laboratórios da UNICAMP' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Cursos' })).toBeInTheDocument()
   })
 
   it('destaca o PDF do idioma atual no currículo', () => {
@@ -353,13 +345,5 @@ describe('contato', () => {
     await userEvent.click(screen.getAllByRole('button', { name: 'Copiar e-mail' })[0])
     expect(writeText).toHaveBeenCalledWith('walterdallaprofissional@gmail.com')
     expect(await screen.findByText('copiado ✓')).toBeInTheDocument()
-  })
-})
-
-describe('conquistas', () => {
-  it('cards sem foto mostram a sigla, não o texto repetido', () => {
-    renderApp('/achievements')
-    expect(screen.getByText('UNESP')).toBeInTheDocument()
-    expect(screen.getAllByText('UNESP — Bauru')).toHaveLength(1)
   })
 })

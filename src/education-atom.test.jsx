@@ -3,12 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { renderApp } from './test/renderApp.jsx'
 
 const education = () => within(document.getElementById('formacao'))
+// O curso técnico é o 2º cartão da formação (o 1º, a graduação, também tem um "Ver projeto").
+const technical = () => within(document.querySelectorAll('#formacao article.education__item')[1])
 
 describe('Atom na formação do currículo', () => {
   it('liga o curso técnico à página do Atom, na mesma aba', () => {
     renderApp('/resume')
-    education().getByText(/TCC: Atom, questionários totalmente customizáveis/)
-    const link = education().getByRole('link', { name: 'Ver projeto →' })
+    technical().getByText(/TCC: Atom, questionários totalmente customizáveis/)
+    const link = technical().getByRole('link', { name: 'Ver projeto →' })
     expect(link).toHaveAttribute('href', '/projects/atom')
     expect(link).not.toHaveAttribute('target')
   })
@@ -23,7 +25,7 @@ describe('Atom na formação do currículo', () => {
   it('traduz o link em inglês', () => {
     localStorage.setItem('wd-lang', 'en')
     renderApp('/resume')
-    education().getByText(/Capstone project: Atom, fully customizable questionnaires/)
-    expect(education().getByRole('link', { name: 'View project →' })).toHaveAttribute('href', '/projects/atom')
+    technical().getByText(/Capstone project: Atom, fully customizable questionnaires/)
+    expect(technical().getByRole('link', { name: 'View project →' })).toHaveAttribute('href', '/projects/atom')
   })
 })

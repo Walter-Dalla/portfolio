@@ -5,7 +5,7 @@ import { renderApp } from './test/renderApp.jsx'
 
 describe('ordem das seções: Sobre antes do Currículo', () => {
   it('SECTIONS segue a ordem nova', () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'resume', 'projects', 'ai', 'achievements', 'contact'])
+    expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'resume', 'projects', 'ai', 'contact'])
   })
 
   it('o menu principal segue a mesma ordem', () => {

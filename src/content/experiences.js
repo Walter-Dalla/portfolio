@@ -378,8 +378,8 @@ export const skillGroups = [
 ]
 
 // Formação do currículo, da mais recente para a mais antiga.
-// `noteLink` (opcional): link depois da nota; `{ href, label: { pt, en } }` externo (abre em outra aba)
-// ou `{ to, label: { pt, en } }` rota do site.
+// `noteLinks` (opcional): lista de links depois da nota, nesta ordem; cada um `{ href, label: { pt, en } }`
+// externo (abre em outra aba) ou `{ to, label: { pt, en } }` rota do site.
 export const education = [
   {
     period: '01/2020 — 12/2024',
@@ -393,10 +393,10 @@ export const education = [
       pt: 'Ferramenta para Análise Comportamental de Insetos: software de análise de imagens para comportamento de insetos, em uso em produção por 3 laboratórios de farmacologia da UNICAMP.',
       en: 'Tool for Insect Behavioral Analysis: image analysis software for insect behavior, in production use by 3 pharmacology labs at UNICAMP.',
     },
-    noteLink: {
-      href: 'https://hdl.handle.net/11449/258670',
-      label: { pt: 'Ver artigo', en: 'View Paper' },
-    },
+    noteLinks: [
+      { href: 'https://hdl.handle.net/11449/258670', label: { pt: 'Ver artigo', en: 'View Paper' } },
+      { to: '/projects/insect-behavioral-analysis', label: { pt: 'Ver projeto', en: 'View project' } },
+    ],
   },
   {
     period: '01/2017 — 12/2019',
@@ -410,7 +410,26 @@ export const education = [
       pt: 'TCC: Atom, questionários totalmente customizáveis, com envio e análise simples das respostas.',
       en: 'Capstone project: Atom, fully customizable questionnaires, with sending and simple analysis of the answers.',
     },
-    noteLink: { to: '/projects/atom', label: { pt: 'Ver projeto', en: 'View project' } },
+    noteLinks: [{ to: '/projects/atom', label: { pt: 'Ver projeto', en: 'View project' } }],
+  },
+  {
+    period: '2019',
+    title: { pt: 'Minicurso de Spring Boot no COTIL', en: 'Spring Boot short course at COTIL' },
+    school: {
+      pt: 'COTIL / UNICAMP (Universidade Estadual de Campinas)',
+      en: 'COTIL / UNICAMP (State University of Campinas)',
+    },
+    place: 'Limeira-SP',
+    note: {
+      pt: 'Ministrei um minicurso de Spring Boot no COTIL (Colégio Técnico de Limeira, UNICAMP) para 12 participantes, entre eles a minha professora Tania Basso, idealizadora do projeto.',
+      en: "I taught a Spring Boot short course at COTIL (UNICAMP's technical high school in Limeira) to 12 participants, among them my teacher Tania Basso, who conceived the project.",
+    },
+    noteLinks: [
+      {
+        href: 'https://www.linkedin.com/posts/walter-dalla_nessa-ultima-sexta-eu-tive-o-prazer-inenarr%C3%A1vel-share-6584492874379874304-sEfv/',
+        label: { pt: 'Ver publicação', en: 'View post' },
+      },
+    ],
   },
 ]
 
@@ -421,13 +440,6 @@ export const languages = [
     name: { pt: 'Inglês', en: 'English' },
     level: { pt: 'Avançado (proficiência profissional)', en: 'Professional Working Proficiency' },
   },
-]
-
-// Nomes curtos dos cursos: o texto do cartão "Cursos" em Conquistas.
-export const certifications = [
-  'AWS Academy Graduate — Cloud Foundations',
-  'Domain Driven Design',
-  'Fundamentos da arquitetura de software',
 ]
 
 // Cursos com credencial (do LinkedIn), listados no cartão de cursos do currículo, nesta ordem: os 4 primeiros

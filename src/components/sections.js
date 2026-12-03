@@ -7,9 +7,13 @@ export const SECTIONS = [
   { id: 'resume', key: 'navResume', menu: true, paths: ['/resume', '/curriculo'] },
   { id: 'projects', key: 'navProjects', menu: true, paths: ['/projects', '/projetos'] },
   { id: 'ai', key: 'navAi', menu: true, paths: ['/ai'] },
-  { id: 'achievements', key: 'navAchievements', menu: false, paths: ['/achievements', '/conquistas'] },
   { id: 'contact', key: 'navContact', menu: true, paths: ['/contact', '/contato'] },
 ]
+
+// Caminhos antigos que levam a uma âncora que não é seção (redirecionamentos em App e no SEO). `hash` é o
+// `id` do destino na página única; `paths` são os caminhos antigos (o primeiro, em inglês, também ganha um
+// .html no pré-render).
+export const LEGACY_REDIRECTS = [{ paths: ['/achievements', '/conquistas'], hash: 'formacao' }]
 
 /** Endereço da seção na página única: `/#<id>`. */
 export const sectionHref = (id) => `/#${id}`

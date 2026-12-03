@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router'
 import { CaseModal } from './components/CaseModal.jsx'
 import { Layout } from './components/Layout.jsx'
-import { SECTIONS } from './components/sections.js'
+import { LEGACY_REDIRECTS, SECTIONS } from './components/sections.js'
 import { LanguageProvider } from './i18n/LanguageProvider.jsx'
 import { NotFound } from './pages/NotFound.jsx'
 import { ProjectDetail } from './pages/ProjectDetail.jsx'
@@ -43,6 +43,11 @@ export function App() {
             {SECTIONS.flatMap(({ id, paths }) =>
               paths.map((path) => (
                 <Route key={path} path={path.slice(1)} element={<SectionRedirect id={id} />} />
+              )),
+            )}
+            {LEGACY_REDIRECTS.flatMap(({ paths, hash }) =>
+              paths.map((path) => (
+                <Route key={path} path={path.slice(1)} element={<SectionRedirect id={hash} />} />
               )),
             )}
             {!CASE_AS_MODAL && <Route path="projects/:slug" element={<ProjectDetail />} />}

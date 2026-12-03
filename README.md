@@ -1,7 +1,7 @@
 # Portfólio — Walter Dalla
 
 Site de portfólio de Walter Dalla Torre Neto: uma página só, com início, currículo, projetos (estudos de caso em modal, com a
-arquitetura de cada sistema em diagrama interativo), IA, sobre, conquistas e contato. Tema escuro/claro e idioma PT/EN. Só frontend: SPA estática.
+arquitetura de cada sistema em diagrama interativo), IA, sobre e contato. Tema escuro/claro e idioma PT/EN. Só frontend: SPA estática.
 
 Stack: React 19, React Router 8, Vite 8, Vitest + Testing Library, ESLint.
 
@@ -31,7 +31,6 @@ fazer o bloco surgir.
 | Projetos, capas, estudos de caso, galeria, resumo, decisões, stack por camada, números da ficha | `src/content/projects.js` |
 | Diagramas de arquitetura dos projetos (componentes, o detalhe e as tecnologias de cada um) | `src/content/diagrams.js` |
 | Página "Como trabalho com IA" (`lede` e ordem dos projetos) | `src/content/ai.js` |
-| Conquistas, diplomas, comprovantes | `src/content/achievements.js` |
 | Texto pessoal, fatos rápidos, galeria, história | `src/content/about.js` |
 | Prévia do link ao compartilhar (título, descrição, imagem 1200×630) | `index.html` (tags `og:`/`twitter:`) e `public/og.png` |
 | Fonte da imagem de compartilhamento (e como regerar `public/og.png`) | `scripts/og.html` |

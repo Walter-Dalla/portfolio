@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { certifications, credentials } from './content/experiences.js'
+import { credentials } from './content/experiences.js'
 import { renderApp } from './test/renderApp.jsx'
 
 // O cartão é achado pelo rótulo (.eyebrow) com texto exato: "cursos" sozinho casa com outros textos da página.
@@ -22,14 +22,6 @@ describe('dados dos cursos', () => {
       expect(c.url.startsWith('https://')).toBe(true)
     })
     expect(new Set(credentials.map((c) => c.url)).size).toBe(credentials.length)
-  })
-
-  it('tem 3 nomes curtos de cursos', () => {
-    expect(certifications).toEqual([
-      'AWS Academy Graduate — Cloud Foundations',
-      'Domain Driven Design',
-      'Fundamentos da arquitetura de software',
-    ])
   })
 })
 

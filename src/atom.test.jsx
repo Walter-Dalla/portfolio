@@ -47,7 +47,7 @@ describe('Atom: projeto fora da lista', () => {
     expect(section.querySelector('a[href="/projects/atom"]')).toBeNull()
   })
 
-  // Na página única o Atom só é citado nas seções (Currículo e Conquistas), não no Início.
+  // Na página única o Atom só é citado nas seções (Currículo), não no Início.
   it('/ não tem link para o Atom fora das seções', () => {
     renderApp('/')
     const links = [...document.querySelectorAll('a[href="/projects/atom"]')]

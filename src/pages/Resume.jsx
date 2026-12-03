@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { Fragment, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { credentials, education, experiences, languages, skillGroups } from '../content/experiences.js'
 import { resumePdf } from '../content/profile.js'
@@ -262,20 +262,20 @@ export function Resume() {
               {ed.note && (
                 <span className="xp__note">
                   {l(ed.note)}
-                  {ed.noteLink && (
-                    <>
+                  {ed.noteLinks?.map((link) => (
+                    <Fragment key={link.to ?? link.href}>
                       {' '}
-                      {ed.noteLink.to ? (
-                        <Link to={ed.noteLink.to} className="link link--text">
-                          {l(ed.noteLink.label)} →
+                      {link.to ? (
+                        <Link to={link.to} className="link link--text">
+                          {l(link.label)} →
                         </Link>
                       ) : (
-                        <a href={ed.noteLink.href} className="link link--text" target="_blank" rel="noreferrer">
-                          {l(ed.noteLink.label)} ↗
+                        <a href={link.href} className="link link--text" target="_blank" rel="noreferrer">
+                          {l(link.label)} ↗
                         </a>
                       )}
-                    </>
-                  )}
+                    </Fragment>
+                  ))}
                 </span>
               )}
             </article>

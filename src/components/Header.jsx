@@ -9,9 +9,9 @@ import { SECTIONS, sectionHref } from './sections.js'
 import { useActiveSection } from './useActiveSection.js'
 import { scrollToTop } from './useScrollRestoration.js'
 
-// Todas as seções são observadas, inclusive as sem item no menu (Conquistas): enquanto uma delas está na
-// tela nenhum item fica marcado, e o Início só volta no topo da página. Constantes de módulo: as listas
-// não mudam entre renders, então o observador só é refeito quando a rota muda.
+// Todas as seções são observadas; só as com `menu` em SECTIONS marcam um item, e o Início só volta no topo
+// da página. Constantes de módulo: as listas não mudam entre renders, então o observador só é refeito
+// quando a rota muda.
 const SECTION_IDS = SECTIONS.map((s) => s.id)
 const MENU_SECTION_IDS = new Set(SECTIONS.filter((s) => s.menu).map((s) => s.id))
 

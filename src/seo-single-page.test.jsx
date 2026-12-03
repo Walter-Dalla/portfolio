@@ -19,8 +19,8 @@ describe('SEO da página única', () => {
       { path: '/resume', to: '/#resume' },
       { path: '/projects', to: '/#projects' },
       { path: '/ai', to: '/#ai' },
-      { path: '/achievements', to: '/#achievements' },
       { path: '/contact', to: '/#contact' },
+      { path: '/achievements', to: '/#formacao' },
     ])
   })
 
