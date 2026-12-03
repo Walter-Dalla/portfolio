@@ -7,9 +7,9 @@ import { DEFAULT_IMAGE, seoRoutes, sitemapRoutes } from './seo.js'
 const en = (content) => (content && typeof content === 'object' ? content.en : content)
 const caseRoutes = () => seoRoutes().filter((r) => r.path.startsWith('/projects/'))
 
-describe('seo dos estudos de caso: só / é indexável', () => {
-  it('o sitemap só tem a página única', () => {
-    expect(sitemapRoutes().map((r) => r.path)).toEqual(['/'])
+describe('seo dos estudos de caso: só / e /ai são indexáveis', () => {
+  it('o sitemap tem só as páginas indexáveis (/ e /ai); os casos ficam fora', () => {
+    expect(sitemapRoutes().map((r) => r.path)).toEqual(['/', '/ai'])
   })
 
   it('toda rota de caso tem / como canonical, e título e imagem do caso', () => {
