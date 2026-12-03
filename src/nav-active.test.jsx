@@ -26,10 +26,10 @@ class FakeIntersectionObserver {
 }
 
 /** Dispara a interseção de `#id` nos observadores ativos que o observam; devolve quantos eram. */
-function intersect(id) {
+function intersect(id, isIntersecting = true) {
   const target = document.getElementById(id)
   const watching = observers.filter((o) => o.connected && o.elements.has(target))
-  act(() => watching.forEach((o) => o.callback([{ target, isIntersecting: true }])))
+  act(() => watching.forEach((o) => o.callback([{ target, isIntersecting }])))
   return watching.length
 }
 
@@ -57,6 +57,22 @@ describe('menu marca a seção que está na tela', () => {
     expect(marked()).toEqual(['Projetos'])
     expect(menu().getByRole('link', { name: 'Projetos' })).toHaveClass('active')
     expect(menu().getByRole('link', { name: 'Início' })).not.toHaveClass('active')
+  })
+
+  it('quando #projects sai da faixa sem outra seção entrar (volta ao topo), o Início fica marcado de novo', () => {
+    renderApp('/')
+    intersect('projects')
+    expect(marked()).toEqual(['Projetos'])
+    intersect('projects', false)
+    expect(marked()).toEqual(['Início'])
+    expect(menu().getByRole('link', { name: 'Projetos' })).not.toHaveClass('active')
+  })
+
+  it('a saída de uma seção que não é a ativa não desmarca a ativa', () => {
+    renderApp('/')
+    intersect('projects')
+    intersect('resume', false)
+    expect(marked()).toEqual(['Projetos'])
   })
 
   it('#achievements (fora do menu) não é observado pelo cabeçalho e não marca item errado', () => {
@@ -92,5 +108,14 @@ describe('menu marca a seção que está na tela', () => {
     expect(current.map((a) => a.getAttribute('href'))).toEqual(['#experiencia'])
     // #experiencia não é item do menu: o cabeçalho segue no Início.
     expect(marked()).toEqual(['Início'])
+  })
+
+  it('o índice do currículo mantém #experiencia marcada quando ela sai da faixa', () => {
+    renderApp('/')
+    const index = within(screen.getByRole('navigation', { name: 'Seções do currículo' }))
+    intersect('experiencia')
+    intersect('experiencia', false)
+    const current = index.getAllByRole('link').filter((a) => a.getAttribute('aria-current') === 'true')
+    expect(current.map((a) => a.getAttribute('href'))).toEqual(['#experiencia'])
   })
 })
