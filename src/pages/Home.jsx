@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { metrics, profile, workedAt } from '../content/profile.js'
 import { useI18n } from '../i18n/context.js'
 import { CompanyLogo } from '../components/CompanyLogo.jsx'
-import { DownloadIcon } from '../components/Icons.jsx'
+import { DownloadIcon, GithubIcon, LinkedinIcon, MailIcon } from '../components/Icons.jsx'
 import { Media } from '../components/Media.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
 import { sectionHref } from '../components/sections.js'
@@ -51,12 +51,15 @@ export function Home() {
           </div>
           <div className="hero__social mono">
             <a href={profile.linkedin} className="link link--text" target="_blank" rel="noreferrer">
+              <LinkedinIcon />
               linkedin ↗
             </a>
             <a href={profile.github} className="link link--text" target="_blank" rel="noreferrer">
+              <GithubIcon />
               github ↗
             </a>
             <a href={`mailto:${profile.email}`} className="link link--text">
+              <MailIcon />
               {t('email')} ↗
             </a>
           </div>
