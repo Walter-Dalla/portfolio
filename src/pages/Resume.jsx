@@ -235,38 +235,34 @@ export function Resume() {
             </article>
           ))}
         </div>
-        {(languages.length > 0 || credentials.length > 0) && (
-          <div className="skills">
-            {languages.length > 0 && (
-              <div className="skills__group">
-                <span className="eyebrow">{t('languagesLabel')}</span>
-                <ul className="resume__list">
-                  {languages.map((lang) => (
-                    <li key={l(lang.name)}>
-                      {l(lang.name)} <span className="resume__list-meta">· {l(lang.level)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {credentials.length > 0 && (
-              <div className="skills__group">
-                <span className="eyebrow">{t('certificationsLabel')}</span>
-                <ul className="credentials__list">
-                  {credentials.map((item) => (
-                    <li key={item.url} className="credentials__item">
-                      <span className="credentials__title">{item.title}</span>
-                      <span className="credentials__meta">
-                        <span className="mono">{formatIssued(item.issued)}</span>
-                        <a href={item.url} className="link" target="_blank" rel="noreferrer">
-                          {t('seeCredential')}
-                        </a>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+        {languages.length > 0 && (
+          <div className="resume__languages">
+            <span className="eyebrow">{t('languagesLabel')}</span>
+            <ul className="resume__list">
+              {languages.map((lang) => (
+                <li key={l(lang.name)}>
+                  {l(lang.name)} <span className="resume__list-meta">· {l(lang.level)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {credentials.length > 0 && (
+          <div className="skills__group credentials">
+            <span className="eyebrow">{t('certificationsLabel')}</span>
+            <ul className="credentials__list">
+              {credentials.map((item) => (
+                <li key={item.url} className="credentials__item">
+                  <span className="credentials__title">{item.title}</span>
+                  <span className="credentials__meta">
+                    <span className="mono">{formatIssued(item.issued)}</span>
+                    <a href={item.url} className="link" target="_blank" rel="noreferrer">
+                      {t('seeCredential')}
+                    </a>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </section>

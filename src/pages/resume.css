@@ -260,14 +260,21 @@ h5.xp__role {
   padding: 5px 10px;
 }
 
-/* Cursos com credencial: lista no cartão de cursos, sempre aberta. */
+/* Cursos com credencial: cartão na largura toda, lista em 2 colunas (1 no celular). */
 .credentials__list {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+
+@container (max-width: 759px) {
+  .credentials__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
 }
 
 .credentials__item {
@@ -315,6 +322,28 @@ h5.xp__role {
 
 .resume__list-meta {
   color: var(--muted);
+}
+
+/* Idiomas: rótulo e idiomas numa linha, sem cartão; no celular, um embaixo do outro. */
+.resume__languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 32px;
+}
+
+.resume__languages .resume__list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+}
+
+@container (max-width: 759px) {
+  .resume__languages,
+  .resume__languages .resume__list {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .company {
