@@ -38,6 +38,12 @@ function prefersReducedMotion() {
   return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)
 }
 
+// Leva a janela ao topo da página; suave, salvo `prefers-reduced-motion`. Para o Início e a marca do cabeçalho: em /
+// o caminho não muda (só a âncora ou a query), então a rolagem não pode depender da troca de rota.
+export function scrollToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' })
+}
+
 /**
  * Página nova abre no topo, ou na âncora (#secao) quando o link traz uma; "voltar"/"avançar" restaura a posição
  * em que a pessoa estava. Trocar só a query (?cat=…) não mexe na rolagem.

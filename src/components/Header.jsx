@@ -6,6 +6,7 @@ import { MenuIcon, MoonIcon, SunIcon, XIcon } from './Icons.jsx'
 import { NAV_ITEMS } from './nav.js'
 import { SECTIONS, sectionHref } from './sections.js'
 import { useActiveSection } from './useActiveSection.js'
+import { scrollToTop } from './useScrollRestoration.js'
 
 // Todas as seções são observadas, inclusive as sem item no menu (Conquistas): enquanto uma delas está na
 // tela nenhum item fica marcado, e o Início só volta no topo da página. Constantes de módulo: as listas
@@ -50,7 +51,7 @@ export function Header({ inert = false }) {
       aria-hidden={inert ? 'true' : undefined}
     >
       <div className="container site-header__inner">
-        <Link to="/" className="site-header__brand">
+        <Link to="/" className="site-header__brand" onClick={scrollToTop}>
           {t('siteName')}
         </Link>
         <div className="site-header__tools">
@@ -64,7 +65,10 @@ export function Header({ inert = false }) {
                   to={item.to}
                   className={current ? 'site-nav__link active' : 'site-nav__link'}
                   aria-current={current ? 'true' : undefined}
-                  onClick={() => setOpenAt(null)}
+                  onClick={() => {
+                    setOpenAt(null)
+                    if (item.to === '/') scrollToTop()
+                  }}
                 >
                   {t(item.key)}
                 </Link>
