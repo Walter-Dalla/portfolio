@@ -3,6 +3,8 @@ import { useLocation, useNavigationType } from 'react-router'
 
 // Posição de rolagem de cada entrada do histórico (chave do react-router), só nesta sessão.
 const positions = new Map()
+// Âncora da rota atual, para o realinhamento depois das fontes saber se a pessoa ainda está nela.
+let currentHash = ''
 
 // Esquece as posições guardadas. Para testes: no MemoryRouter a primeira entrada tem sempre a chave `default`, e uma
 // posição guardada num teste seria restaurada no seguinte.
@@ -14,7 +16,21 @@ export function clearScrollPositions() {
 function scrollToHash(hash, behavior) {
   const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
   target?.scrollIntoView?.({ behavior, block: 'start' })
+  // Na primeira visita as fontes podem ainda estar carregando: a troca de fonte reflui o texto acima e a seção muda de
+  // lugar depois de a rolagem ter mirado nela. Quando as fontes chegam, e de novo quando a rolagem termina, alinha
+  // outra vez se a seção saiu do lugar e a âncora ainda é a mesma.
+  if (target && document.fonts?.status === 'loading') {
+    const realign = () => document.fonts.ready.then(() => realignToHash(target, hash))
+    realign()
+    window.addEventListener('scrollend', realign, { once: true })
+  }
   return Boolean(target)
+}
+
+function realignToHash(target, hash) {
+  if (currentHash !== hash || !target.isConnected) return
+  const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+  if (Math.abs(target.getBoundingClientRect().top - margin) > 2) target.scrollIntoView({ behavior: 'instant', block: 'start' })
 }
 
 // Quem pede menos movimento no sistema não ganha rolagem animada.
@@ -57,6 +73,7 @@ export function useScrollRestoration({ overlay = false } = {}) {
   }, [])
 
   useLayoutEffect(() => {
+    currentHash = location.hash
     const pathChanged = lastPath.current !== location.pathname
     lastPath.current = location.pathname
     if (navigationType === 'POP') {

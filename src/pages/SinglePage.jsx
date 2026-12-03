@@ -37,6 +37,18 @@ export function SinglePage() {
     else navigate(sectionHref('projects'))
   }, [navigate])
 
+  // Último elemento da página que recebeu foco fora do caso (o link que o abriu). Guardado antes de abrir: no mesmo
+  // commit em que o caso monta a página fica inerte e o navegador tira o foco dele, então o modal não o acharia em
+  // `document.activeElement`. Ao fechar, o modal devolve o foco a ele.
+  const openerRef = useRef(null)
+  useEffect(() => {
+    function onFocusIn(e) {
+      if (!e.target.closest?.('.case-modal')) openerRef.current = e.target
+    }
+    document.addEventListener('focusin', onFocusIn)
+    return () => document.removeEventListener('focusin', onFocusIn)
+  }, [])
+
   return (
     <>
       <div inert={caseOpen} aria-hidden={caseOpen ? 'true' : undefined}>
@@ -50,7 +62,7 @@ export function SinglePage() {
           )
         })}
       </div>
-      <Outlet context={{ closeCase }} />
+      <Outlet context={{ closeCase, openerRef }} />
     </>
   )
 }
