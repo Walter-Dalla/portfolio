@@ -5,7 +5,7 @@ import { App } from './App.jsx'
 import { SECTIONS } from './components/sections.js'
 import { renderApp } from './test/renderApp.jsx'
 
-const ORDER = ['resume', 'projects', 'ai', 'about', 'achievements', 'contact']
+const ORDER = ['about', 'resume', 'projects', 'ai', 'achievements', 'contact']
 const TITLES = {
   resume: 'Currículo',
   projects: 'Projetos',
@@ -51,10 +51,10 @@ describe('página única', () => {
     const nav = within(screen.getByRole('navigation', { name: 'Principal' }))
     expect(nav.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
       '/',
+      '/#about',
       '/#resume',
       '/#projects',
       '/#ai',
-      '/#about',
       '/#contact',
     ])
   })

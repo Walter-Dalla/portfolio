@@ -14,10 +14,10 @@ describe('rota /ai', () => {
     const links = navLinks('Principal')
     expect(links.map((a) => a.textContent)).toEqual([
       'Início',
+      'Sobre',
       'Currículo',
       'Projetos',
       'IA',
-      'Sobre',
       'Contato',
     ])
     const ai = links.find((a) => a.textContent === 'IA')
