@@ -1,6 +1,6 @@
-import { screen, within } from '@testing-library/react'
+import { within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 const PT = 'Analisei diversos erros de latência e de memória com IA para identificar os pontos de lentidão e reestruturei a arquitetura onde a latência real ocorria.'
 const EN = 'Analyzed multiple latency and memory errors with AI to pinpoint the slow spots, and restructured the architecture where the real latency occurred.'
@@ -29,16 +29,16 @@ describe('bullet da Qyon sobre latência e memória', () => {
   })
 
   it('não aparece no currículo em português', () => {
-    renderApp('/resume')
-    expect(screen.queryByText(PT)).not.toBeInTheDocument()
+    const resume = renderSection('resume', '/resume')
+    expect(resume.queryByText(PT)).not.toBeInTheDocument()
     const timeline = within(document.getElementById('experiencia'))
     expect(timeline.getByText('mais de 20 desenvolvedores')).toBeInTheDocument()
   })
 
   it('não aparece no currículo em inglês', () => {
     localStorage.setItem('wd-lang', 'en')
-    renderApp('/resume')
-    expect(screen.queryByText(EN)).not.toBeInTheDocument()
+    const resume = renderSection('resume', '/resume')
+    expect(resume.queryByText(EN)).not.toBeInTheDocument()
     expect(within(document.getElementById('experiencia')).getByText('20+ developers')).toBeInTheDocument()
   })
 })

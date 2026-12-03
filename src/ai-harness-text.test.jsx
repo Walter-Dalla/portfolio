@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { aiPage } from './content/ai.js'
 import { findProject } from './content/projects.js'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 describe('página /ai: bloco do wh-harness com o jeito de trabalhar do dono', () => {
   it('guarda os dois parágrafos do bloco em aiPage.harness', () => {
@@ -20,18 +20,18 @@ describe('página /ai: bloco do wh-harness com o jeito de trabalhar do dono', ()
 
   it('mostra o resumo do projeto e os dois parágrafos, sem o texto de IA do projeto', () => {
     const harness = findProject('wh-harness')
-    renderApp('/ai')
-    expect(screen.getByText(harness.summary.pt)).toBeInTheDocument()
-    expect(screen.getByText(aiPage.harness[0].pt)).toBeInTheDocument()
-    expect(screen.getByText(aiPage.harness[1].pt)).toBeInTheDocument()
-    expect(screen.queryByText(harness.ai.pt)).not.toBeInTheDocument()
+    const ai = renderSection('ai', '/ai')
+    expect(ai.getByText(harness.summary.pt)).toBeInTheDocument()
+    expect(ai.getByText(aiPage.harness[0].pt)).toBeInTheDocument()
+    expect(ai.getByText(aiPage.harness[1].pt)).toBeInTheDocument()
+    expect(ai.queryByText(harness.ai.pt)).not.toBeInTheDocument()
   })
 
   it('mostra os parágrafos em inglês', () => {
     localStorage.setItem('wd-lang', 'en')
-    renderApp('/ai')
-    expect(screen.getByText(aiPage.harness[0].en)).toBeInTheDocument()
-    expect(screen.getByText(aiPage.harness[1].en)).toBeInTheDocument()
+    const ai = renderSection('ai', '/ai')
+    expect(ai.getByText(aiPage.harness[0].en)).toBeInTheDocument()
+    expect(ai.getByText(aiPage.harness[1].en)).toBeInTheDocument()
   })
 
   it('a página do projeto continua com o texto de IA do wh-harness', () => {

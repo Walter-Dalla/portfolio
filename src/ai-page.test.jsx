@@ -4,20 +4,20 @@ import { about } from './content/about.js'
 import { aiPage } from './content/ai.js'
 import { experiences } from './content/experiences.js'
 import { findProject, projects, unlistedProjects } from './content/projects.js'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 const flaggedBullets = experiences.flatMap((entry) => entry.positions ?? [entry]).flatMap((p) => p.bullets.filter((b) => b.ai))
 
 describe('página Como trabalho com IA', () => {
   it('mostra o título em português', () => {
-    renderApp('/ai')
-    expect(screen.getByRole('heading', { level: 1, name: 'Como trabalho com IA' })).toBeInTheDocument()
+    const ai = renderSection('ai', '/ai')
+    expect(ai.getByRole('heading', { level: 2, name: 'Como trabalho com IA' })).toBeInTheDocument()
   })
 
   it('mostra o título em inglês', () => {
     localStorage.setItem('wd-lang', 'en')
-    renderApp('/ai')
-    expect(screen.getByRole('heading', { level: 1, name: 'How I work with AI' })).toBeInTheDocument()
+    const ai = renderSection('ai', '/ai')
+    expect(ai.getByRole('heading', { level: 2, name: 'How I work with AI' })).toBeInTheDocument()
   })
 
   it('abre com a frase do Sobre, sem texto novo', () => {
@@ -41,17 +41,17 @@ describe('página Como trabalho com IA', () => {
 
   it('mostra o resumo do wh-harness e os parágrafos próprios da página', () => {
     const harness = findProject('wh-harness')
-    renderApp('/ai')
-    expect(screen.getByText(harness.summary.pt)).toBeInTheDocument()
-    expect(screen.getByText(aiPage.harness[0].pt)).toBeInTheDocument()
-    expect(screen.getByText(aiPage.harness[1].pt)).toBeInTheDocument()
-    expect(screen.queryByText(harness.ai.pt)).not.toBeInTheDocument()
+    const ai = renderSection('ai', '/ai')
+    expect(ai.getByText(harness.summary.pt)).toBeInTheDocument()
+    expect(ai.getByText(aiPage.harness[0].pt)).toBeInTheDocument()
+    expect(ai.getByText(aiPage.harness[1].pt)).toBeInTheDocument()
+    expect(ai.queryByText(harness.ai.pt)).not.toBeInTheDocument()
   })
 
   it('mostra os outros projetos com texto de IA, na ordem definida', () => {
     renderApp('/ai')
     const grid = document.querySelector('.ai-projects')
-    const titles = within(grid).getAllByRole('heading', { level: 3 })
+    const titles = within(grid).getAllByRole('heading', { level: 4 })
     expect(titles.map((h) => h.textContent)).toEqual([
       'KittyCafé',
       'Cartas Malfaladas',
@@ -80,12 +80,12 @@ describe('página Como trabalho com IA', () => {
   })
 
   it('leva ao currículo, que continua com o bullet original', () => {
-    renderApp('/ai')
-    expect(screen.getByRole('link', { name: 'ver no currículo →' })).toHaveAttribute('href', '/resume')
+    const ai = renderSection('ai', '/ai')
+    expect(ai.getByRole('link', { name: 'ver no currículo →' })).toHaveAttribute('href', '/resume')
   })
 
   it('o currículo continua mostrando o bullet marcado uma vez', () => {
-    renderApp('/resume')
-    expect(screen.getAllByText(/adotados por um time de/)).toHaveLength(1)
+    const resume = renderSection('resume', '/resume')
+    expect(resume.getAllByText(/adotados por um time de/)).toHaveLength(1)
   })
 })

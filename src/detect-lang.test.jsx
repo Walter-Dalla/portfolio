@@ -1,7 +1,6 @@
-import { screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { detectLang } from './i18n/detect.js'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 function browserLanguage(value) {
   vi.spyOn(window.navigator, 'language', 'get').mockReturnValue(value)
@@ -16,8 +15,8 @@ describe('idioma do navegador no primeiro acesso', () => {
     localStorage.removeItem('wd-lang')
     browserLanguage('pt-BR')
     expect(detectLang()).toBe('pt')
-    renderApp('/contact')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Vamos conversar.')
+    const contact = renderSection('contact', '/contact')
+    expect(contact.getByRole('heading', { level: 2 })).toHaveTextContent('Vamos conversar.')
     expect(document.documentElement.lang).toBe('pt-BR')
   })
 

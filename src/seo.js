@@ -1,9 +1,9 @@
 // Metadados de SEO por rota: título, descrição e imagem usados no pré-render (scripts/prerender.mjs),
 // no sitemap.xml e nas tags Open Graph. O HTML pré-renderizado é em inglês (idioma padrão do site).
-import { aiPage } from './content/ai.js'
+// O site é uma página só (`/`, com as seções por âncora); só os estudos de caso têm rota própria.
+import { SECTIONS, sectionHref } from './components/sections.js'
 import { profile } from './content/profile.js'
 import { projects, unlistedProjects } from './content/projects.js'
-import { strings } from './i18n/strings.js'
 
 export const SITE_URL = 'https://walterdalla.uk'
 export const SITE_NAME = 'Walter Dalla'
@@ -24,36 +24,6 @@ const STATIC_ROUTES = [
     path: '/',
     title: `${profile.name} — ${en(profile.tagline)}`,
     description: `${en(profile.pitch)} Portfolio of ${profile.name}: resume, projects, achievements and contact.`,
-  },
-  {
-    path: '/resume',
-    title: `${en(strings.resumeTitle)} — ${SITE_NAME}`,
-    description: en(strings.resumeLead),
-  },
-  {
-    path: '/projects',
-    title: `${en(strings.projectsTitle)} — ${SITE_NAME}`,
-    description: en(strings.projectsLead),
-  },
-  {
-    path: '/ai',
-    title: `${en(strings.aiTitle)} — ${SITE_NAME}`,
-    description: en(aiPage.lede),
-  },
-  {
-    path: '/achievements',
-    title: `${en(strings.achievementsTitle)} — ${SITE_NAME}`,
-    description: en(strings.achievementsLead),
-  },
-  {
-    path: '/about',
-    title: `About — ${SITE_NAME}`,
-    description: en(strings.exploreAbout),
-  },
-  {
-    path: '/contact',
-    title: `Contact — ${SITE_NAME}`,
-    description: `Get in touch with ${profile.name}: e-mail, LinkedIn and GitHub.`,
   },
 ]
 
@@ -77,6 +47,12 @@ export function seoRoutes() {
     description: shortDescription(r.description),
   }))
 }
+
+/**
+ * Caminhos em inglês das antigas páginas (o primeiro de cada seção), com o destino na página única. O pré-render
+ * grava um .html para cada um com o conteúdo de `/`, para links antigos (CV, LinkedIn) não caírem no 404.html.
+ */
+export const redirectRoutes = () => SECTIONS.map(({ id, paths }) => ({ path: paths[0], to: sectionHref(id) }))
 
 /** Rotas do sitemap.xml: as de `seoRoutes()` sem `noindex`. */
 export const sitemapRoutes = () => seoRoutes().filter((r) => !r.noindex)

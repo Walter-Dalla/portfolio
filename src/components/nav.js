@@ -1,9 +1,8 @@
-// Itens da navegação principal (cabeçalho). `key` é o texto em strings.js.
+import { SECTIONS, sectionHref } from './sections.js'
+
+// Itens da navegação principal (cabeçalho): o Início e as seções com item de menu, que levam à âncora
+// na página única. `key` é o texto em strings.js.
 export const NAV_ITEMS = [
-  { to: '/', key: 'navHome', end: true },
-  { to: '/resume', key: 'navResume' },
-  { to: '/projects', key: 'navProjects' },
-  { to: '/ai', key: 'navAi' },
-  { to: '/about', key: 'navAbout' },
-  { to: '/contact', key: 'navContact' },
+  { to: '/', key: 'navHome' },
+  ...SECTIONS.filter((s) => s.menu).map((s) => ({ to: sectionHref(s.id), key: s.key })),
 ]

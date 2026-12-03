@@ -9,12 +9,10 @@ import { Media } from '../components/Media.jsx'
 import { ProjectCard } from '../components/ProjectCard.jsx'
 import { SectionHeading } from '../components/SectionHeading.jsx'
 import { availableResumes, resumeFileName, resumeHref } from '../components/resume.js'
-import { usePageTitle } from '../components/usePageTitle.js'
 import './home.css'
 
 export function Home() {
   const { t, l, lang } = useI18n()
-  usePageTitle(t('homeTitle'))
   const featured = projects.filter((p) => p.featured)
   const [resume] = availableResumes(lang)
   const availability = l(profile.availability)

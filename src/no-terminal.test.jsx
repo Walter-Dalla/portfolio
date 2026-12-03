@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 // O site não imita mais um terminal: nada de `$ comando` nem `~/caminho`.
 const TERMINAL = /\$ |~\//
@@ -24,22 +24,32 @@ describe('site sem fantasia de terminal', () => {
     },
   )
 
-  it.each([
-    ['/about', 'Sobre'],
-    ['/contact', 'Contato'],
-    ['/nao-existe', '404'],
-  ])('em %s o rótulo acima do título é %s', async (path, eyebrow) => {
-    renderApp(path)
+  it('em /nao-existe o rótulo acima do título é 404', async () => {
+    renderApp('/nao-existe')
     const h1 = await screen.findByRole('heading', { level: 1 })
     const above = h1.previousElementSibling
+    expect(above).toHaveClass('eyebrow')
+    expect(above.textContent).toBe('404')
+  })
+
+  // Na página única cada antiga página é uma seção, com o título em h2.
+  it.each([
+    ['/about', 'about', 'Sobre'],
+    ['/contact', 'contact', 'Contato'],
+  ])('em %s o rótulo acima do título da seção #%s é %s', (path, id, eyebrow) => {
+    const section = renderSection(id, path)
+    const above = section.getByRole('heading', { level: 2 }).previousElementSibling
     expect(above).toHaveClass('eyebrow')
     expect(above.textContent).toBe(eyebrow)
   })
 
-  it.each(['/projects', '/ai', '/achievements'])('em %s o bloco do título não tem rótulo', async (path) => {
-    renderApp(path)
-    const h1 = await screen.findByRole('heading', { level: 1 })
-    const intro = h1.closest('.page-intro, .ai__intro')
+  it.each([
+    ['/projects', 'projects'],
+    ['/ai', 'ai'],
+    ['/achievements', 'achievements'],
+  ])('em %s o bloco do título da seção #%s não tem rótulo', (path, id) => {
+    const section = renderSection(id, path)
+    const intro = section.getByRole('heading', { level: 2 }).closest('.page-intro, .ai__intro')
     expect(intro).not.toBeNull()
     expect(intro.querySelector('.eyebrow')).toBeNull()
   })

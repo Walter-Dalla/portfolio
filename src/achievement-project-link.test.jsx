@@ -1,8 +1,9 @@
-import { screen, within } from '@testing-library/react'
+import { within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { renderApp } from './test/renderApp.jsx'
 
-const card = (title) => screen.getByRole('heading', { level: 3, name: title }).closest('article')
+const card = (title) =>
+  within(document.getElementById('achievements')).getByRole('heading', { level: 4, name: title }).closest('article')
 
 describe('conquistas: cartão do curso técnico leva ao projeto de TCC', () => {
   it('mostra "sobre o projeto →" apontando para /projects/atom', () => {
@@ -14,7 +15,7 @@ describe('conquistas: cartão do curso técnico leva ao projeto de TCC', () => {
   it('os outros cartões da grade não têm esse link', () => {
     const { container } = renderApp('/achievements')
     const others = [...container.querySelectorAll('.achievements__grid article')].filter(
-      (article) => article.querySelector('h3').textContent !== 'Curso Técnico em Informática (Software)',
+      (article) => article.querySelector('h4').textContent !== 'Curso Técnico em Informática (Software)',
     )
     expect(others.length).toBeGreaterThan(0)
     for (const article of others) {

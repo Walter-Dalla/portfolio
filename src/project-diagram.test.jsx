@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { projects } from './content/projects.js'
 import { seoRoutes } from './seo.js'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 const h2Texts = () => screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
 // Só as seções numeradas do texto do projeto (sem o título do rodapé).
@@ -126,12 +126,12 @@ describe('diagramas de arquitetura no site', () => {
   })
 
   it('o card do Homelab usa a miniatura do diagrama no lugar da faixa sem capa', () => {
-    renderApp('/projects')
-    const cards = screen.getAllByRole('article')
+    const section = renderSection('projects', '/projects')
+    const cards = section.getAllByRole('article')
     expect(cards).toHaveLength(projects.length)
     const homelab = cards.find((card) => card.querySelector('a[href="/projects/homelab"]'))
     expect(homelab.querySelector('.card__cover--diagram svg[aria-hidden="true"]')).not.toBeNull()
-    expect(screen.queryByText(/sem capa ainda/)).toBeNull()
+    expect(section.queryByText(/sem capa ainda/)).toBeNull()
   })
 
   it('o Homelab continua com a imagem padrão no SEO', () => {

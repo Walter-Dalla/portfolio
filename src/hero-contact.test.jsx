@@ -1,6 +1,6 @@
 import { fireEvent, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { renderApp } from './test/renderApp.jsx'
+import { renderApp, renderSection } from './test/renderApp.jsx'
 
 const PT = 'Aberto a propostas · remoto · PJ ou CLT'
 const EN = 'Open to offers · remote · contractor or full-time'
@@ -23,7 +23,7 @@ describe('hero: disponibilidade e chamada para contato', () => {
   })
 
   it('a mesma frase aparece em Contato', () => {
-    renderApp('/contact')
-    expect(screen.getByText(PT, { exact: true })).toBeInTheDocument()
+    const contact = renderSection('contact', '/contact')
+    expect(contact.getByText(PT, { exact: true })).toBeInTheDocument()
   })
 })

@@ -12,13 +12,13 @@ describe('rodapé: bloco "Fale comigo"', () => {
   })
 
   it('mostra o título como heading de nível 2', () => {
-    renderApp('/about')
+    renderApp('/nao-existe')
     const footer = screen.getByRole('contentinfo')
     expect(within(footer).getByRole('heading', { level: 2, name: 'Fale comigo' })).toBeInTheDocument()
   })
 
   it('mostra o contato por extenso, com os links certos', () => {
-    renderApp('/about')
+    renderApp('/nao-existe')
     const footer = within(screen.getByRole('contentinfo'))
     expect(footer.getByRole('link', { name: EMAIL })).toHaveAttribute('href', `mailto:${EMAIL}`)
     const linkedin = footer.getByRole('link', { name: 'in/walter-dalla' })
@@ -30,7 +30,7 @@ describe('rodapé: bloco "Fale comigo"', () => {
   it('copia o e-mail pelo botão do rodapé', async () => {
     const writeText = vi.fn().mockResolvedValue()
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
-    renderApp('/about')
+    renderApp('/nao-existe')
     const footer = within(screen.getByRole('contentinfo'))
     await userEvent.click(footer.getByRole('button', { name: 'Copiar e-mail' }))
     expect(writeText).toHaveBeenCalledWith(EMAIL)
@@ -38,7 +38,7 @@ describe('rodapé: bloco "Fale comigo"', () => {
 
   it('em inglês o título é "Get in touch"', () => {
     localStorage.setItem('wd-lang', 'en')
-    renderApp('/about')
+    renderApp('/nao-existe')
     const footer = within(screen.getByRole('contentinfo'))
     expect(footer.getByRole('heading', { level: 2, name: 'Get in touch' })).toBeInTheDocument()
   })

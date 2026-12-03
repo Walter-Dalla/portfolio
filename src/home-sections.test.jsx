@@ -20,7 +20,7 @@ const REMOVED = [
 describe('Início: só projetos em destaque e contato depois das métricas', () => {
   it('as seções numeradas são "01 · projetos em destaque" e "02 · contato"', () => {
     renderApp('/')
-    const eyebrows = [...document.querySelectorAll('main .eyebrow')].map((e) => e.textContent)
+    const eyebrows = [...document.querySelectorAll('main .home-section .eyebrow')].map((e) => e.textContent)
     expect(eyebrows).toEqual(['01 · projetos em destaque', '02 · contato'])
   })
 
@@ -30,9 +30,9 @@ describe('Início: só projetos em destaque e contato depois das métricas', () 
     expect(screen.queryByText('Mais sobre mim')).toBeNull()
   })
 
-  it('os textos das seções retiradas saem de strings; a descrição de /about fica', () => {
+  it('os textos das seções retiradas saem de strings, inclusive a antiga descrição de /about', () => {
     expect(REMOVED.filter((key) => key in strings)).toEqual([])
-    expect(strings.exploreAbout).toBeDefined()
+    expect('exploreAbout' in strings).toBe(false)
   })
 
   it('architecture.js só exporta o id do bloco de arquitetura', async () => {
