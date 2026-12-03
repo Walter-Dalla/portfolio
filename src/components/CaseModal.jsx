@@ -61,6 +61,16 @@ export function CaseModal() {
     if (e.target === e.currentTarget) closeCase()
   }
 
+  // Um link de âncora da página (`#algo`) só rola a folha até o alvo: empilhar uma entrada no histórico faria o
+  // fechar (que volta no histórico) cair de novo no caso aberto.
+  const onSheetClick = (e) => {
+    const link = e.target.closest?.('a[href^="#"]')
+    if (!link) return
+    e.preventDefault()
+    const target = document.getElementById(link.getAttribute('href').slice(1))
+    if (target && sheetRef.current?.contains(target)) target.scrollIntoView({ block: 'start' })
+  }
+
   // A volta para a lista fecha o caso em vez de navegar.
   const closeLink = (e) => {
     e.preventDefault()
@@ -76,7 +86,7 @@ export function CaseModal() {
       aria-labelledby={TITLE_ID}
       onClick={onBackdropClick}
     >
-      <div className="case-modal__sheet">
+      <div className="case-modal__sheet" onClick={onSheetClick}>
         <div className="case-modal__bar">
           <Link to="/projects" className="link link--text case-modal__back" onClick={closeLink}>
             {t('backToProjects')}
